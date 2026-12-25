@@ -7,8 +7,9 @@ from noi_dung_trang import *
 from noi_dung_dip import *
 from danh_muc_sap_co import DS_SAP_CO
 from noi_dung_handmade import BAI_HANDMADE
+from noi_dung_the_chuc import BAI_THE_CHUC
 from bo_bookmark import BO_DS
-BAI_KHAC = BAI_KHAC + BAI_HANDMADE
+BAI_KHAC = BAI_KHAC + BAI_HANDMADE + BAI_THE_CHUC
 R = GOC; U = "https://buoitruahe.shop"; HOM_NAY = datetime.date.today().isoformat()
 js = (R/"js/data.js").read_text("utf-8")
 g = lambda k, s: (re.search(r"\b" + k + r': "([^"]*)"', s) or [0, ""])[1]
@@ -218,7 +219,7 @@ for k in BO_DS:
     page(k["u"], k["title"] + TEN, k["desc"], ab + "bia.jpg", f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{k["lead"]}</p></div>
 <div class="bo-bm to">{"".join(f'<section id="{m}"><img src="/{ab}{m}.jpg" alt="{k["loai"]} {esc(t)}: {esc(mt)}" width="{w}" height="{h}"{" loading=lazy" if n else ""}><h2>{t}</h2><p>{mt}</p><p>{hop}</p><p class="pd-price">{vnd(bm["price"])}</p><div class="so-luong" data-ten="{esc(t)}"><button type="button" data-buoc="-1" aria-label="Bớt một {dv} mẫu {esc(t)}">−</button><input type="number" min="0" max="99" value="0" inputmode="numeric" autocomplete="off" aria-label="Số lượng mẫu {esc(t)}"><button type="button" data-buoc="1" aria-label="Thêm một {dv} mẫu {esc(t)}">+</button></div></section>' for n, (m, t, mt, hop) in enumerate(k["mau"]))}</div>
 <div class="dat-truoc" id="dat-truoc" data-gia="{bm["price"]}" data-dv="{dv}" data-goi="{k["goi"]}"><b aria-live="polite">Bạn chưa chọn mẫu nào</b><textarea rows="9" readonly hidden aria-label="Lời nhắn gửi shop"></textarea><a class="btn" href="{SHOPEE}" {EXT}>Chép lời nhắn và mở Shopee</a><p role="status"></p></div>
-<div class="text"><h2>Đặt trước như thế nào?</h2><ol>{"".join(f"<li>{x}</li>" for x in k["buoc"])}</ol>{faq(k["faq"])}<h2>Cần {k["loai"].lower()} ngay?</h2><p>Bạn xem <a href="{url(bm)}">{h1sp(bm)[0].lower() + h1sp(bm)[1:]}</a> có sẵn, giá {vnd(bm["price"])}, ghi nhận trên Shopee ngày {NGAY}.</p></div>''',
+<div class="text"><h2>Đặt trước như thế nào?</h2><ol>{"".join(f"<li>{x}</li>" for x in k["buoc"])}</ol>{faq(k["faq"])}<h2>Chưa biết chọn mẫu nào?</h2><p>Bạn xem bài <a href="/bai-viet/the-loi-chuc-de-thuong/">cách chọn câu chúc theo người nhận</a>, có lời nhắn viết kèm cho từng mẫu.</p><h2>Cần {k["loai"].lower()} ngay?</h2><p>Bạn xem <a href="{url(bm)}">{h1sp(bm)[0].lower() + h1sp(bm)[1:]}</a> có sẵn, giá {vnd(bm["price"])}, ghi nhận trên Shopee ngày {NGAY}.</p></div>''',
   [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + k["u"], "publisher": SHOP_ID, "image": [f"{U}/{ab}{m}.jpg" for m, *_ in k["mau"]]}, faqld(k["faq"])], crumb=[("Sản phẩm", SPM), (k["ten"], k["u"])], script='<script defer src="/js/dat-truoc.js"></script>')
 
 # ---------- Từng sản phẩm ----------
