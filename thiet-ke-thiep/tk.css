@@ -72,7 +72,7 @@ body.tk-nhan{padding:0}
 .phong-bi{position:relative;display:block;margin:auto;width:min(340px,86vw);aspect-ratio:3/2;background:#fffaf0;border-radius:8px;color:#264d33;font-weight:700;font-size:20px;line-height:1.35;padding:37% 16px 0;overflow:hidden;box-shadow:0 12px 40px #0006}
 .phong-bi::before{content:"";position:absolute;inset:0 0 44%;background:#f3b83f;clip-path:polygon(0 0,100% 0,50% 100%)}
 .phong-bi i{position:absolute;left:50%;top:44%;translate:-50% -50%;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#bf4a12;color:#fff;font-style:normal}
-.nhan canvas{display:block;height:min(74dvh,690px);aspect-ratio:9/16;max-width:92vw;border-radius:8px;box-shadow:0 12px 40px #0008;margin:0 auto 18px;animation:hien .6s ease-out}
+.nhan canvas{display:block;width:min(100vw - 48px,74dvh*9/16,388px);height:auto;aspect-ratio:9/16;border-radius:8px;box-shadow:0 12px 40px #0008;margin:0 auto 18px;animation:hien .6s ease-out}
 .nhan .hang{justify-content:center}.nhan .nut{background:#fff;border-color:#fff}.nhan .nut.do{background:#f3b83f;border-color:#f3b83f;color:#1b3324}
 @keyframes hien{from{transform:translateY(50px) scale(.92);opacity:0}}
 @media(max-width:1000px){.tk-luoi{grid-template-columns:repeat(4,1fr)}}
