@@ -208,7 +208,7 @@ dict(slug="lam-thiep-online-gui-zalo", ngay="2026-12-25", img="43437497763", nut
   anh=("images/bai/lam-thiep-zalo.jpg", "Ba tấm thiệp online: pháo hoa năm mới, cành mai ngày Tết và sinh nhật", 1200, 630), nho="images/nho/lam-thiep-zalo.jpg",
   lead="Để làm thiệp online gửi qua Zalo, bạn mở <a href=\"/thiet-ke-thiep/\">trang tự thiết kế thiệp</a>, chọn mẫu, ghi tên người nhận, viết lời chúc rồi bấm Gửi. Sau đó chép link dán vào khung chat Zalo, hoặc tải ảnh về và gửi như ảnh thường. Công cụ miễn phí, chạy ngay trên trình duyệt, không cần đăng nhập.",
   than="""<h2>5 bước làm thiệp và gửi qua Zalo</h2>
-<ol><li><b>Chọn mẫu.</b> Mở <a href="/thiet-ke-thiep/">trang thiết kế thiệp</a>, bấm vào dịp rồi chọn mẫu bạn thích. Hiện có 49 mẫu, trong đó có 8 mẫu Tết, 6 mẫu năm mới và 6 mẫu sinh nhật.</li>
+<ol><li><b>Chọn mẫu.</b> Mở <a href="/thiet-ke-thiep/">trang thiết kế thiệp</a>, bấm vào dịp rồi chọn mẫu bạn thích. Hiện có [[so-mau]] mẫu, trong đó có 8 mẫu <a href="/thiet-ke-thiep/tet/">thiệp Tết</a>, 6 mẫu <a href="/thiet-ke-thiep/nam-moi/">năm mới</a>, 6 mẫu <a href="/thiet-ke-thiep/valentine/">Valentine</a> và 6 mẫu <a href="/thiet-ke-thiep/sinh-nhat/">sinh nhật</a>.</li>
 <li><b>Ghi tên người nhận.</b> Bấm nút “Gửi bạn” ở phía trên, nhập tên như “Bà Nội” hay “Lan”, rồi chọn cách xưng hô. Lời chúc tự đổi theo, ví dụ gọi ông bà, xưng cháu.</li>
 <li><b>Viết lời chúc.</b> Ở ngăn “Lời”, chọn một câu có sẵn hoặc gõ câu của bạn, tối đa 320 ký tự.</li>
 <li><b>Trang trí nếu thích.</b> Đổi kiểu chữ, thêm tối đa 3 sticker, 2 hiệu ứng như pháo hoa hay cánh đào bay, và chọn nhạc.</li>

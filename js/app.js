@@ -42,6 +42,16 @@
     go(0); run();
   }
 
+  /* Video chỉ tải khi bấm xem */
+  $$(".mo-video").forEach(a => a.onclick = e => {
+    if (e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const f = document.createElement("iframe");
+    f.className = "video-doc"; f.title = a.getAttribute("aria-label"); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&playsinline=1`;
+    a.replaceWith(f); f.focus();
+  });
+
   /* Tìm và sắp xếp ở trang Tất cả sản phẩm */
   const ds = $("#ds-sp");
   if (ds) {

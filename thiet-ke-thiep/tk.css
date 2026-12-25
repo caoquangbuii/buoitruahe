@@ -91,3 +91,7 @@ body.tk-nhan{padding:0}
   .khung { padding-top: 8px; }
 }
 @media(prefers-reduced-motion:reduce){.nhan canvas{animation:none}}
+
+/* Trang từng dịp: danh sách lời chúc */
+.text .loi-chuc{list-style:none;padding:0;margin:8px 0 22px}.loi-chuc li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.loi-chuc .hang{flex:none;flex-wrap:nowrap}
+@media(max-width:800px){.loi-chuc li{display:block}.loi-chuc .hang{margin-top:8px}}

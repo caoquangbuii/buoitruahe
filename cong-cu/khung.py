@@ -4,9 +4,9 @@ GOC = pathlib.Path(__file__).resolve().parent.parent
 EXT = 'target="_blank" rel="noopener"'
 SHOPEE = "https://shopee.vn/buoitruahe"
 YOUTUBE = "https://www.youtube.com/@buoitruahe"
-LOGO = '<svg viewBox="355 375 1590 1255" aria-hidden="true"><image href="/images/logo.webp" width="2000" height="2000"/></svg><small>Thiệp &amp; văn phòng phẩm</small>'
+LOGO = '<svg viewBox="355 375 1590 1255" aria-hidden="true"><image href="/images/logo-nho.webp" width="2000" height="2000"/></svg><small>Thiệp &amp; văn phòng phẩm</small>'
 i = lambda ten: f'<svg class="i" aria-hidden="true"><use href="#i-{ten}"/></svg>'
-HD, SPM, TK, BV, GT = "/huong-dan-mua-hang/", "/san-pham/", "/thiet-ke-thiep/", "/bai-viet/", "/gioi-thieu/"
+HD, SPM, TK, BV, GT, RT = "/huong-dan-mua-hang/", "/san-pham/", "/thiet-ke-thiep/", "/bai-viet/", "/gioi-thieu/", "/quyen-rieng-tu/"
 BIEU_TUONG = (GOC/"cong-cu/bieu-tuong.svg").read_text("utf-8")
 
 def dau_trang(nhom):
@@ -26,10 +26,10 @@ def dau_trang(nhom):
   <nav class="cats" id="cats" aria-label="Danh mục sản phẩm">{muc}<div class="chi-dt"><a href="{TK}"><b>TỰ THIẾT KẾ THIỆP</b></a><a href="{BV}"><b>BÀI VIẾT</b></a><a href="{GT}"><b>GIỚI THIỆU SHOP</b></a></div></nav>
 </div></div>'''
 
-def chan_trang(nhom, bai, lien_he):
+def chan_trang(nhom, bai, lien_he, dip):
     li = lambda ds: "<ul>" + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in ds) + "</ul>"
-    sp = [("Tất cả sản phẩm, bảng giá", SPM)] + [(t.capitalize(), u) for t, u, _ in nhom if "#" not in u] + [("Tự thiết kế thiệp online", TK)]
-    tt = [("Giới thiệu shop", GT), ("Hướng dẫn mua hàng", HD), ("Vận chuyển", HD + "#van-chuyen"), ("Đổi trả và hoàn tiền", HD + "#doi-tra"), ("Tất cả bài viết", BV)] + bai
+    sp = [("Tất cả sản phẩm, bảng giá", SPM)] + [(t.capitalize(), u) for t, u, _ in nhom if "#" not in u] + [("Tự thiết kế thiệp online", TK)] + dip
+    tt = [("Giới thiệu shop", GT), ("Hướng dẫn mua hàng", HD), ("Vận chuyển", HD + "#van-chuyen"), ("Đổi trả và hoàn tiền", HD + "#doi-tra"), ("Quyền riêng tư", RT), ("Tất cả bài viết", BV)] + bai
     return f'''<footer class="foot"><div class="wrap foot-in">
   <section><h2>BUỔI TRƯA HÈ</h2><a class="logo big" href="/" aria-label="Về trang chủ">{LOGO}</a>{"".join(f"<p>{x}</p>" for x in lien_he)}</section>
   <section><h2>SẢN PHẨM</h2>{li(sp)}</section>

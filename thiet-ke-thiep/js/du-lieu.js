@@ -1,6 +1,7 @@
 /* Dữ liệu: dịp, mẫu, lời chúc, phông, và cách đóng gói thiệp vào link. */
 (function () {
   'use strict';
+  const NOI = document.currentScript.src; /* để link thiệp đúng cả ở trang từng dịp */
   const DIP = {
     gs: { ten: 'Giáng sinh', ngay: [25, 12], chu: ['Bình Yên', 'An Lành', 'Lung Linh', 'Giáng Sinh', 'Ấm Áp', 'Noel', 'Bình An', 'Bên Nhau', 'Sum Vầy', 'Yêu Thương', 'Phép Màu', 'Ngàn Sao'] },
     nm: { ten: 'Năm mới', ngay: [1, 1], chu: ['Vui', 'Năm Mới', 'Rực Rỡ', 'Khởi Đầu', 'May Mắn', 'Bình An', 'Hy Vọng'] },
@@ -28,7 +29,9 @@
     m('sn-meo-bong', 'Mèo và bóng bay', 'sn', 'Tuổi Mới', 1, { t: '#1f6a7a', c: '#24424a' }), m('co-hoa', 'Tách hoa', 'co', 'Trân Quý', 0, { y: 296, t: D, c: '#4a3424', k: [282, 544] }), m('co-bo-hoa', 'Bó hoa', 'co', 'Biết Ơn', 1),
     m('tet-de-xuan', 'Dê con đón Tết', 'tet', 'Xuân', 4, { t: '#a3241c', c: '#4a3424' }), m('tet-mua-lan', 'Múa lân đầu ngõ', 'tet', 'Phát Tài', 5, { k: [282, 290] }), m('tet-banh-chung', 'Đêm nấu bánh chưng', 'tet', 'Đoàn Viên', 6), m('tet-mam-qua', 'Mâm ngũ quả', 'tet', 'Phúc', 1, { y: 60, r: 240 }), m('tet-thuyen-hoa', 'Thuyền hoa về chợ', 'tet', 'Lộc', 7, { t: '#8f2a22', c: '#4a2a1a' }), m('tet-cau-doi', 'Câu đối trước hiên', 'tet', 'An Khang', 3, { t: '#a3241c', c: '#4a3424' }),
     m('nm-dong-ho', 'Đồng hồ nửa đêm', 'nm', 'Khởi Đầu', 4), m('nm-binh-minh', 'Bình minh đầu năm', 'nm', 'Hy Vọng', 5, { k: [282, 262] }), m('nm-khinh-khi', 'Khinh khí cầu', 'nm', 'Bay Xa', 3, { t: '#1b3f66', c: '#1b2f4a', k: [282, 268] }), m('nm-to-lich', 'Tờ lịch đầu tiên', 'nm', 'May Mắn', 6, { t: '#a3241c', c: '#4a2a1a' }),
-    m('sn-ten-lua', 'Tên lửa mừng tuổi', 'sn', 'Bay Cao', 3), m('sn-tiec-gau', 'Tiệc của các bạn nhỏ', 'sn', 'Vui', 2, { t: '#a3245a', c: '#5a2a3a' }), m('sn-vuon-dem', 'Tiệc vườn đom đóm', 'sn', 'Rạng Rỡ', 4), m('sn-banh-cup', 'Bánh cupcake', 'sn', 'Ngọt Ngào', 5, { t: '#a3304a', c: '#24424a', k: [282, 262] })
+    m('sn-ten-lua', 'Tên lửa mừng tuổi', 'sn', 'Bay Cao', 3), m('sn-tiec-gau', 'Tiệc của các bạn nhỏ', 'sn', 'Vui', 2, { t: '#a3245a', c: '#5a2a3a' }), m('sn-vuon-dem', 'Tiệc vườn đom đóm', 'sn', 'Rạng Rỡ', 4), m('sn-banh-cup', 'Bánh cupcake', 'sn', 'Ngọt Ngào', 5, { t: '#a3304a', c: '#24424a', k: [282, 262] }),
+    m('tn-meo-trang', 'Hai mèo ngắm trăng', 'tn', 'Bên Nhau', 3), m('tn-cay-tim', 'Cây trái tim', 'tn', 'Thương', 4, { t: '#a3243c', c: '#5a2a2a' }), m('tn-bong-tim', 'Chùm bóng trái tim', 'tn', 'Hẹn Hò', 5, { t: '#a3243c', c: '#24424a', k: [282, 270] }), m('tn-hop-keo', 'Hộp sô cô la', 'tn', 'Ngọt Ngào', 6),
+    m('pn-xe-hoa', 'Xe hoa đầu phố', 'pn', 'Dịu Dàng', 3, { t: '#a3341c', c: '#4a2a1a' }), m('pn-cua-so', 'Cửa sổ nắng', 'pn', 'Yêu Thương', 4, { t: '#1f6650', c: '#24423a', k: [282, 268] }), m('pn-ao-dai', 'Áo dài tháng Ba', 'pn', 'Trân Quý', 5, { t: '#a32a5a', c: '#5a2a3a' })
   ];
 
   /* {g}: gọi người nhận, {x}: xưng của người gửi */
@@ -36,8 +39,8 @@
     gs: ['Nhân dịp Giáng sinh, {x} chúc {g} một mùa lễ an lành, đủ đầy tiếng cười. Hẹn gặp {g} thật sớm.', '{x} chúc {g} đêm Giáng sinh lung linh, bên cạnh toàn người mình thương. Nhớ {g} nhiều.', 'Cuối năm rồi, {x} mong {g} được nghỉ ngơi, thảnh thơi và vui như ngày còn bé.', 'Gửi {g} một hộp quà nhỏ đựng thật nhiều điều dễ thương. {x} luôn ở đây nhé.', 'Ngoài kia trời lạnh, {x} mong trong lòng {g} luôn ấm. Nhớ ăn ngon, ngủ ngon.', 'Đường về nhà cuối năm là đường đẹp nhất. {x} chúc {g} một mùa Noel sum vầy.', 'Tối nay {x} nghĩ tới {g} và mong mọi điều bình yên sẽ ghé nhà {g}. Ôm {g} một cái thật chặt.'],
     nm: ['Năm mới tới rồi! {x} chúc {g} mười hai tháng khoẻ mạnh, vui nhiều hơn lo.', '{x} chúc {g} năm mới có thêm nhiều khởi đầu đẹp và những người đồng hành tử tế.', 'Cảm ơn {g} vì một năm đã qua. Năm mới, {x} mong {g} luôn rạng rỡ.', 'Chúc {g} năm mới dám mơ, dám làm, và lúc mệt thì nhớ gọi {x}.', 'Kim đồng hồ vừa sang năm mới, người đầu tiên {x} muốn chúc là {g}. Bình an nhé!', 'Mặt trời đầu năm đã lên. {x} chúc {g} mỗi sáng thức dậy đều có điều để mong chờ.', 'Tờ lịch đầu tiên còn trắng tinh. {x} chúc {g} viết lên đó thật nhiều ngày vui.'],
     tet: ['Tết đến, {x} kính chúc {g} một mùa xuân an lành, trong nhà luôn rộn tiếng cười.', 'Năm mới {x} chúc {g} sức khoẻ dồi dào, vạn sự hanh thông, xuân về đủ lộc.', 'Hoa đã nở trước sân, {x} chúc {g} một cái Tết đoàn viên và ấm áp.', '{x} chúc {g} năm mới tâm an, nhà yên, việc gì cũng trôi chảy.', 'Năm Mùi tới, {x} chúc {g} thong dong, no ấm và gặp toàn chuyện lành.', 'Trống lân rộn ràng đầu ngõ, {x} chúc {g} một năm phát tài, phát lộc, phát cả tiếng cười.', 'Bên nồi bánh chưng đêm nay, {x} nhớ {g} nhiều. Chúc {g} một cái Tết sum vầy.', '{x} gửi {g} một thuyền hoa đầy nắng. Chúc {g} năm mới lộc biếc, mai vàng, lòng phơi phới.'],
-    tn: ['Đi đâu cũng được, miễn là có {g} bên cạnh. {x} thương {g} nhiều lắm.', 'Cảm ơn {g} đã làm những ngày bình thường của {x} thành ngày đáng nhớ.', '{x} chúc hai đứa mình thêm nhiều mùa hoa nữa, vẫn nắm tay như hôm nay.'],
-    pn: ['Ngày 8/3, {x} chúc {g} luôn rạng rỡ, được yêu thương và được là chính mình.', '{x} gửi {g} một bó hoa và lời cảm ơn vì mọi dịu dàng {g} dành cho {x}.', 'Chúc {g} hôm nay thật vui, và cả những ngày sau cũng vậy.'],
+    tn: ['Đi đâu cũng được, miễn là có {g} bên cạnh. {x} thương {g} nhiều lắm.', 'Cảm ơn {g} đã làm những ngày bình thường của {x} thành ngày đáng nhớ.', '{x} chúc hai đứa mình thêm nhiều mùa hoa nữa, vẫn nắm tay như hôm nay.', 'Đêm nay trăng đẹp, mà {x} chỉ mải nhìn {g}. Mình cứ ngồi cạnh nhau thế này nhé.', '{x} trồng một cây toàn trái tim, chiếc lá nào cũng ghi tên {g}.', 'Cuối tuần này {g} rảnh không? {x} muốn rủ {g} đi đâu đó thật vui, chỉ hai đứa mình.', 'Sô cô la rồi sẽ hết, còn {x} thì vẫn thương {g} hoài. Valentine ngọt ngào nhé!'],
+    pn: ['Ngày 8/3, {x} chúc {g} luôn rạng rỡ, được yêu thương và được là chính mình.', '{x} gửi {g} một bó hoa và lời cảm ơn vì mọi dịu dàng {g} dành cho {x}.', 'Chúc {g} hôm nay thật vui, và cả những ngày sau cũng vậy.', '{x} chở tới một xe đầy hoa. {g} cứ chọn bó đẹp nhất, vì {g} xứng đáng mà.', 'Chúc {g} mỗi sáng mở cửa đều thấy nắng, thấy hoa và thấy lòng nhẹ tênh.', 'Nhân ngày 8/3, {x} chúc {g} luôn khoẻ, luôn xinh và luôn được trân trọng.'],
     sn: ['Chúc mừng sinh nhật {g}! {x} mong điều {g} ước trước ngọn nến hôm nay sẽ thành thật.', 'Tuổi mới, {x} chúc {g} khoẻ mạnh, nhiều niềm vui và luôn có người ở bên.', 'Hôm nay là ngày của {g}. {x} chúc {g} cười thật nhiều, ăn bánh thật no!', 'Thêm một tuổi là thêm một chuyến bay mới. {x} chúc {g} bay thật cao, thật xa.', 'Đom đóm thắp đèn, bạn bè đông đủ. {x} chúc {g} một tuổi mới rực rỡ và ấm áp.', '{x} chúc {g} tuổi mới ngọt như bánh, sáng như nến, và nhẹ như bóng bay.'],
     co: ['Cảm ơn {g} vì đã luôn ở đó. Những điều {g} làm, {x} đều nhớ.', 'Một lời cảm ơn thì ngắn, nhưng lòng biết ơn {x} dành cho {g} thì dài lắm.', 'Nhờ có {g} mà mọi việc nhẹ hơn nhiều. {x} cảm ơn {g} thật lòng.']
   };
@@ -87,7 +90,7 @@
   }
   function dong(o) { const b = new TextEncoder().encode(JSON.stringify(o)); let s = ''; b.forEach((c) => { s += String.fromCharCode(c); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function mo(s) { try { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, (c) => c.charCodeAt(0)))); } catch { return null; } }
-  const goc = (tep) => new URL(tep, location.href).href.split('#')[0];
+  const goc = (tep) => new URL('../' + tep, NOI).href;
   const linkThiep = (o) => { const { i, ...gon } = o; return goc('xem.html') + '#t=' + dong(gon); };
 
   const kho = {
