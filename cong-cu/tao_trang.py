@@ -28,7 +28,7 @@ tabs = fix(re.search(r'<nav class="tabs".*?</nav>', idx, re.S)[0])
 logo = fix(re.search(r'<a class="logo" .*?</a>', idx, re.S)[0])
 nav = fix(re.search(r'<nav class="bar-nav".*?</nav>', idx, re.S)[0])
 cart = re.search(r'<a class="head-link cart".*?</a>', idx, re.S)[0]
-ORG = {"@type": "OnlineStore", "@id": U + "/#shop", "name": "Buổi Trưa Hè", "url": U + "/", "logo": U + "/images/logo.webp", "description": txt(GIOI_THIEU), "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"}, "sameAs": ["https://shopee.vn/buoitruahe"]}
+ORG = {"@type": "OnlineStore", "@id": U + "/#shop", "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "logo": U + "/images/logo.webp", "description": txt(GIOI_THIEU), "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"}, "sameAs": ["https://shopee.vn/buoitruahe"]}
 ld = lambda *a: '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": list(a)}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 faqld = lambda f: {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in f]}
 crumb = lambda *c: {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": U + u} for i, (n, u) in enumerate(c)]}
@@ -124,7 +124,7 @@ hd = [(q, a.replace("{ngay}", NGAY)) for q, a in HOI_DAP]
 def put(k, v):
     global idx
     idx, n = re.subn(rf"<!--{k}-->.*?<!--/{k}-->", lambda m: f"<!--{k}-->{v}<!--/{k}-->", idx, flags=re.S); assert n == 1, k
-put("ld", ld(ORG, {"@type": "WebSite", "name": "Buổi Trưa Hè", "url": U + "/", "inLanguage": "vi", "publisher": {"@id": U + "/#shop"}}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": U + url(p), "name": SP[p["id"]]["h1"]} for i, p in enumerate(P)]}, faqld(hd)))
+put("ld", ld(ORG, {"@type": "WebSite", "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "inLanguage": "vi", "publisher": {"@id": U + "/#shop"}}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": U + url(p), "name": SP[p["id"]]["h1"]} for i, p in enumerate(P)]}, faqld(hd)))
 put("sp", f'<div class="wrap"><h1>Buổi Trưa Hè – Thiệp và văn phòng phẩm</h1><h2>Sản phẩm của shop</h2><div class="grid flat">{"".join(map(card, P))}</div></div>')
 put("gt", f'<section class="wrap about"><div class="sec-h"><h2>VỀ BUỔI TRƯA HÈ</h2></div><div class="text"><p>{GIOI_THIEU}</p>{faq(hd)}<h2>Bài viết</h2><ul><li><a href="{b}">{BAI["title"]}</a></li>{"".join(f'<li><a href="/bai-viet/{k["slug"]}/">{k["title"]}</a></li>' for k in BAI_KHAC)}</ul></div></section>')
 (R/"index.html").write_text(idx, "utf-8", newline="\n")

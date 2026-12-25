@@ -121,7 +121,7 @@ function route() {
   else if (a === "tim") { const words = fold(arg).split(/\s+/).filter(Boolean); $("#search").q.value = arg; listing(`KẾT QUẢ CHO “${arg}”`, PRODUCTS.filter(p => { const s = fold(`${p.name} ${p.short} ${catOf(p).name}`); return words.every(w => s.includes(w)); })); }
   else if (a === "trang" && Object.hasOwn(PAGES, arg)) textPage(PAGES[arg]);
   else textPage({ title: "Không tìm thấy trang", text: "Địa chỉ này không tồn tại. Chọn một danh mục hoặc quay về trang chủ." });
-  document.title = isHome ? "Buổi Trưa Hè – Thiệp viết tay, bao thư A6, bookmark dễ thương" : $("h1", main).textContent + " – Buổi Trưa Hè";
+  document.title = isHome ? "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark" : $("h1", main).textContent + " – Buổi Trưa Hè";
   scrollTo(0, 0);
 }
 $("#cats").innerHTML = CATEGORIES.map(c => `<a href="#dm-${c.id}"><b>${esc(c.name)}</b></a>${itemsOf(c).map(p => `<a class="subcat" href="${pageUrl(p)}" data-product="${p.id}">${esc(p.short)}</a>`).join("")}`).join("");

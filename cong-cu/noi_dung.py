@@ -67,7 +67,7 @@ SP = {
   faq=[("Bookmark làm bằng gì?", "Bookmark làm bằng nhựa cứng."), ("Tặng học sinh chọn mẫu nào?", "“Học đi đôi với hành” và “Bạn ơi cố lên” đều hợp với mùa học và mùa thi.")]),
 }
 
-GIOI_THIEU = "Buổi Trưa Hè là shop thiệp và văn phòng phẩm tại TP. Hồ Chí Minh, bán qua gian hàng Shopee <a href=\"https://shopee.vn/buoitruahe\" target=\"_blank\" rel=\"noopener\">shopee.vn/buoitruahe</a>. Shop có thiệp postcard để viết tay, thẻ lời chúc, bao thư A6 và bookmark hình hoạt hình, giá từ 6.000₫ đến 26.000₫."
+GIOI_THIEU = "Buổi Trưa Hè (buoitruahe) là shop thiệp và văn phòng phẩm tại TP. Hồ Chí Minh, bán qua gian hàng Shopee <a href=\"https://shopee.vn/buoitruahe\" target=\"_blank\" rel=\"noopener\">shopee.vn/buoitruahe</a>. Shop có thiệp postcard để viết tay, thẻ lời chúc, bao thư A6 và bookmark hình hoạt hình, giá từ 6.000₫ đến 26.000₫."
 HOI_DAP = [
  ("Buổi Trưa Hè bán những gì?", "Hiện shop có thiệp sinh nhật, thiệp Giáng sinh, thiệp tình yêu, thiệp động lực, thiệp giấy khen, thẻ lời chúc may mắn, bao thư trắng A6 và bookmark nhựa cứng."),
  ("Thiệp giá bao nhiêu?", "Thiệp postcard và thiệp giấy khen giá 26.000₫, thẻ lời chúc may mắn 15.000₫. Đây là giá ghi nhận ngày {ngay}, giá mới nhất xem trên Shopee."),
