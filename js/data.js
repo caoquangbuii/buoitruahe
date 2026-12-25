@@ -24,7 +24,7 @@ const CATEGORIES = [
   { id: "hoc-tap", name: "DỤNG CỤ HỌC TẬP", banner: ["DỤNG CỤ", "HỌC TẬP"], art: "ruler" },
   { id: "tiet-kiem", name: "SỔ TIẾT KIỆM", banner: ["SỔ", "TIẾT KIỆM"], art: "wallet" },
   { id: "diy", name: "STICKER & DIY", banner: ["STICKER", "& DIY"], art: "sticker" },
-  { id: "handmade", name: "PHỤ KIỆN HANDMADE", banner: ["PHỤ KIỆN", "HANDMADE"], art: "gift" },
+  { id: "handmade", name: "PHỤ KIỆN HANDMADE", banner: ["PHỤ KIỆN", "HANDMADE"], art: "craft" },
   { id: "thoi-trang", name: "PHỤ KIỆN THỜI TRANG", banner: ["PHỤ KIỆN", "THỜI TRANG"], art: "bow" },
   { id: "qua-tang", name: "COMBO QUÀ TẶNG", banner: ["COMBO", "QUÀ TẶNG"], art: "gift" },
 ];
