@@ -1,11 +1,13 @@
 # Tạo toàn bộ trang web từ js/data.js (giá, sản phẩm), noi_dung.py, noi_dung_trang.py và khung.py.
 # Chạy từ thư mục gốc của trang: python cong-cu/tao_trang.py
-import re, json, html, datetime, hashlib
+import re, json, html, datetime, hashlib, unicodedata
 from khung import *
 from noi_dung import *
 from noi_dung_trang import *
 from noi_dung_dip import *
 from danh_muc_sap_co import DS_SAP_CO
+from noi_dung_handmade import BAI_HANDMADE
+BAI_KHAC = BAI_KHAC + BAI_HANDMADE
 R = GOC; U = "https://buoitruahe.shop"; HOM_NAY = datetime.date.today().isoformat()
 js = (R/"js/data.js").read_text("utf-8")
 g = lambda k, s: (re.search(r"\b" + k + r': "([^"]*)"', s) or [0, ""])[1]
@@ -66,6 +68,21 @@ dau = lambda t, u="", chu="Xem thêm": f'<div class="sec-h"><h2>{t}</h2>{f"""<a 
 def bang(ds):
     return '<div class="cuon"><table><thead><tr><th>Sản phẩm</th><th>Giá</th><th>Hợp dịp</th><th>Điểm đáng chú ý</th></tr></thead><tbody>' + "".join(f'<tr><td><a href="{url(p)}">{h1sp(p)}</a></td><td>{vnd(p["price"])}</td><td>{BANG[p["id"]][0]}</td><td>{BANG[p["id"]][1]}</td></tr>' for p in ds) + f"</tbody></table></div><p>Giá ghi nhận trên Shopee ngày {NGAY}, chưa gồm phí giao hàng. Giá mới nhất xem trên Shopee.</p>"
 bai_lq = lambda ds: '<h2>Đọc thêm</h2><ul>' + "".join(f'<li><a href="/bai-viet/{k["slug"]}/">{k["title"]}</a></li>' for k in ds) + "</ul>" if ds else ""
+
+# ---------- Mục lục: gắn id cho từng h2 và chèn danh sách bấm nhảy tới sau đoạn mở đầu ----------
+def neo(t):
+    t = unicodedata.normalize("NFD", txt(t).lower().replace("đ", "d")); t = "".join(c for c in t if not unicodedata.combining(c))
+    return "-".join(re.sub(r"[^a-z0-9]+", " ", t).split()[:8])
+def muc_luc(s):
+    chinh, phu, con = s.partition("<!--phu-->"); ds = []
+    def gan(m):
+        a = re.search(r'id="([^"]+)"', m[1]); ma = a[1] if a else neo(m[2])
+        assert ma not in [x for x, _ in ds], ma
+        ds.append((ma, txt(m[2]))); return m[0] if a else f'<h2 id="{ma}"{m[1]}>{m[2]}</h2>'
+    chinh = re.sub(r"<h2([^>]*)>(.*?)</h2>", gan, chinh)
+    if len(ds) < 3: return s
+    nav = '<nav class="muc-luc" aria-label="Mục lục"><b>Trong bài này</b><ol>' + "".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t in ds) + "</ol></nav>"
+    return re.sub(r'(<p class="lead">.*?</p>)', lambda m: m[1] + nav, chinh, count=1, flags=re.S) + phu + con
 
 # ---------- Ghi trang ----------
 SO = R/"cong-cu/ngay-sua.json"; so = json.loads(SO.read_text("utf-8")) if SO.exists() else {}
@@ -183,10 +200,10 @@ for c in SAP:
     k = DS_SAP_CO[c["id"]]; u = cat_url(c); mon = [m for _, _, ds in k["nhom"] for m in ds]
     assert len(mon) == len(set(mon)), "tên hàng bị trùng"
     d = lambda s: s.replace("{so}", str(len(mon))).replace("{nhom}", str(len(k["nhom"])))
-    page(u, k["h1"] + TEN, d(k["desc"]), P[0]["img"], f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{d(k["lead"])}</p>
+    page(u, k["h1"] + TEN, d(k["desc"]), "images/bai/do-handmade-de-lam.jpg", muc_luc(f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{d(k["lead"])}</p>
 {"".join(f"<h2>{t}</h2><p>{mt}</p><ul class='cot'>{''.join(f'<li>{m}</li>' for m in ds)}</ul>" for t, mt, ds in k["nhom"])}
-<h2>Khi nào mua được?</h2><p>Món nào có hàng sẽ được đăng kèm giá và ảnh. Bạn xem hàng đang bán tại <a href="{SPM}">trang sản phẩm</a> hoặc <a href="{SHOPEE}" {EXT}>gian hàng Shopee của shop</a>.</p></div>
-{dau("SẢN PHẨM ĐANG BÁN", SPM)}{luoi(P[:5], "flat five")}''', [{"@type": "WebPage", "name": k["h1"], "description": d(k["desc"]), "url": U + u, "about": SHOP_ID}], crumb=[("Sản phẩm", SPM), (k["ten"], u)])
+<h2>Khi nào mua được?</h2><p>Chưa biết bắt đầu từ đâu, bạn xem <a href="/bai-viet/do-handmade-de-lam/">8 món đồ handmade dễ làm cho người mới</a>. Món nào có hàng sẽ được đăng kèm giá và ảnh. Bạn xem hàng đang bán tại <a href="{SPM}">trang sản phẩm</a> hoặc <a href="{SHOPEE}" {EXT}>gian hàng Shopee của shop</a>.</p></div>
+<!--phu-->{dau("SẢN PHẨM ĐANG BÁN", SPM)}{luoi(P[:5], "flat five")}'''), [{"@type": "WebPage", "name": k["h1"], "description": d(k["desc"]), "url": U + u, "about": SHOP_ID}], crumb=[("Sản phẩm", SPM), (k["ten"], u)])
 
 # ---------- Từng sản phẩm ----------
 for p in P:
@@ -225,10 +242,10 @@ def bai(k, than, f, ds):
     u = f"/bai-viet/{k['slug']}/"; im = k["anh"][0] if "anh" in k else BY[k["img"]]["img"]; tt = k.get("tt", k["title"])
     dong = f'<p class="ngay">Buổi Trưa Hè · Đăng <time datetime="{k["ngay"]}">{vn(k["ngay"])}</time> · Cập nhật <time datetime="{{{{SUA}}}}">{{{{SUA_VN}}}}</time></p>'
     khac = [o for o in MOI_NHAT if o["slug"] != k["slug"]][:4]
-    page(u, tt + TEN, k["desc"], im, f'''<article class="text"><h1>{k["title"]}</h1><!--ngay--><p class="lead">{k["lead"]}</p>
+    page(u, tt + TEN, k["desc"], im, muc_luc(f'''<article class="text"><h1>{k["title"]}</h1><!--ngay--><p class="lead">{k["lead"]}</p>
 {than}
 {faq(f)}<!--phu-->{bai_lq(khac)}</article>
-{dau("SẢN PHẨM CỦA SHOP", SPM)}{luoi(ds, "flat five")}'''.replace("<!--ngay-->", dong),
+{dau("SẢN PHẨM CỦA SHOP", SPM)}{luoi(ds, "flat five")}''').replace("<!--ngay-->", dong),
       [{"@type": "Article", "headline": k["title"], "description": k["desc"], "image": f"{U}/{im}", "datePublished": k["ngay"], "dateModified": "{{SUA}}", "inLanguage": "vi", "author": SHOP_ID, "publisher": SHOP_ID, "mainEntityOfPage": U + u}, faqld(f)] + video_ld(k), "article", crumb=[("Bài viết", BV), (k["nut"], u)], dang=k["ngay"])
 dip = "".join(f'<h2>{t}</h2><ul>{"".join(f"<li>{w}</li>" for w in SP[n]["wish"])}</ul><p>Thiệp hợp dịp này: <a href="{url(BY[n])}">{SP[n]["h1"]}</a>.</p>' for t, n in BAI["dip"])
 bai({**BAI_VIET[0], "lead": BAI["lead"]}, f'<h2>Cách viết thiệp trong bốn bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BAI["steps"])}</ol>{dip}', BAI["faq"], P[:5])
