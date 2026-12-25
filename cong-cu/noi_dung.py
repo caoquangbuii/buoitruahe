@@ -201,7 +201,7 @@ HOI_THIET_KE = [
 # Bài có ảnh riêng: anh = ảnh bìa (đường dẫn, mô tả, rộng, cao), nho = ảnh nhỏ trong danh sách bài, sp = sản phẩm hiện cuối bài.
 BAI_KHAC += [
 dict(slug="lam-thiep-online-gui-zalo", ngay="2026-12-25", img="43437497763", nut="Làm thiệp online gửi Zalo",
-  video=dict(id="DHCaLAzRoiU", ten="Làm thiệp Tết online gửi ông bà qua Zalo, miễn phí", mo="Video 37 giây hướng dẫn làm thiệp Tết online: chọn mẫu, ghi tên người nhận, chọn lời chúc, chép link và gửi qua Zalo.", ngay="2026-12-25T13:20:00+07:00", dai="PT37S"),
+  video=dict(id="kIe6oFOlJhY", ten="Làm thiệp Tết online gửi ông bà qua Zalo, miễn phí", mo="Video 38 giây hướng dẫn làm thiệp Tết online: chọn mẫu, ghi tên người nhận, chọn lời chúc, chép link và gửi qua Zalo.", ngay="2026-12-25T13:51:00+07:00", dai="PT38S"),
   tt="Cách làm thiệp online gửi qua Zalo miễn phí",
   title="Cách làm thiệp online gửi qua Zalo miễn phí, có tên người nhận",
   desc="Làm thiệp online miễn phí rồi gửi qua Zalo trong 5 bước: chọn mẫu, ghi tên người nhận, viết lời chúc. So sánh gửi bằng link, ảnh hay clip.",
