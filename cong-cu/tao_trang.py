@@ -192,7 +192,7 @@ for p in P:
 # Bài có video: khoá video = dict(id, ten, mo, ngay, dai), chỗ đặt trong bài ghi [[video]]
 def video(k):
     v = k.get("video")
-    return f'''<h2 id="video">Xem video hướng dẫn</h2><iframe class="video-doc" src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["ten"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    return f'''<h2 id="video">{v.get("dau", "Xem video hướng dẫn")}</h2><iframe class="video-doc" src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["ten"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <p>{v["mo"]} <a href="https://www.youtube.com/shorts/{v["id"]}" {EXT}>Xem trên YouTube</a>.</p>''' if v else ""
 def video_ld(k):
     v = k.get("video")

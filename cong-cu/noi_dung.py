@@ -143,6 +143,7 @@ THEM = {
 
 BAI_KHAC += [
 dict(slug="loi-chuc-nam-moi-2027", ngay="2026-12-25", img="58023336755", nut="Lời chúc năm mới 2027",
+  video=dict(id="YKXNIUkai6s", dau="6 mẫu thiệp năm mới 2027 làm online miễn phí", ten="6 mẫu thiệp chúc năm mới 2027 miễn phí, bạn chọn mẫu mấy?", mo="Video 34 giây giới thiệu 6 mẫu thiệp chúc năm mới 2027 gửi bạn thân, người yêu, bố mẹ, thầy cô, em nhỏ và đồng nghiệp.", ngay="2026-12-25T13:41:00+07:00", dai="PT34S"),
   tt="Lời chúc năm mới 2027 ngắn gọn, ý nghĩa để viết thiệp",
   title="Lời chúc năm mới 2027 ngắn gọn để viết thiệp: 30 mẫu theo người nhận",
   desc="30 lời chúc năm mới 2027 và Tết Đinh Mùi ngắn gọn cho gia đình, bạn bè, người yêu, đồng nghiệp, thầy cô, khách hàng. Chép lại hoặc sửa theo ý bạn.",
@@ -159,6 +160,8 @@ dict(slug="loi-chuc-nam-moi-2027", ngay="2026-12-25", img="58023336755", nut="L�
 <li>Em kính chúc thầy cô năm mới mạnh khỏe, bình an và luôn giữ được niềm vui đứng lớp.</li><li>Cảm ơn cô vì những điều em học được cả ngoài trang sách. Chúc cô năm mới an lành.</li><li>Năm mới em chúc thầy và gia đình nhiều sức khỏe, vạn sự như ý.</li><li>Em chúc cô một năm mới có thật nhiều học trò ngoan và những ngày nhẹ nhàng.</li><li>Kính chúc thầy năm Đinh Mùi an khang. Em luôn nhớ lời thầy dặn.</li></ul>
 <h2>Lời chúc năm mới cho khách hàng</h2><ul>
 <li>Cảm ơn bạn đã ủng hộ trong năm qua. Chúc bạn và gia đình năm 2027 bình an, thịnh vượng.</li><li>Năm mới chúc quý khách nhiều sức khỏe, công việc thuận lợi. Rất mong được phục vụ bạn thêm nhiều năm nữa.</li><li>Mỗi đơn hàng của bạn là một niềm vui với chúng tôi. Chúc bạn năm mới an lành.</li><li>Chúc quý khách năm Đinh Mùi vạn sự hanh thông, buôn may bán đắt.</li><li>Cảm ơn vì đã tin tưởng. Chúc bạn một năm mới đủ đầy và nhiều tin vui.</li></ul>
+[[video]]
+<p>Thích mẫu nào, bạn mở <a href="/thiet-ke-thiep/">trang thiết kế thiệp</a>, chọn dịp Năm mới, ghi tên người nhận rồi chép link gửi qua Zalo.</p>
 <h2>Viết thiệp năm mới thế nào cho khỏi chung chung?</h2><ol><li><b>Gọi tên người nhận</b> thay vì “bạn thân mến”.</li><li><b>Nhắc một chuyện của năm cũ</b> mà hai người cùng trải qua.</li><li><b>Chúc một điều cụ thể</b> họ đang mong: đậu đại học, đổi việc, khỏe lại.</li><li><b>Ký tên và ghi ngày</b> để sau này đọc lại vẫn nhớ.</li></ol>
 <p>Shop chưa có thiệp in riêng cho Tết. Để tặng dịp này, bạn có thể chọn [[sp:58023336755|thẻ lời chúc may mắn]] ([[gia:58023336755]]) in câu “Tiền tài gõ cửa, vận may bất ngờ, tài khoản ting ting”, [[sp:49973297873|thiệp động lực]] ([[gia:49973297873]]) để tự viết lời chúc, hoặc viết thư tay rồi cho vào [[sp:52423270379|bao thư trắng A6]] ([[gia:52423270379]]).</p>""",
   faq=[("Tết Nguyên đán 2027 vào ngày nào?", "Mùng Một Tết Đinh Mùi là thứ Bảy, ngày 6/2/2027 dương lịch."), ("Năm 2027 là năm con gì?", "Năm 2027 là năm Đinh Mùi, tức năm con Dê, tính từ ngày 6/2/2027."), ("Lời chúc năm mới nên dài bao nhiêu?", "Một đến ba câu là đủ. Tin nhắn nên gọn trong một câu, thiệp viết tay có thể thêm một câu nhắc kỷ niệm chung.")]),
