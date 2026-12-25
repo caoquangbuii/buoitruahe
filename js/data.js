@@ -1,4 +1,5 @@
-/* Sửa file này khi đổi giá, thêm hoặc bớt sản phẩm. */
+/* Sửa file này khi đổi giá, thêm hoặc bớt sản phẩm.
+   Sửa xong chạy: python cong-cu/tao_trang.py để cập nhật trang từng sản phẩm. */
 const SHOP = {
   name: "Buổi Trưa Hè",
   shopee: "https://shopee.vn/buoitruahe",
@@ -30,14 +31,14 @@ const CATEGORIES = [
 
 /* id: số cuối trong đường dẫn sản phẩm Shopee. old: giá trước giảm (nếu có). */
 const PRODUCTS = [
-  { id: "43437497763", cat: "thiep", short: "Thiệp sinh nhật", name: "Thiệp sinh nhật viết tay - postcard sinh nhật dễ thương", price: 26000, img: "images/43437497763.jpg" },
-  { id: "55223216814", cat: "thiep", short: "Thiệp Giáng sinh", name: "Thiệp Giáng sinh viết tay - postcard tặng bạn bè, để bàn trang trí dễ thương", price: 26000, img: "images/55223216814.jpg" },
-  { id: "40137522044", cat: "thiep", short: "Thiệp tình yêu", name: "Thiệp tình yêu viết tay - postcard tỏ tình, tình yêu, tặng người yêu crush", price: 26000, img: "images/40137522044.jpg" },
-  { id: "49973297873", cat: "thiep", short: "Thiệp động lực", name: "Thiệp viết tay - postcard động lực dễ thương - quà tặng đồng nghiệp bạn bè", price: 26000, img: "images/49973297873.jpg" },
-  { id: "51923217267", cat: "thiep", short: "Thiệp giấy khen", name: "Thiệp giấy chứng nhận giấy khen viết tay dễ thương tặng sinh nhật tốt nghiệp tình yêu bạn bè", price: 26000, img: "images/51923217267.jpg" },
-  { id: "58023336755", cat: "thiep", short: "Thẻ lời chúc may mắn", name: "Bộ thẻ lời chúc may mắn hình hoạt hình tiếng Việt dễ thương", price: 15000, img: "images/58023336755.jpg" },
-  { id: "52423270379", cat: "phong-bi", short: "Bao thư trắng A6", name: "Bao thư trắng nắp xéo A6 16x11cm dày dặn", price: 6000, off: 40, img: "images/52423270379.jpg" },
-  { id: "51173408055", cat: "bookmark", short: "Bookmark nhựa cứng", name: "Bookmark đánh dấu sách nhựa cứng dễ thương", price: 15000, img: "images/51173408055.jpg" },
+  { id: "43437497763", cat: "thiep", slug: "thiep-sinh-nhat", short: "Thiệp sinh nhật", name: "Thiệp sinh nhật viết tay - postcard sinh nhật dễ thương", price: 26000, img: "images/43437497763.jpg" },
+  { id: "55223216814", cat: "thiep", slug: "thiep-giang-sinh", short: "Thiệp Giáng sinh", name: "Thiệp Giáng sinh viết tay - postcard tặng bạn bè, để bàn trang trí dễ thương", price: 26000, img: "images/55223216814.jpg" },
+  { id: "40137522044", cat: "thiep", slug: "thiep-tinh-yeu", short: "Thiệp tình yêu", name: "Thiệp tình yêu viết tay - postcard tỏ tình, tình yêu, tặng người yêu crush", price: 26000, img: "images/40137522044.jpg" },
+  { id: "49973297873", cat: "thiep", slug: "thiep-dong-luc", short: "Thiệp động lực", name: "Thiệp viết tay - postcard động lực dễ thương - quà tặng đồng nghiệp bạn bè", price: 26000, img: "images/49973297873.jpg" },
+  { id: "51923217267", cat: "thiep", slug: "thiep-giay-khen", short: "Thiệp giấy khen", name: "Thiệp giấy chứng nhận giấy khen viết tay dễ thương tặng sinh nhật tốt nghiệp tình yêu bạn bè", price: 26000, img: "images/51923217267.jpg" },
+  { id: "58023336755", cat: "thiep", slug: "the-loi-chuc-may-man", short: "Thẻ lời chúc may mắn", name: "Bộ thẻ lời chúc may mắn hình hoạt hình tiếng Việt dễ thương", price: 15000, img: "images/58023336755.jpg" },
+  { id: "52423270379", cat: "phong-bi", slug: "bao-thu-trang-a6", short: "Bao thư trắng A6", name: "Bao thư trắng nắp xéo A6 16x11cm dày dặn", price: 6000, off: 40, img: "images/52423270379.jpg" },
+  { id: "51173408055", cat: "bookmark", slug: "bookmark-nhua", short: "Bookmark nhựa cứng", name: "Bookmark đánh dấu sách nhựa cứng dễ thương", price: 15000, img: "images/51173408055.jpg" },
 ];
 
 const PAGES = {

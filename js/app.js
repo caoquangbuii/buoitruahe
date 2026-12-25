@@ -7,12 +7,13 @@ let query = "";
 const itemsOf = c => PRODUCTS.filter(p => p.cat === c.id);
 const ready = CATEGORIES.filter(c => itemsOf(c).length), soon = CATEGORIES.filter(c => !itemsOf(c).length);
 const catOf = p => CATEGORIES.find(c => c.id === p.cat);
+const pageUrl = p => `/san-pham/${p.slug}/`;
 const buyUrl = p => `https://shopee.vn/product/${SHOP.shopId}/${p.id}`;
 const ext = 'target="_blank" rel="noopener"';
 const photo = (p, alt = "") => `<img src="${p.img}" alt="${esc(alt)}" loading="lazy">`;
 
 /* ---------- Khối giao diện ---------- */
-const card = p => `<article class="card"><a href="#" data-product="${p.id}"><span class="pic">${photo(p)}${p.off ? `<i class="tag">-${p.off}%</i>` : ""}</span>
+const card = p => `<article class="card"><a href="${pageUrl(p)}" data-product="${p.id}"><span class="pic">${photo(p)}${p.off ? `<i class="tag">-${p.off}%</i>` : ""}</span>
   <strong>${money(p.price)}</strong><h3>${esc(p.name)}</h3></a></article>`;
 const heading = (t, href, tag = "h2") => `<div class="sec-h"><${tag}>${esc(t)}</${tag}>${href ? `<a href="${href}" aria-label="Xem thêm ${esc(t)}">Xem thêm</a>` : ""}</div>`;
 const grad = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
@@ -89,7 +90,7 @@ function openProduct(id) {
   const c = catOf(p);
   dlg.innerHTML = `<button class="x" data-close aria-label="Đóng">×</button><div class="pd"><div class="pd-pic">${photo(p, p.name)}</div><div>
     <a class="pd-cat" href="#dm-${c.id}">${esc(c.name)}</a><h2>${esc(p.name)}</h2><p class="pd-price">${money(p.price)}${p.off ? ` <i class="off">-${p.off}%</i>` : ""}</p>
-    <a class="btn" href="${buyUrl(p)}" ${ext}>Mua trên Shopee</a><p class="sub">Giá ghi nhận ngày ${SHOP.priceDate}. Mẫu, giá và khuyến mại mới nhất xem trên Shopee.</p></div></div>`;
+    <a class="btn" href="${buyUrl(p)}" ${ext}>Mua trên Shopee</a> <a class="more" href="${pageUrl(p)}">Xem chi tiết</a><p class="sub">Giá ghi nhận ngày ${SHOP.priceDate}. Mẫu, giá và khuyến mại mới nhất xem trên Shopee.</p></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
 
@@ -97,7 +98,7 @@ function openProduct(id) {
 const menu = open => { document.body.classList.toggle("menu", open); $("#burger").setAttribute("aria-expanded", open); $("#catToggle").setAttribute("aria-expanded", open || document.body.classList.contains("is-home")); };
 document.addEventListener("click", e => {
   const t = s => e.target.closest(s), el = t("[data-product]");
-  if (el) { e.preventDefault(); menu(false); return openProduct(el.dataset.product); }
+  if (el && !(e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); menu(false); return openProduct(el.dataset.product); }
   if (e.target === dlg || t("[data-close]")) dlg.close();
   if (document.body.classList.contains("menu") && !t("#cats") && !t("#burger") && !t("#catToggle")) menu(false);
 });
@@ -120,10 +121,10 @@ function route() {
   else if (a === "tim") { const words = fold(arg).split(/\s+/).filter(Boolean); $("#search").q.value = arg; listing(`KẾT QUẢ CHO “${arg}”`, PRODUCTS.filter(p => { const s = fold(`${p.name} ${p.short} ${catOf(p).name}`); return words.every(w => s.includes(w)); })); }
   else if (a === "trang" && Object.hasOwn(PAGES, arg)) textPage(PAGES[arg]);
   else textPage({ title: "Không tìm thấy trang", text: "Địa chỉ này không tồn tại. Chọn một danh mục hoặc quay về trang chủ." });
-  document.title = isHome ? "Buổi Trưa Hè – Thiệp và văn phòng phẩm" : $("h1", main).textContent + " – Buổi Trưa Hè";
+  document.title = isHome ? "Buổi Trưa Hè – Thiệp viết tay, bao thư A6, bookmark dễ thương" : $("h1", main).textContent + " – Buổi Trưa Hè";
   scrollTo(0, 0);
 }
-$("#cats").innerHTML = CATEGORIES.map(c => `<a href="#dm-${c.id}"><b>${esc(c.name)}</b></a>${itemsOf(c).map(p => `<a class="subcat" href="#" data-product="${p.id}">${esc(p.short)}</a>`).join("")}`).join("");
+$("#cats").innerHTML = CATEGORIES.map(c => `<a href="#dm-${c.id}"><b>${esc(c.name)}</b></a>${itemsOf(c).map(p => `<a class="subcat" href="${pageUrl(p)}" data-product="${p.id}">${esc(p.short)}</a>`).join("")}`).join("");
 const info = [["Địa chỉ: ", SHOP.address], ["Điện thoại: ", SHOP.phone], ["Zalo: ", SHOP.zalo], ["Email: ", SHOP.email]].filter(x => x[1]);
 $("#contact").innerHTML = info.map(([k, v]) => `<p>${k}${esc(v)}</p>`).join("");
 addEventListener("hashchange", route);

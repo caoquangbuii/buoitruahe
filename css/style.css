@@ -158,3 +158,15 @@ th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}th{backgroun
 @media(max-width:800px){.more-cats{grid-template-columns:1fr 1fr;gap:10px}.soon{gap:16px;align-items:flex-start}.soon>span{flex-basis:104px}}
 .page.short{min-height:0}
 @media(max-width:800px){.more-cats .tile-t{font-size:28px}.tile small{top:auto;bottom:4px;padding:0 8px;font-size:12px;line-height:19px}}
+
+/* Trang sản phẩm, bài viết và phần giới thiệu */
+.about{display:none}.is-home .about{display:block}
+.text h1{font-size:28px;line-height:1.25;margin-bottom:14px}.text h2{font-size:20px;line-height:1.35;margin:32px 0 10px}.text h3{font-size:16px;margin:18px 0 4px}
+.text h3+p{margin-top:0}.text ul{list-style:disc;padding-left:22px}.text p a{color:var(--brand);text-decoration:underline}
+.about .text p:first-child{margin-top:0}
+.sub-head{height:auto;padding-block:18px;justify-content:space-between}.sub-head .logo{width:120px;margin:0}
+.crumb{margin:20px 0;color:#5c5c5c}.crumb a{color:var(--brand)}
+.art-top{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:36px;align-items:start}
+.art-top img{width:100%;height:auto;border-radius:6px}.art-top h1{font-size:28px;line-height:1.25;margin-bottom:12px}
+.lead{font-size:16px;line-height:1.6;margin-bottom:18px;max-width:62ch}
+@media(max-width:800px){.sub-head .logo{width:92px}.art-top{grid-template-columns:1fr;gap:18px}.art-top h1,.text h1{font-size:24px}}
