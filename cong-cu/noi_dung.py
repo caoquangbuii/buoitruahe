@@ -194,3 +194,51 @@ HOI_THIET_KE = [
  ("Có tự thêm ảnh của mình vào thiệp được không?", "Hiện chưa. Bạn có thể chọn mẫu, viết chữ, thêm tối đa 3 sticker, đổi màu và thêm nhạc."),
  ("Muốn tặng thiệp giấy thì sao?", "Shop có <a href=\"/danh-muc/thiep/\">thiệp postcard để viết tay</a> bán trên Shopee. Bạn có thể soạn lời chúc ở đây trước rồi chép tay lên thiệp."),
 ]
+
+# Bài có ảnh riêng: anh = ảnh bìa (đường dẫn, mô tả, rộng, cao), nho = ảnh nhỏ trong danh sách bài, sp = sản phẩm hiện cuối bài.
+BAI_KHAC += [
+dict(slug="lam-thiep-online-gui-zalo", ngay="2026-12-25", img="43437497763", nut="Làm thiệp online gửi Zalo",
+  tt="Cách làm thiệp online gửi qua Zalo miễn phí",
+  title="Cách làm thiệp online gửi qua Zalo miễn phí, có tên người nhận",
+  desc="Làm thiệp online miễn phí rồi gửi qua Zalo trong 5 bước: chọn mẫu, ghi tên người nhận, viết lời chúc. So sánh gửi bằng link, ảnh hay clip.",
+  anh=("images/bai/lam-thiep-zalo.jpg", "Ba tấm thiệp online: pháo hoa năm mới, cành mai ngày Tết và sinh nhật", 1200, 630), nho="images/nho/lam-thiep-zalo.jpg",
+  lead="Để làm thiệp online gửi qua Zalo, bạn mở <a href=\"/thiet-ke-thiep/\">trang tự thiết kế thiệp</a>, chọn mẫu, ghi tên người nhận, viết lời chúc rồi bấm Gửi. Sau đó chép link dán vào khung chat Zalo, hoặc tải ảnh về và gửi như ảnh thường. Công cụ miễn phí, chạy ngay trên trình duyệt, không cần đăng nhập.",
+  than="""<h2>5 bước làm thiệp và gửi qua Zalo</h2>
+<ol><li><b>Chọn mẫu.</b> Mở <a href="/thiet-ke-thiep/">trang thiết kế thiệp</a>, bấm vào dịp rồi chọn mẫu bạn thích. Hiện có 49 mẫu, trong đó có 8 mẫu Tết, 6 mẫu năm mới và 6 mẫu sinh nhật.</li>
+<li><b>Ghi tên người nhận.</b> Bấm nút “Gửi bạn” ở phía trên, nhập tên như “Bà Nội” hay “Lan”, rồi chọn cách xưng hô. Lời chúc tự đổi theo, ví dụ gọi ông bà, xưng cháu.</li>
+<li><b>Viết lời chúc.</b> Ở ngăn “Lời”, chọn một câu có sẵn hoặc gõ câu của bạn, tối đa 320 ký tự.</li>
+<li><b>Trang trí nếu thích.</b> Đổi kiểu chữ, thêm tối đa 3 sticker, 2 hiệu ứng như pháo hoa hay cánh đào bay, và chọn nhạc.</li>
+<li><b>Bấm Gửi.</b> Chọn “Chép link”, mở Zalo, dán vào khung chat với người nhận rồi gửi. Nếu máy bạn hiện nút “Chia sẻ…”, bấm nút đó để chọn ứng dụng gửi luôn.</li></ol>
+<figure><img class="anh-rong" src="/images/bai/cac-buoc-lam-thiep.jpg" alt="Ba màn hình điện thoại: viết lời chúc, bấm Gửi để chép link, và phong bì người nhận sẽ mở" width="1200" height="820" loading="lazy"><figcaption>Từ trái sang: viết lời chúc, chép link, và phong bì hiện ra khi người nhận mở link.</figcaption></figure>
+<p><a class="btn" href="/thiet-ke-thiep/">Làm thiệp ngay</a></p>
+<h2>Nên gửi bằng link, ảnh hay clip?</h2>
+<p>Gửi link nếu muốn người nhận được mở phong bì và nghe nhạc. Gửi ảnh nếu người nhận lớn tuổi hoặc ít bấm link. Gửi clip nếu muốn đăng lên nhật ký hay story.</p>
+<div class="cuon"><table><thead><tr><th>Cách gửi</th><th>Người nhận thấy gì</th><th>Hợp nhất khi</th><th>Lưu ý</th></tr></thead><tbody>
+<tr><td><b>Link</b></td><td>Phong bì, thiệp động, có nhạc nếu bạn chọn</td><td>Gửi riêng từng người</td><td>Cần có mạng để mở. Ai có link đều đọc được</td></tr>
+<tr><td><b>Ảnh PNG</b></td><td>Thiệp tĩnh, khổ dọc 1080 x 1920</td><td>Ông bà, cha mẹ, nhóm gia đình</td><td>Không có hiệu ứng và nhạc</td></tr>
+<tr><td><b>Clip</b></td><td>Thiệp động dài 7 đến 18 giây</td><td>Đăng nhật ký, story</td><td>Giữ trang mở trong lúc quay clip</td></tr></tbody></table></div>
+<h2>Mẹo để thiệp online không bị xem là tin nhắn hàng loạt</h2>
+<ul><li><b>Ghi tên thật.</b> “Gửi Bà Nội” khiến người đọc biết thiệp làm riêng cho mình.</li>
+<li><b>Thêm một chi tiết riêng.</b> Nhắc bữa cơm vừa rồi, một chuyến đi, hay điều người đó đang chờ.</li>
+<li><b>Gửi kèm một câu nhắn.</b> Đường link đứng một mình dễ bị nghi là tin rác. Hãy viết trước: “Con làm tấm thiệp này tặng mẹ, mẹ bấm vào xem nhé.”</li>
+<li><b>Tự mở thử một lần.</b> Bấm vào link vừa gửi để chắc là thiệp hiện đúng, vì link khá dài và phải được chép trọn vẹn.</li></ul>
+<h2>Mẫu tin nhắn gửi kèm link thiệp</h2>
+<ul><li><b>Cho ông bà, cha mẹ:</b> “Con có làm tấm thiệp chúc Tết cả nhà. Bố mẹ bấm vào phong bì để mở nhé.”</li>
+<li><b>Cho bạn thân:</b> “Tui tự tay chọn từng cái sticker đó. Mở ra coi đi!”</li>
+<li><b>Cho người yêu:</b> “Có thư cho em. Đeo tai nghe rồi hẵng mở nhé.”</li>
+<li><b>Cho đồng nghiệp:</b> “Cảm ơn anh chị một năm qua. Em gửi mọi người tấm thiệp nhỏ ạ.”</li></ul>
+<p>Chưa biết viết gì bên trong thiệp, bạn xem <a href="/bai-viet/loi-chuc-nam-moi-2027/">30 lời chúc năm mới 2027</a> hoặc <a href="/bai-viet/viet-gi-trong-thiep/">gợi ý lời chúc theo từng dịp</a>.</p>
+<h2>Nên gửi thiệp vào lúc nào?</h2>
+<table><thead><tr><th>Dịp</th><th>Ngày</th><th>Thời điểm gợi ý</th></tr></thead><tbody>
+<tr><td>Năm mới dương lịch</td><td>1/1/2027</td><td>Tối 31/12 hoặc sáng 1/1</td></tr>
+<tr><td>Tết Đinh Mùi</td><td>Mùng Một là 6/2/2027</td><td>Chiều 30 Tết hoặc sáng mùng Một</td></tr>
+<tr><td>Valentine</td><td>14/2/2027</td><td>Buổi sáng, trước khi hẹn gặp</td></tr>
+<tr><td>Quốc tế Phụ nữ</td><td>8/3/2027</td><td>Đầu giờ sáng</td></tr></tbody></table>
+<h2>Khi nào nên chọn thiệp giấy?</h2>
+<p>Thiệp online hợp khi người nhận ở xa hoặc bạn cần gửi ngay. Nếu gặp trực tiếp hay tặng kèm quà, một tấm thiệp viết tay giữ được lâu hơn. Bạn có thể soạn lời chúc trên trang thiết kế trước, rồi chép tay lên [[sp:43437497763|thiệp sinh nhật]] hoặc [[sp:49973297873|thiệp động lực]] giá [[gia:43437497763]]. Xem thêm <a href="/danh-muc/thiep/">cách chọn thiệp theo người nhận</a>.</p>""",
+  faq=[("Làm thiệp gửi Zalo có cần tải ứng dụng không?", "Không. Bạn thiết kế trên trình duyệt của điện thoại hoặc máy tính. Người nhận bấm link là xem được, cũng không cần cài gì thêm."),
+   ("Có làm thiệp có ảnh của mình được không?", "Hiện công cụ chưa hỗ trợ tải ảnh riêng lên. Bạn chọn mẫu vẽ sẵn, thêm chữ, sticker, hiệu ứng và nhạc."),
+   ("Người khác có đọc được lời chúc trong thiệp không?", "Lời chúc nằm ngay trong đường link, không lưu trên máy chủ của shop. Ai có link đều mở được, nên bạn đừng ghi thông tin riêng tư như số tài khoản hay mật khẩu."),
+   ("Sửa thiệp sau khi đã gửi link được không?", "Không, link đã gửi giữ nguyên nội dung cũ. Bạn sửa lại rồi bấm Gửi để có link mới."),
+   ("Không nghe thấy nhạc khi mở thiệp thì làm sao?", "Kiểm tra âm lượng và chế độ im lặng của máy, rồi bấm “Nghe lại” dưới tấm thiệp. Nút này chỉ có khi người gửi đã chọn nhạc.")]),
+]

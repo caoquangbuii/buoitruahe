@@ -40,7 +40,7 @@ dienf = lambda f: [(q, dien(a)) for q, a in f]
 NHOM = [(c["ten"], cat_url(c), [(p["short"], url(p)) for p in trong(c)] if len(trong(c)) > 1 else []) for c in CO] + ([("DANH MỤC SẮP CÓ", SPM + "#sap-co", [])] if SAP else [])
 LIEN_HE = [f"{t}: {esc(g(k, js))}" for t, k in (("Địa chỉ", "address"), ("Điện thoại", "phone"), ("Zalo", "zalo"), ("Email", "email")) if g(k, js)]
 BAI_VIET = [dict(slug=BAI["slug"], title=BAI["title"], desc=BAI["desc"], ngay="2026-12-25", nut="Viết gì trong thiệp", img=P[0]["id"])] + BAI_KHAC
-MOI_NHAT = sorted(BAI_VIET, key=lambda k: k["ngay"], reverse=True)
+MOI_NHAT = sorted(reversed(BAI_VIET), key=lambda k: k["ngay"], reverse=True)
 DAU, CHAN = dau_trang(NHOM), chan_trang(NHOM, [(k["nut"], f"/bai-viet/{k['slug']}/") for k in MOI_NHAT[:3]], LIEN_HE)
 
 # ---------- Dữ liệu cho máy tìm kiếm ----------
@@ -130,7 +130,7 @@ def o_dm(n, c):
     return f'<a class="tile" href="{cat_url(c)}" aria-label="{c["ten"]}{"" if trong(c) else ", sắp có"}"><svg viewBox="0 0 380 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{grad(f"t{n}", *MAU_O[n % 3])}<rect width="380" height="190" fill="url(#t{n})"/><circle cx="300" cy="95" r="92" fill="#fff" opacity=".35"/>{cut(c["art"], [1, 4, 0][n % 3], 212, 12, .84)}<text x="24" y="88" class="tile-t">{c["banner"][0]}</text><text x="24" y="120" class="tile-t">{c["banner"][1]}</text></svg>{"" if trong(c) else "<small>Sắp có</small>"}</a>'
 dv = lambda ic, t, d: f"<li>{i(ic)}<div><b>{t}</b><p>{d}</p></div></li>"
 bia = f'<a class="cat-ban" href="{SPM}" aria-label="Tất cả sản phẩm"><svg viewBox="0 0 234 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{grad("sbn", "#fff3cc", "#f7cf70")}<rect width="234" height="580" fill="url(#sbn)"/><g fill="#fff" opacity=".35"><circle cx="30" cy="60" r="34"/><circle cx="190" cy="30" r="46"/><circle cx="205" cy="250" r="30"/><circle cx="22" cy="400" r="22"/></g><text x="117" y="104" class="ban-t">GỬI LỜI</text><text x="117" y="150" class="ban-t">THƯƠNG</text>{cut("envelope", 1, 17, 180, 1)}{cut("card", 3, 17, 360, 1)}</svg></a>'
-the_bai = lambda k: f'<a class="bai" href="/bai-viet/{k["slug"]}/"><img src="{nho(BY[k["img"]])}" alt="" width="440" height="440" loading="lazy"><span><b>{k["title"]}</b><i>{k["desc"]}</i></span></a>'
+the_bai = lambda k: f'<a class="bai" href="/bai-viet/{k["slug"]}/"><img src="{"/" + k["nho"] if "nho" in k else nho(BY[k["img"]])}" alt="" width="440" height="440" loading="lazy"><span><b>{k["title"]}</b><i>{k["desc"]}</i></span></a>'
 hd = dienf(HOI_DAP)
 DS_MAU_SO = len(re.findall(r"\bm\('([\w-]+)', '([^']+)', '(\w+)'", (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")))
 page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", "Buổi Trưa Hè bán thiệp sinh nhật, Giáng sinh, tình yêu, thẻ lời chúc, bao thư A6 và bookmark hình hoạt hình, giá 6.000₫ đến 26.000₫, đặt qua Shopee.", P[0]["img"], f'''<div class="wrap"><div class="hero"><div class="slider" role="region" aria-label="Nổi bật"><div class="track">{"".join(slide(n, s) for n, s in enumerate(SLIDES))}</div>
@@ -190,7 +190,7 @@ for p in P:
 
 # ---------- Bài viết ----------
 def bai(k, than, f, ds):
-    u = f"/bai-viet/{k['slug']}/"; im = BY[k["img"]]["img"]; tt = k.get("tt", k["title"])
+    u = f"/bai-viet/{k['slug']}/"; im = k["anh"][0] if "anh" in k else BY[k["img"]]["img"]; tt = k.get("tt", k["title"])
     dong = f'<p class="ngay">Buổi Trưa Hè · Đăng <time datetime="{k["ngay"]}">{vn(k["ngay"])}</time> · Cập nhật <time datetime="{{{{SUA}}}}">{{{{SUA_VN}}}}</time></p>'
     khac = [o for o in MOI_NHAT if o["slug"] != k["slug"]][:4]
     page(u, tt + TEN, k["desc"], im, f'''<article class="text"><h1>{k["title"]}</h1><!--ngay--><p class="lead">{k["lead"]}</p>
@@ -201,8 +201,9 @@ def bai(k, than, f, ds):
 dip = "".join(f'<h2>{t}</h2><ul>{"".join(f"<li>{w}</li>" for w in SP[n]["wish"])}</ul><p>Thiệp hợp dịp này: <a href="{url(BY[n])}">{SP[n]["h1"]}</a>.</p>' for t, n in BAI["dip"])
 bai({**BAI_VIET[0], "lead": BAI["lead"]}, f'<h2>Cách viết thiệp trong bốn bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BAI["steps"])}</ol>{dip}', BAI["faq"], P[:5])
 for k in BAI_KHAC:
-    anh = f'<img class="art-img" src="/{BY[k["img"]]["img"]}" alt="{esc(SP[k["img"]]["h1"])} của Buổi Trưa Hè" width="1024" height="1024" loading="lazy">'
-    bai({**k, "lead": dien(k["lead"])}, anh + dien(k["than"]), dienf(k["faq"]), P[-5:])
+    a = k.get("anh")
+    anh = f'<img class="anh-rong" src="/{a[0]}" alt="{esc(a[1])}" width="{a[2]}" height="{a[3]}">' if a else f'<img class="art-img" src="/{BY[k["img"]]["img"]}" alt="{esc(SP[k["img"]]["h1"])} của Buổi Trưa Hè" width="1024" height="1024" loading="lazy">'
+    bai({**k, "lead": dien(k["lead"])}, anh + dien(k["than"]), dienf(k["faq"]), P[:5] if a else P[-5:])
 td, md = "Bài viết: lời chúc, quà tặng, thư tay", "Các bài hướng dẫn của Buổi Trưa Hè: mẫu lời chúc theo dịp, gợi ý quà tặng nhỏ, cách viết thiệp và chọn bao thư."
 page(BV, td + TEN, md, P[0]["img"], f'<div class="text"><h1>{td}</h1><p class="lead">{md}</p></div><div class="ds-bai">{"".join(map(the_bai, MOI_NHAT))}</div>',
   [{"@type": "CollectionPage", "name": td, "url": U + BV, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f"{U}/bai-viet/{k['slug']}/", "name": k["title"]} for n, k in enumerate(MOI_NHAT)]}}], crumb=[("Bài viết", BV)])
@@ -227,7 +228,7 @@ page(TK, t3 + TEN, d3, "thiet-ke-thiep/anh-bia.jpg", f'''<section class="tk-dau"
 <div class="sec-h"><h2>CHỌN MẪU THIỆP</h2></div><div id="loc" role="group" aria-label="Lọc mẫu theo dịp"></div>
 <div class="tk-luoi">{o_mau}</div>
 <div class="text"><h2>Cách làm thiệp online trong 4 bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BUOC_THIET_KE)}</ol>
-<h2>Các mẫu thiệp theo dịp</h2><table><thead><tr><th>Dịp</th><th>Tên mẫu</th></tr></thead><tbody>{theo_dip}</tbody></table>{faq(HOI_THIET_KE)}</div>
+<h2>Các mẫu thiệp theo dịp</h2><table><thead><tr><th>Dịp</th><th>Tên mẫu</th></tr></thead><tbody>{theo_dip}</tbody></table>{faq(HOI_THIET_KE)}<!--phu-->{bai_lq([k for k in MOI_NHAT if "/thiet-ke-thiep/" in k.get("than", "")][:2] + [k for k in MOI_NHAT if k["slug"] in ("loi-chuc-nam-moi-2027", "viet-gi-trong-thiep")])}</div>
 {dau("THIỆP GIẤY ĐỂ VIẾT TAY", u_thiep)}{luoi(P[:5], "flat five")}
 <dialog class="hop" id="hop" aria-labelledby="hop-ten"><header><h2 id="hop-ten"></h2><button class="x" type="button" aria-label="Đóng">✕</button></header><div class="than" id="hop-than"></div></dialog>
 <dialog class="lam" id="lam" aria-label="Thiết kế thiệp"></dialog><div id="bao" popover="manual" role="status"></div>''',
