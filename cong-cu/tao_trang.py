@@ -46,7 +46,7 @@ DAU, CHAN = dau_trang(NHOM), chan_trang(NHOM, [(k["nut"], f"/bai-viet/{k['slug']
 # ---------- Dữ liệu cho máy tìm kiếm ----------
 SHOP_ID = {"@id": U + "/#shop"}
 ORG = {"@type": "OnlineStore", **SHOP_ID, "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "logo": U + "/images/logo.webp", "image": U + "/images/logo.webp", "description": txt(GIOI_THIEU),
-       "disambiguatingDescription": "Shop thiệp và văn phòng phẩm tại TP. Hồ Chí Minh, không phải bài thơ cùng tên.", "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"}, "sameAs": [SHOPEE]}
+       "disambiguatingDescription": "Shop thiệp và văn phòng phẩm tại TP. Hồ Chí Minh, không phải bài thơ cùng tên.", "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"}, "sameAs": [SHOPEE, YOUTUBE]}
 SITE = {"@type": "WebSite", "@id": U + "/#website", "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "inLanguage": "vi", "publisher": SHOP_ID}
 ld = lambda *a: '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [ORG, SITE, *a]}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 faqld = lambda f: {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in f]}
@@ -252,7 +252,7 @@ ngay = lambda u: max([so[u][1]] + [k["ngay"] for k in BAI_VIET if u == f"/bai-vi
 (R/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(f"<url><loc>{U}{u}</loc><lastmod>{ngay(u)}</lastmod><image:image><image:loc>{U}/{im}</image:loc></image:image></url>\n" for u, im, *_ in urls) + "</urlset>\n", "utf-8", newline="\n")
 (R/"robots.txt").write_text(f"# Mọi máy tìm kiếm, kể cả máy tìm kiếm AI, đều được đọc trang này.\nUser-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n", "utf-8", newline="\n")
 muc = lambda dk: "".join(f"- [{t}]({U}{u}): {d}\n" for u, _, t, d in urls if dk(u))
-(R/"llms.txt").write_text(f"# Buổi Trưa Hè (buoitruahe)\n\n> {txt(GIOI_THIEU)}\n\nĐặt hàng và thanh toán đều trên Shopee: {SHOPEE}. Giá ghi nhận ngày {NGAY}, giá mới nhất xem trên Shopee.\n\n## Sản phẩm\n\n"
+(R/"llms.txt").write_text(f"# Buổi Trưa Hè (buoitruahe)\n\n> {txt(GIOI_THIEU)}\n\nĐặt hàng và thanh toán đều trên Shopee: {SHOPEE}. Giá ghi nhận ngày {NGAY}, giá mới nhất xem trên Shopee.\n\nKênh YouTube chính thức: {YOUTUBE}\n\n## Sản phẩm\n\n"
   + "".join(f"- [{h1sp(p)}]({U}{url(p)}): {vnd(p['price'])}. {txt(BANG[p['id']][1])}. Hợp dịp: {BANG[p['id']][0]}.\n" for p in P) + "\n## Danh mục và công cụ\n\n" + muc(lambda u: u.startswith("/danh-muc/") or u in (SPM, TK))
   + "\n## Bài hướng dẫn\n\n" + muc(lambda u: u.startswith(BV) and u != BV) + "\n## Về shop\n\n" + muc(lambda u: u in (GT, HD)), "utf-8", newline="\n")
 

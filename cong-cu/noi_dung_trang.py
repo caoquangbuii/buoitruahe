@@ -66,6 +66,7 @@ GIOI_THIEU_TRANG = dict(h1="Giới thiệu shop Buổi Trưa Hè", title="Giới
 <tr><th>Lĩnh vực</th><td>Thiệp viết tay, thẻ lời chúc, bao thư, bookmark</td></tr>
 <tr><th>Khu vực</th><td>TP. Hồ Chí Minh</td></tr>
 <tr><th>Nơi bán</th><td><a href="https://shopee.vn/buoitruahe" target="_blank" rel="noopener">shopee.vn/buoitruahe</a></td></tr>
+<tr><th>YouTube</th><td><a href="https://www.youtube.com/@buoitruahe" target="_blank" rel="noopener">youtube.com/@buoitruahe</a></td></tr>
 <tr><th>Khoảng giá</th><td>[[gia:{BT}]] đến [[gia:{SN}]] (ngày [[ngay]])</td></tr>
 <tr><th>Đánh giá</th><td>4,9/5 từ 21 lượt trên Shopee (ngày [[ngay]])</td></tr>
 <tr><th>Trang web</th><td>buoitruahe.shop</td></tr></tbody></table>
@@ -80,4 +81,4 @@ GIOI_THIEU_TRANG = dict(h1="Giới thiệu shop Buổi Trưa Hè", title="Giới
 <h2>Thông tin trên trang lấy từ đâu</h2><p>Tên, giá và mẫu sản phẩm lấy từ gian hàng Shopee và ảnh sản phẩm của shop. Giá có ghi ngày ghi nhận. Khi trang và Shopee khác nhau, bạn theo thông tin trên Shopee.</p>""",
   faq=[("Buổi Trưa Hè ở trang này là gì?", "Là tên một shop thiệp và văn phòng phẩm tại TP. Hồ Chí Minh. Shop trùng tên với bài thơ “Buổi trưa hè”, trang này không nói về bài thơ."),
    ("Shop có cửa hàng để tới mua trực tiếp không?", "Shop bán qua Shopee. Trang chưa có thông tin về cửa hàng trực tiếp."),
-   ("Trang web chính thức của shop là gì?", "Là buoitruahe.shop. Gian hàng để đặt mua là shopee.vn/buoitruahe.")])
+   ("Trang web chính thức của shop là gì?", "Là buoitruahe.shop. Gian hàng để đặt mua là shopee.vn/buoitruahe, kênh YouTube là youtube.com/@buoitruahe.")])
