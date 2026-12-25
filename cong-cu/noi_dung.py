@@ -184,3 +184,13 @@ dict(slug="bao-thu-a6-dung-giay-gi", ngay="2026-12-25", img="52423270379", nut="
 <p>Buổi Trưa Hè có [[sp:52423270379|bao thư trắng A6 nắp xéo]] giá [[gia:52423270379]], ghi nhận ngày [[ngay]]. Chưa biết viết gì, bạn xem <a href="/bai-viet/viet-gi-trong-thiep/">gợi ý lời chúc theo từng dịp</a>.</p>""",
   faq=[("Giấy A6 kích thước bao nhiêu?", "Giấy A6 là 14,8 x 10,5 cm, bằng một phần tư tờ A4."), ("Bao thư A6 đựng được tiền mừng không?", "Được. Tờ 500.000₫ dài khoảng 15,2 cm nên để phẳng vừa trong bao dài 16 cm."), ("Bao thư A6 và C6 khác nhau thế nào?", "C6 là khổ bao tiêu chuẩn 16,2 x 11,4 cm, làm ra để đựng giấy A6. “Bao thư A6” là cách gọi thông dụng cho bao đựng vừa giấy A6, kích thước có thể chênh vài milimét tùy nơi bán.")]),
 ]
+
+# Trang tự thiết kế thiệp
+BUOC_THIET_KE = ["<b>Chọn dịp và mẫu:</b> Tết, năm mới, sinh nhật, Valentine, 8/3, Giáng sinh hoặc cảm ơn.", "<b>Viết lời chúc:</b> ghi tên người nhận, chọn cách xưng hô rồi lấy câu có sẵn hoặc tự viết.", "<b>Trang trí:</b> đổi kiểu chữ, thêm sticker, tuyết rơi, pháo hoa hoặc nhạc.", "<b>Bấm Gửi:</b> chép link gửi qua Zalo, Messenger, hoặc tải ảnh PNG và clip."]
+HOI_THIET_KE = [
+ ("Làm thiệp online ở đây có mất phí không?", "Không. Bạn thiết kế, gửi link và tải ảnh miễn phí, không cần tạo tài khoản."),
+ ("Người nhận xem thiệp bằng cách nào?", "Người nhận bấm vào link, mở phong bì trên màn hình là thấy thiệp. Không cần cài ứng dụng."),
+ ("Lời chúc của tôi có bị lưu lại không?", "Trang không gửi lời chúc về máy chủ của shop. Nội dung nằm trong chính đường link, nên ai có link đều đọc được. Bản đang làm dở được lưu trong trình duyệt của bạn."),
+ ("Có tự thêm ảnh của mình vào thiệp được không?", "Hiện chưa. Bạn có thể chọn mẫu, viết chữ, thêm tối đa 3 sticker, đổi màu và thêm nhạc."),
+ ("Muốn tặng thiệp giấy thì sao?", "Shop có <a href=\"/#dm-thiep\">thiệp postcard để viết tay</a> bán trên Shopee. Bạn có thể soạn lời chúc ở đây trước rồi chép tay lên thiệp."),
+]

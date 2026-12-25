@@ -172,3 +172,5 @@ th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}th{backgroun
 @media(max-width:800px){.sub-head .logo{width:92px}.art-top{grid-template-columns:1fr;gap:18px}.art-top h1,.text h1{font-size:24px}}
 .art-img{max-width:min(420px,100%);height:auto;border-radius:6px;margin:20px 0}.text li a,.text td a{color:var(--brand);text-decoration:underline}.text th,.text td{vertical-align:top}.text td:nth-child(2):nth-last-child(2){white-space:nowrap}
 .text tbody th{text-align:left;white-space:nowrap}.text h2 a{color:var(--brand)}
+.tk-moi{display:grid;grid-template-columns:1fr 1fr;margin-top:36px;border-radius:8px;overflow:hidden;background:#eef6e2}.tk-moi span{padding:28px 32px;align-self:center}.tk-moi b{display:block;font-size:26px;line-height:1.25;color:#264d33}.tk-moi i{display:block;font-style:normal;font-size:16px;margin:10px 0 18px}.tk-moi em{font-style:normal}.tk-moi img{width:100%;height:100%;max-height:270px;object-fit:cover}.tk-moi:hover{box-shadow:0 0 0 3px var(--brand)}
+@media(max-width:800px){.tk-moi{grid-template-columns:1fr}.tk-moi span{padding:18px;order:2}.tk-moi b{font-size:22px}.tk-moi img{max-height:200px}}

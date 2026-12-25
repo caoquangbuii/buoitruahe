@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bạn có một tấm thiệp | Buổi Trưa Hè</title>
+<meta property="og:title" content="Bạn có một tấm thiệp">
+<meta property="og:description" content="Bấm để mở phong bì và đọc lời chúc.">
+<meta property="og:image" content="https://buoitruahe.shop/thiet-ke-thiep/anh-bia.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600&family=Charm&family=Dancing+Script:wght@500;600&family=EB+Garamond:wght@500;600&family=Ephesis&family=Great+Vibes&family=Kolker+Brush&family=Patrick+Hand&family=Playfair+Display:wght@500;600;700&family=Prata&family=Quicksand:wght@500;600&family=Water+Brush&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="tk.css">
+</head>
+<body class="tk-nhan">
+<main class="nhan" id="nhan"><noscript><p>Trang này cần bật JavaScript để hiện thiệp.</p></noscript></main>
+<div id="bao" popover="manual" role="status"></div>
+<script src="js/tranh.js"></script><script src="js/tranh-them.js"></script><script src="js/du-lieu.js"></script><script src="js/ve.js"></script><script src="js/chung.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { tao, nut } = UI, nhan = document.getElementById('nhan');
+  const ma = (location.hash.match(/^#t=(.+)$/) || [])[1], o = ma && DL.sachThiep(DL.mo(ma));
+  addEventListener('hashchange', () => location.reload());
+  if (!o) { nhan.append(tao('div', {}, tao('h1', {}, 'Link thiệp bị thiếu hoặc hỏng'), tao('p', {}, 'Bạn nhờ người gửi chép lại trọn link nhé.'), tao('a', { class: 'nut', href: './' }, 'Tự làm một tấm thiệp'))); return; }
+  const mau = DL.mau(o.m), tu = o.g || o.x[1];
+  const bi = tao('button', { class: 'phong-bi', type: 'button', onclick: mo }, tao('i', { 'aria-hidden': 'true' }, (o.s || tu)[0].toUpperCase()), `${tu[0].toUpperCase() + tu.slice(1)} gửi ${o.n || o.x[0]}`);
+  nhan.append(tao('div', {}, tao('h1', {}, 'Bạn có một tấm thiệp'), bi, tao('p', {}, 'Bấm vào phong bì để mở')));
+  function mo() {
+    const cv = tao('canvas', { role: 'img', 'aria-label': `${mau.ten}. ${o.c}. ${o.l}` });
+    nhan.replaceChildren(tao('div', {}, cv, tao('div', { class: 'hang' }, o.nh !== null && nut('♪ Nghe lại', () => Ve.choi(o)), nut('Tải ảnh', async () => { try { DL.taiTep(await Ve.xuatAnh(o), 'thiep.png'); } catch (e) { UI.bao(e.message); } }), tao('a', { class: 'nut do', href: './' }, 'Làm thiệp gửi lại')), tao('p', {}, 'Thiệp làm tại ', tao('a', { href: '/' }, 'Buổi Trưa Hè'))));
+    Ve.may(cv).cap(o); if (o.nh !== null) Ve.choi(o);
+  }
+})();
+</script>
+</body>
+</html>

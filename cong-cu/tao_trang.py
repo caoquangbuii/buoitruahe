@@ -122,6 +122,26 @@ for k in BAI_KHAC:
     ar = {**art, "headline": k["title"], "description": k["desc"], "image": f"{U}/{im}", "datePublished": k["ngay"], "mainEntityOfPage": U + b2}
     page(b2, k.get("tt", k["nut"] + ": gợi ý quà nhỏ") + " | Buổi Trưa Hè", k["desc"], im, body, ld(ar, ORG, crumb(("Trang chủ", "/"), (k["title"], b2)), faqld(f)), "article"); urls.append(b2)
 
+# Trang tự thiết kế thiệp (mẫu lấy từ thiet-ke-thiep/js/du-lieu.js)
+TK = "/thiet-ke-thiep/"; dl = (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")
+DS_MAU = re.findall(r"\bm\('([\w-]+)', '([^']+)', '(\w+)'", dl); DS_DIP = dict(re.findall(r"^\s+(\w+): \{ ten: '([^']+)'", dl, re.M))
+assert len(DS_MAU) == len(set(DS_MAU)) and all(d in DS_DIP for _, _, d in DS_MAU)
+phong = "\n".join(re.findall(r'<link rel="(?:preconnect|stylesheet)" href="https://fonts[^>]*>', (R/"thiet-ke-thiep/xem.html").read_text("utf-8")))
+t3 = "Tự thiết kế thiệp chúc mừng online miễn phí"
+d3 = f"Tự làm thiệp online miễn phí với {len(DS_MAU)} mẫu Tết, sinh nhật, Valentine, 8/3. Thêm tên, lời chúc, nhạc rồi gửi link hoặc tải ảnh."
+f3 = [(q, a) for q, a in HOI_THIET_KE]
+kich = "".join(f'<script defer src="js/{x}.js"></script>' for x in ("tranh", "tranh-them", "du-lieu", "ve", "chung", "lam-thiep", "trang"))
+luoi = "".join(f'<button type="button" class="tk-mau" data-id="{i}" data-dip="{d}"><canvas width="360" height="640" data-mau="{i}" aria-hidden="true"></canvas><span class="an">Thiết kế thiệp {DS_DIP[d]}: </span>{n}</button>' for i, n, d in DS_MAU)
+page(TK, t3 + " | Buổi Trưa Hè", d3, "thiet-ke-thiep/anh-bia.jpg", f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Tự thiết kế thiệp</nav>
+<section class="tk-dau"><div><h1>Tự thiết kế thiệp, gửi người thương</h1><p class="lead">Chọn một trong {len(DS_MAU)} mẫu, viết tên và lời chúc, thêm sticker, hiệu ứng, nhạc. Gửi bằng link, ảnh hoặc clip. Miễn phí, không cần đăng nhập.</p><button type="button" class="btn" id="bat-dau">Bắt đầu thiết kế</button></div><img src="anh-bia.jpg" alt="Ba mẫu thiệp Tết, sinh nhật và Valentine làm trên trang Buổi Trưa Hè" width="1200" height="630"></section>
+<div class="sec-h"><h2>CHỌN MẪU THIỆP</h2></div><div id="loc" role="group" aria-label="Lọc mẫu theo dịp"></div>
+<div class="tk-luoi">{luoi}</div>
+<div class="text"><h2>Cách làm thiệp online trong 4 bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BUOC_THIET_KE)}</ol>{faq(f3)}</div>
+<div class="sec-h"><h2>THIỆP GIẤY ĐỂ VIẾT TAY</h2><a href="/#dm-thiep">Xem thêm</a></div><div class="grid flat five">{"".join(card(p) for p in P[:5])}</div>
+<dialog class="hop" id="hop" aria-labelledby="hop-ten"><header><h2 id="hop-ten"></h2><button class="x" type="button" aria-label="Đóng">✕</button></header><div class="than" id="hop-than"></div></dialog>
+<dialog class="lam" id="lam" aria-label="Thiết kế thiệp"></dialog><div id="bao" popover="manual" role="status"></div>''',
+  phong + '\n<link rel="stylesheet" href="tk.css">\n' + ld({"@type": "WebApplication", "name": t3, "url": U + TK, "applicationCategory": "DesignApplication", "operatingSystem": "Web", "inLanguage": "vi", "description": d3, "image": U + TK + "anh-bia.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "VND"}, "publisher": {"@id": U + "/#shop"}}, ORG, crumb(("Trang chủ", "/"), (t3, TK)), faqld(f3)) + kich, "website"); urls.append(TK)
+
 # Trang tổng hợp bài viết
 ds = [(k["slug"], k["title"], k["desc"]) for k in reversed(BAI_KHAC)] + [(BAI["slug"], BAI["title"], BAI["desc"])]
 td = "Bài viết: lời chúc, quà tặng, thư tay"; md = "Các bài hướng dẫn của Buổi Trưa Hè: mẫu lời chúc theo dịp, gợi ý quà tặng nhỏ, cách viết thiệp và chọn bao thư."
@@ -135,7 +155,7 @@ def put(k, v):
     idx, n = re.subn(rf"<!--{k}-->.*?<!--/{k}-->", lambda m: f"<!--{k}-->{v}<!--/{k}-->", idx, flags=re.S); assert n == 1, k
 put("ld", ld(ORG, {"@type": "WebSite", "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "inLanguage": "vi", "publisher": {"@id": U + "/#shop"}}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": U + url(p), "name": SP[p["id"]]["h1"]} for i, p in enumerate(P)]}, faqld(hd)))
 put("sp", f'<div class="wrap"><h1>Buổi Trưa Hè – Thiệp và văn phòng phẩm</h1><h2>Sản phẩm của shop</h2><div class="grid flat">{"".join(map(card, P))}</div></div>')
-put("gt", f'<section class="wrap about"><div class="sec-h"><h2>VỀ BUỔI TRƯA HÈ</h2></div><div class="text"><p>{GIOI_THIEU}</p>{faq(hd)}<h2>Bài viết</h2><ul><li><a href="{b}">{BAI["title"]}</a></li>{"".join(f'<li><a href="/bai-viet/{k["slug"]}/">{k["title"]}</a></li>' for k in BAI_KHAC)}</ul></div></section>')
+put("gt", f'<section class="wrap about"><div class="sec-h"><h2>VỀ BUỔI TRƯA HÈ</h2></div><div class="text"><p>{GIOI_THIEU}</p>{faq(hd)}<h2>Tự thiết kế thiệp</h2><p><a href="{TK}">Làm thiệp chúc mừng online miễn phí</a> với {len(DS_MAU)} mẫu, gửi bằng link, ảnh hoặc clip.</p><h2>Bài viết</h2><ul><li><a href="{b}">{BAI["title"]}</a></li>{"".join(f'<li><a href="/bai-viet/{k["slug"]}/">{k["title"]}</a></li>' for k in BAI_KHAC)}</ul></div></section>')
 (R/"index.html").write_text(idx, "utf-8", newline="\n")
 d = datetime.date.today().isoformat()
 (R/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{U}{u}</loc><lastmod>{d}</lastmod></url>\n" for u in urls) + "</urlset>\n", "utf-8")
