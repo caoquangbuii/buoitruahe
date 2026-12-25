@@ -8,7 +8,7 @@
     const chon = o.map((x) => [x.dataset.ten, so(x)]).filter(([, n]) => n), t = chon.reduce((a, [, n]) => a + n, 0);
     o.forEach((x) => { x.querySelector("[data-buoc='-1']").disabled = !so(x); });
     tong.textContent = t ? `Bạn đang chọn ${t} chiếc, tạm tính ${tien(t * gia)}` : "Bạn chưa chọn mẫu nào";
-    tin.value = t ? `Chào shop, mình muốn đặt trước bộ bookmark Trưa Hè:\n${chon.map(([a, n]) => `- ${a}: ${n} chiếc`).join("\n")}\nTổng: ${t} chiếc x ${tien(gia)} = ${tien(t * gia)}, chưa gồm phí giao hàng.\nShop xác nhận giúp mình giá và ngày giao dự kiến nhé.` : "";
+    tin.value = t ? `Chào shop, mình muốn đặt trước bộ bookmark Trưa Hè:\n${chon.map(([a, n]) => `- ${a}: ${n} chiếc`).join("\n")}\nTổng: ${t} chiếc x ${tien(gia)} = ${tien(t * gia)}, chưa gồm phí giao hàng.\nShop xác nhận giúp mình để mình đặt hàng trên Shopee nhé.` : "";
     tin.hidden = !t; nut.classList.toggle("tat", !t); nut.setAttribute("aria-disabled", String(!t)); bao.textContent = "";
   };
   o.forEach((x) => {
