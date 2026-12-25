@@ -198,6 +198,7 @@ HOI_THIET_KE = [
 # Bài có ảnh riêng: anh = ảnh bìa (đường dẫn, mô tả, rộng, cao), nho = ảnh nhỏ trong danh sách bài, sp = sản phẩm hiện cuối bài.
 BAI_KHAC += [
 dict(slug="lam-thiep-online-gui-zalo", ngay="2026-12-25", img="43437497763", nut="Làm thiệp online gửi Zalo",
+  video=dict(id="DHCaLAzRoiU", ten="Làm thiệp Tết online gửi ông bà qua Zalo, miễn phí", mo="Video 37 giây hướng dẫn làm thiệp Tết online: chọn mẫu, ghi tên người nhận, chọn lời chúc, chép link và gửi qua Zalo.", ngay="2026-12-25T13:20:00+07:00", dai="PT37S"),
   tt="Cách làm thiệp online gửi qua Zalo miễn phí",
   title="Cách làm thiệp online gửi qua Zalo miễn phí, có tên người nhận",
   desc="Làm thiệp online miễn phí rồi gửi qua Zalo trong 5 bước: chọn mẫu, ghi tên người nhận, viết lời chúc. So sánh gửi bằng link, ảnh hay clip.",
@@ -211,6 +212,7 @@ dict(slug="lam-thiep-online-gui-zalo", ngay="2026-12-25", img="43437497763", nut
 <li><b>Bấm Gửi.</b> Chọn “Chép link”, mở Zalo, dán vào khung chat với người nhận rồi gửi. Nếu máy bạn hiện nút “Chia sẻ…”, bấm nút đó để chọn ứng dụng gửi luôn.</li></ol>
 <figure><img class="anh-rong" src="/images/bai/cac-buoc-lam-thiep.jpg" alt="Ba màn hình điện thoại: viết lời chúc, bấm Gửi để chép link, và phong bì người nhận sẽ mở" width="1200" height="820" loading="lazy"><figcaption>Từ trái sang: viết lời chúc, chép link, và phong bì hiện ra khi người nhận mở link.</figcaption></figure>
 <p><a class="btn" href="/thiet-ke-thiep/">Làm thiệp ngay</a></p>
+[[video]]
 <h2>Nên gửi bằng link, ảnh hay clip?</h2>
 <p>Gửi link nếu muốn người nhận được mở phong bì và nghe nhạc. Gửi ảnh nếu người nhận lớn tuổi hoặc ít bấm link. Gửi clip nếu muốn đăng lên nhật ký hay story.</p>
 <div class="cuon"><table><thead><tr><th>Cách gửi</th><th>Người nhận thấy gì</th><th>Hợp nhất khi</th><th>Lưu ý</th></tr></thead><tbody>

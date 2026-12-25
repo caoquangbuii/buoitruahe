@@ -189,6 +189,14 @@ for p in P:
     page(u, s["h1"] + TEN, s["desc"], p["img"], body, [prod, faqld(f)], "product", crumb=[("Sản phẩm", SPM), *giua, (p["short"], u)])
 
 # ---------- Bài viết ----------
+# Bài có video: khoá video = dict(id, ten, mo, ngay, dai), chỗ đặt trong bài ghi [[video]]
+def video(k):
+    v = k.get("video")
+    return f'''<h2 id="video">Xem video hướng dẫn</h2><iframe class="video-doc" src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["ten"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p>{v["mo"]} <a href="https://www.youtube.com/shorts/{v["id"]}" {EXT}>Xem trên YouTube</a>.</p>''' if v else ""
+def video_ld(k):
+    v = k.get("video")
+    return [{"@type": "VideoObject", "name": v["ten"], "description": v["mo"], "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v["ngay"], "duration": v["dai"], "embedUrl": f"https://www.youtube.com/embed/{v['id']}", "inLanguage": "vi", "publisher": SHOP_ID}] if v else []
 def bai(k, than, f, ds):
     u = f"/bai-viet/{k['slug']}/"; im = k["anh"][0] if "anh" in k else BY[k["img"]]["img"]; tt = k.get("tt", k["title"])
     dong = f'<p class="ngay">Buổi Trưa Hè · Đăng <time datetime="{k["ngay"]}">{vn(k["ngay"])}</time> · Cập nhật <time datetime="{{{{SUA}}}}">{{{{SUA_VN}}}}</time></p>'
@@ -197,13 +205,13 @@ def bai(k, than, f, ds):
 {than}
 {faq(f)}<!--phu-->{bai_lq(khac)}</article>
 {dau("SẢN PHẨM CỦA SHOP", SPM)}{luoi(ds, "flat five")}'''.replace("<!--ngay-->", dong),
-      [{"@type": "Article", "headline": k["title"], "description": k["desc"], "image": f"{U}/{im}", "datePublished": k["ngay"], "dateModified": "{{SUA}}", "inLanguage": "vi", "author": SHOP_ID, "publisher": SHOP_ID, "mainEntityOfPage": U + u}, faqld(f)], "article", crumb=[("Bài viết", BV), (k["nut"], u)], dang=k["ngay"])
+      [{"@type": "Article", "headline": k["title"], "description": k["desc"], "image": f"{U}/{im}", "datePublished": k["ngay"], "dateModified": "{{SUA}}", "inLanguage": "vi", "author": SHOP_ID, "publisher": SHOP_ID, "mainEntityOfPage": U + u}, faqld(f)] + video_ld(k), "article", crumb=[("Bài viết", BV), (k["nut"], u)], dang=k["ngay"])
 dip = "".join(f'<h2>{t}</h2><ul>{"".join(f"<li>{w}</li>" for w in SP[n]["wish"])}</ul><p>Thiệp hợp dịp này: <a href="{url(BY[n])}">{SP[n]["h1"]}</a>.</p>' for t, n in BAI["dip"])
 bai({**BAI_VIET[0], "lead": BAI["lead"]}, f'<h2>Cách viết thiệp trong bốn bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BAI["steps"])}</ol>{dip}', BAI["faq"], P[:5])
 for k in BAI_KHAC:
     a = k.get("anh")
     anh = f'<img class="anh-rong" src="/{a[0]}" alt="{esc(a[1])}" width="{a[2]}" height="{a[3]}">' if a else f'<img class="art-img" src="/{BY[k["img"]]["img"]}" alt="{esc(SP[k["img"]]["h1"])} của Buổi Trưa Hè" width="1024" height="1024" loading="lazy">'
-    bai({**k, "lead": dien(k["lead"])}, anh + dien(k["than"]), dienf(k["faq"]), P[:5] if a else P[-5:])
+    bai({**k, "lead": dien(k["lead"])}, anh + dien(k["than"].replace("[[video]]", video(k))), dienf(k["faq"]), P[:5] if a else P[-5:])
 td, md = "Bài viết: lời chúc, quà tặng, thư tay", "Các bài hướng dẫn của Buổi Trưa Hè: mẫu lời chúc theo dịp, gợi ý quà tặng nhỏ, cách viết thiệp và chọn bao thư."
 page(BV, td + TEN, md, P[0]["img"], f'<div class="text"><h1>{td}</h1><p class="lead">{md}</p></div><div class="ds-bai">{"".join(map(the_bai, MOI_NHAT))}</div>',
   [{"@type": "CollectionPage", "name": td, "url": U + BV, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f"{U}/bai-viet/{k['slug']}/", "name": k["title"]} for n, k in enumerate(MOI_NHAT)]}}], crumb=[("Bài viết", BV)])

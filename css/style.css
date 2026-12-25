@@ -202,3 +202,4 @@ body:not(.is-home) .cats{height:auto;max-height:420px}
 .text .xuong td{white-space:normal}
 .anh-rong{width:100%;height:auto;border-radius:8px;margin:20px 0 8px}figure{margin:24px 0}figcaption{color:#5c5c5c;font-size:14px}.text p a.btn{color:#fff;text-decoration:none}
 .art>.text:first-child{margin-top:26px}
+.video-doc{display:block;width:100%;max-width:320px;aspect-ratio:9/16;border:0;border-radius:8px;margin:12px 0;background:#17301f}
