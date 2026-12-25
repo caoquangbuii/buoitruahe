@@ -5,6 +5,7 @@ from khung import *
 from noi_dung import *
 from noi_dung_trang import *
 from noi_dung_dip import *
+from danh_muc_sap_co import DS_SAP_CO
 R = GOC; U = "https://buoitruahe.shop"; HOM_NAY = datetime.date.today().isoformat()
 js = (R/"js/data.js").read_text("utf-8")
 g = lambda k, s: (re.search(r"\b" + k + r': "([^"]*)"', s) or [0, ""])[1]
@@ -32,7 +33,7 @@ h1sp = lambda p: SP[p["id"]]["h1"]
 webp = lambda p, co: "/" + p["img"].replace("images/", f"images/{co}/").replace(".jpg", ".webp")
 nho = lambda p: webp(p, "nho")
 def cat_url(c):
-    ds = trong(c); return f"/danh-muc/{c['id']}/" if len(ds) > 1 else url(ds[0]) if ds else SPM + "#sap-co"
+    ds = trong(c); return f"/danh-muc/{c['id']}/" if len(ds) > 1 else url(ds[0]) if ds else f"/danh-muc/{c['id']}/" if c["id"] in DS_SAP_CO else SPM + "#sap-co"
 def dien(s):
     s = re.sub(r"\[\[gia:(\d+)\]\]", lambda m: vnd(BY[m[1]]["price"]), s)
     s = re.sub(r"\[\[sp:(\d+)\|([^\]]+)\]\]", lambda m: f'<a href="{url(BY[m[1]])}">{m[2]}</a>', s)
@@ -40,7 +41,7 @@ def dien(s):
 dienf = lambda f: [(q, dien(a)) for q, a in f]
 
 DS_MAU_SO = len(re.findall(r"\bm\('([\w-]+)', '([^']+)', '(\w+)'", (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")))
-NHOM = [(c["ten"], cat_url(c), [(p["short"], url(p)) for p in trong(c)] if len(trong(c)) > 1 else []) for c in CO] + ([("DANH MỤC SẮP CÓ", SPM + "#sap-co", [])] if SAP else [])
+NHOM = [(c["ten"], cat_url(c), [(p["short"], url(p)) for p in trong(c)] if len(trong(c)) > 1 else []) for c in CO] + ([("DANH MỤC SẮP CÓ", SPM + "#sap-co", [(DS_SAP_CO[c["id"]]["ten"], cat_url(c)) for c in SAP if c["id"] in DS_SAP_CO])] if SAP else [])
 LIEN_HE = [f"{t}: {esc(g(k, js))}" for t, k in (("Địa chỉ", "address"), ("Điện thoại", "phone"), ("Zalo", "zalo"), ("Email", "email")) if g(k, js)]
 BAI_VIET = [dict(slug=BAI["slug"], title=BAI["title"], desc=BAI["desc"], ngay="2026-12-25", nut="Viết gì trong thiệp", img=P[0]["id"])] + BAI_KHAC
 MOI_NHAT = sorted(reversed(BAI_VIET), key=lambda k: k["ngay"], reverse=True)
@@ -162,7 +163,7 @@ page(SPM, k["title"] + TEN, k["desc"], P[0]["img"], f'''<div class="text"><h1>{k
 <div class="list-bar"><span><span id="dem">{len(P)} sản phẩm</span> <a class="more" id="xoa-tim" href="{SPM}" hidden>Xem tất cả</a></span><label hidden>Sắp xếp <select id="sort"><option value="">Mặc định</option><option value="up">Giá thấp đến cao</option><option value="down">Giá cao đến thấp</option></select></label></div>
 <div class="grid flat" id="ds-sp">{"".join(card(p, "h2") for p in P)}</div><p class="empty" id="khong-co" hidden>Không tìm thấy sản phẩm phù hợp. Thử từ khóa ngắn hơn hoặc <a href="{SPM}">xem tất cả sản phẩm</a>.</p>
 <div class="text rong"><h2>Bảng giá và công dụng</h2>{bang(P)}{faq(f)}
-{f"""<h2 id="sap-co">Danh mục sắp có</h2><p>Các nhóm hàng dưới đây chưa có sản phẩm trên trang. Bạn ghé <a href="{SHOPEE}" {EXT}>gian hàng Shopee</a> để xem hàng mới nhất.</p><ul class="cot">{"".join(f"<li>{c['ten'].capitalize().replace(' diy', ' DIY')}</li>" for c in SAP)}</ul>""" if SAP else ""}</div>''',
+{f"""<h2 id="sap-co">Danh mục sắp có</h2><p>Các nhóm hàng dưới đây chưa có sản phẩm trên trang. Bạn ghé <a href="{SHOPEE}" {EXT}>gian hàng Shopee</a> để xem hàng mới nhất.</p><ul class="cot">{"".join(f"<li>" + (f"<a href='{cat_url(c)}'>{c['ten'].capitalize()}</a>" if c["id"] in DS_SAP_CO else c["ten"].capitalize().replace(" diy", " DIY")) + "</li>" for c in SAP)}</ul>""" if SAP else ""}</div>''',
   [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + SPM, "mainEntity": ds_ld(P)}, faqld(f)], crumb=[("Sản phẩm", SPM)])
 
 # ---------- Danh mục có từ 2 sản phẩm ----------
@@ -175,6 +176,17 @@ for c in CO:
 <div class="grid flat">{"".join(card(p, "h2") for p in ds)}</div>
 <div class="text rong"><h2>So sánh giá và dịp phù hợp</h2>{bang(ds)}{dien(k["than"])}{faq(f) if f else ""}<!--phu-->{bai_lq(MOI_NHAT[:4])}</div>''',
       [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + u, "mainEntity": ds_ld(ds)}] + ([faqld(f)] if f else []), crumb=[("Sản phẩm", SPM), (esc(k["ten"]), u)])
+
+# ---------- Danh mục sắp có, đã có danh sách tên hàng ----------
+for c in SAP:
+    if c["id"] not in DS_SAP_CO: continue
+    k = DS_SAP_CO[c["id"]]; u = cat_url(c); mon = [m for _, _, ds in k["nhom"] for m in ds]
+    assert len(mon) == len(set(mon)), "tên hàng bị trùng"
+    d = lambda s: s.replace("{so}", str(len(mon))).replace("{nhom}", str(len(k["nhom"])))
+    page(u, k["h1"] + TEN, d(k["desc"]), P[0]["img"], f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{d(k["lead"])}</p>
+{"".join(f"<h2>{t}</h2><p>{mt}</p><ul class='cot'>{''.join(f'<li>{m}</li>' for m in ds)}</ul>" for t, mt, ds in k["nhom"])}
+<h2>Khi nào mua được?</h2><p>Món nào có hàng sẽ được đăng kèm giá và ảnh. Bạn xem hàng đang bán tại <a href="{SPM}">trang sản phẩm</a> hoặc <a href="{SHOPEE}" {EXT}>gian hàng Shopee của shop</a>.</p></div>
+{dau("SẢN PHẨM ĐANG BÁN", SPM)}{luoi(P[:5], "flat five")}''', [{"@type": "WebPage", "name": k["h1"], "description": d(k["desc"]), "url": U + u, "about": SHOP_ID}], crumb=[("Sản phẩm", SPM), (k["ten"], u)])
 
 # ---------- Từng sản phẩm ----------
 for p in P:
