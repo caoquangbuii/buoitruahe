@@ -1,14 +1,14 @@
-/* Đặt trước bookmark: khách chọn số lượng, trang soạn sẵn lời nhắn để gửi shop qua chat Shopee. Không gửi hay lưu dữ liệu. */
+/* Đặt trước bookmark, thẻ lời chúc: khách chọn số lượng, trang soạn sẵn lời nhắn để gửi shop qua chat Shopee. Không gửi hay lưu dữ liệu. */
 (() => {
   const khung = document.getElementById("dat-truoc"); if (!khung) return;
-  const o = [...document.querySelectorAll(".so-luong")], tin = khung.querySelector("textarea"), nut = khung.querySelector(".btn"), bao = khung.querySelector("[role=status]"), tong = khung.querySelector("b"), gia = +khung.dataset.gia;
+  const o = [...document.querySelectorAll(".so-luong")], tin = khung.querySelector("textarea"), nut = khung.querySelector(".btn"), bao = khung.querySelector("[role=status]"), tong = khung.querySelector("b"), { dv, goi } = khung.dataset, gia = +khung.dataset.gia;
   const tien = (n) => n.toString().replace(/\B(?=(\d{3})+$)/g, ".") + "₫";
   const so = (x) => Math.min(99, Math.max(0, parseInt(x.querySelector("input").value, 10) || 0));
   const ve = () => {
     const chon = o.map((x) => [x.dataset.ten, so(x)]).filter(([, n]) => n), t = chon.reduce((a, [, n]) => a + n, 0);
     o.forEach((x) => { x.querySelector("[data-buoc='-1']").disabled = !so(x); });
-    tong.textContent = t ? `Bạn đang chọn ${t} chiếc, tạm tính ${tien(t * gia)}` : "Bạn chưa chọn mẫu nào";
-    tin.value = t ? `Chào shop, mình muốn đặt trước bộ bookmark Trưa Hè:\n${chon.map(([a, n]) => `- ${a}: ${n} chiếc`).join("\n")}\nTổng: ${t} chiếc x ${tien(gia)} = ${tien(t * gia)}, chưa gồm phí giao hàng.\nShop xác nhận giúp mình để mình đặt hàng trên Shopee nhé.` : "";
+    tong.textContent = t ? `Bạn đang chọn ${t} ${dv}, tạm tính ${tien(t * gia)}` : "Bạn chưa chọn mẫu nào";
+    tin.value = t ? `Chào shop, mình muốn đặt trước ${goi}:\n${chon.map(([a, n]) => `- ${a}: ${n} ${dv}`).join("\n")}\nTổng: ${t} ${dv} x ${tien(gia)} = ${tien(t * gia)}, chưa gồm phí giao hàng.\nShop xác nhận giúp mình để mình đặt hàng trên Shopee nhé.` : "";
     tin.hidden = !t; nut.classList.toggle("tat", !t); nut.setAttribute("aria-disabled", String(!t)); bao.textContent = "";
   };
   o.forEach((x) => {

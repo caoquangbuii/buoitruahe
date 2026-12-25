@@ -7,7 +7,7 @@ from noi_dung_trang import *
 from noi_dung_dip import *
 from danh_muc_sap_co import DS_SAP_CO
 from noi_dung_handmade import BAI_HANDMADE
-from bo_bookmark import BO_BM, AB
+from bo_bookmark import BO_DS
 BAI_KHAC = BAI_KHAC + BAI_HANDMADE
 R = GOC; U = "https://buoitruahe.shop"; HOM_NAY = datetime.date.today().isoformat()
 js = (R/"js/data.js").read_text("utf-8")
@@ -44,7 +44,7 @@ def dien(s):
 dienf = lambda f: [(q, dien(a)) for q, a in f]
 
 DS_MAU_SO = len(re.findall(r"\bm\('([\w-]+)', '([^']+)', '(\w+)'", (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")))
-NHOM = [(c["ten"], cat_url(c), [(p["short"], url(p)) for p in trong(c)] if len(trong(c)) > 1 else []) for c in CO] + ([("BOOKMARK ĐẶT TRƯỚC", BO_BM["u"], []), ("DANH MỤC SẮP CÓ", SPM + "#sap-co", [(DS_SAP_CO[c["id"]]["ten"], cat_url(c)) for c in SAP if c["id"] in DS_SAP_CO])] if SAP else [])
+NHOM = [(c["ten"], cat_url(c), [(p["short"], url(p)) for p in trong(c)] if len(trong(c)) > 1 else []) for c in CO] + ([(b["nhan"], b["u"], []) for b in BO_DS] + [("DANH MỤC SẮP CÓ", SPM + "#sap-co", [(DS_SAP_CO[c["id"]]["ten"], cat_url(c)) for c in SAP if c["id"] in DS_SAP_CO])] if SAP else [])
 LIEN_HE = [f"{t}: {esc(g(k, js))}" for t, k in (("Địa chỉ", "address"), ("Điện thoại", "phone"), ("Zalo", "zalo"), ("Email", "email")) if g(k, js)]
 BAI_VIET = [dict(slug=BAI["slug"], title=BAI["title"], desc=BAI["desc"], ngay="2026-12-25", nut="Viết gì trong thiệp", img=P[0]["id"])] + BAI_KHAC
 MOI_NHAT = sorted(reversed(BAI_VIET), key=lambda k: k["ngay"], reverse=True)
@@ -85,7 +85,9 @@ def muc_luc(s):
     nav = '<nav class="muc-luc" aria-label="Mục lục"><b>Trong bài này</b><ol>' + "".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t in ds) + "</ol></nav>"
     return re.sub(r'(<p class="lead">.*?</p>)', lambda m: m[1] + nav, chinh, count=1, flags=re.S) + phu + con
 
-o_bm = lambda: '<div class="bo-bm">' + "".join(f'<a href="{BO_BM["u"]}#{m}"><img src="/{AB}{m}.jpg" alt="Bookmark {esc(t)}" width="480" height="1440" loading="lazy"><b>{t}</b></a>' for m, t, *_ in BO_BM["mau"]) + "</div>"
+def o_bo(b):
+    w, h = b["kt"]
+    return f'{dau(b["nhan"], b["u"], "Chọn mẫu")}<div class="bo-bm">' + "".join(f'<a href="{b["u"]}#{m}"><img src="/{b["ab"]}{m}.jpg" alt="{b["loai"]} {esc(t)}" width="{w}" height="{h}" loading="lazy"><b>{t}</b></a>' for m, t, *_ in b["mau"]) + "</div>"
 
 # ---------- Ghi trang ----------
 SO = R/"cong-cu/ngay-sua.json"; so = json.loads(SO.read_text("utf-8")) if SO.exists() else {}
@@ -172,7 +174,7 @@ page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", 
 <section class="wrap"><a class="tk-moi" href="{TK}"><span><b>Tự thiết kế thiệp online</b><i>Chọn một trong {DS_MAU_SO} mẫu, viết lời chúc rồi gửi bằng link hoặc ảnh. Miễn phí.</i><em class="btn">Làm thiệp ngay</em></span><img src="/thiet-ke-thiep/anh-bia.jpg" alt="" width="1200" height="630"></a></section>
 <section class="wrap">{dau("THIỆP ONLINE THEO DỊP", TK, "Xem tất cả mẫu")}{o_dip()}</section>
 <section class="wrap">{dau("SẢN PHẨM CỦA SHOP", SPM, "Xem bảng giá")}<div class="grid">{bia}{"".join(map(card, P))}</div></section>
-<section class="wrap">{dau("BOOKMARK ĐẶT TRƯỚC", BO_BM["u"], "Chọn mẫu")}{o_bm()}</section>
+{"".join(f'<section class="wrap">{o_bo(b)}</section>' for b in BO_DS)}
 <section class="wrap">{dau("DANH MỤC")}<div class="tiles">{"".join(o_dm(n, c) for n, c in enumerate(CO))}</div>{f"""<div class="tiles more-cats">{"".join(o_dm(n + len(CO), c) for n, c in enumerate(SAP))}</div>""" if SAP else ""}</section>
 <section class="wrap">{dau("VIDEO CỦA SHOP", YOUTUBE, "Kênh YouTube")}<div class="phim">{"".join(map(o_video, PHIM))}</div></section>
 <section class="wrap">{dau("BÀI VIẾT", BV)}<div class="ds-bai">{"".join(map(the_bai, MOI_NHAT[:4]))}</div></section>
@@ -209,14 +211,15 @@ for c in SAP:
 <h2>Khi nào mua được?</h2><p>Chưa biết bắt đầu từ đâu, bạn xem <a href="/bai-viet/do-handmade-de-lam/">8 món đồ handmade dễ làm cho người mới</a>. Món nào có hàng sẽ được đăng kèm giá và ảnh. Bạn xem hàng đang bán tại <a href="{SPM}">trang sản phẩm</a> hoặc <a href="{SHOPEE}" {EXT}>gian hàng Shopee của shop</a>.</p></div>
 <!--phu-->{dau("SẢN PHẨM ĐANG BÁN", SPM)}{luoi(P[:5], "flat five")}'''), [{"@type": "WebPage", "name": k["h1"], "description": d(k["desc"]), "url": U + u, "about": SHOP_ID}], crumb=[("Sản phẩm", SPM), (k["ten"], u)])
 
-# ---------- Bộ bookmark shop tự thiết kế ----------
-bm = next(p for p in P if p["cat"] == "bookmark"); tg = lambda s: s.replace("{gia}", vnd(bm["price"])).replace("{ngay}", NGAY)
-k = {**BO_BM, "desc": tg(BO_BM["desc"]), "lead": tg(BO_BM["lead"]), "faq": [(q, tg(a)) for q, a in BO_BM["faq"]]}
-page(k["u"], k["title"] + TEN, k["desc"], AB + "bia.jpg", f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{k["lead"]}</p></div>
-<div class="bo-bm to">{"".join(f'<section id="{m}"><img src="/{AB}{m}.jpg" alt="Bookmark {esc(t)}: {esc(mt)}" width="480" height="1440"{" loading=lazy" if n else ""}><h2>{t}</h2><p>{mt}</p><p>{hop}</p><p class="pd-price">{vnd(bm["price"])}</p><div class="so-luong" data-ten="{esc(t)}"><button type="button" data-buoc="-1" aria-label="Bớt một chiếc mẫu {esc(t)}">−</button><input type="number" min="0" max="99" value="0" inputmode="numeric" autocomplete="off" aria-label="Số lượng mẫu {esc(t)}"><button type="button" data-buoc="1" aria-label="Thêm một chiếc mẫu {esc(t)}">+</button></div></section>' for n, (m, t, mt, hop) in enumerate(k["mau"]))}</div>
-<div class="dat-truoc" id="dat-truoc" data-gia="{bm["price"]}"><b aria-live="polite">Bạn chưa chọn mẫu nào</b><textarea rows="9" readonly hidden aria-label="Lời nhắn gửi shop"></textarea><a class="btn" href="{SHOPEE}" {EXT}>Chép lời nhắn và mở Shopee</a><p role="status"></p></div>
-<div class="text"><h2>Đặt trước như thế nào?</h2><ol>{"".join(f"<li>{x}</li>" for x in k["buoc"])}</ol>{faq(k["faq"])}<h2>Cần bookmark ngay?</h2><p>Bạn xem <a href="{url(bm)}">{h1sp(bm)[0].lower() + h1sp(bm)[1:]}</a> có sẵn, giá {vnd(bm["price"])}, ghi nhận trên Shopee ngày {NGAY}.</p></div>''',
-  [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + k["u"], "publisher": SHOP_ID, "image": [f"{U}/{AB}{m}.jpg" for m, *_ in k["mau"]]}, faqld(k["faq"])], crumb=[("Sản phẩm", SPM), (k["ten"], k["u"])], script='<script defer src="/js/dat-truoc.js"></script>')
+# ---------- Các bộ shop tự thiết kế, nhận đặt trước ----------
+for k in BO_DS:
+    bm = BY[k["sp"]]; (w, h), dv, ab = k["kt"], k["dv"], k["ab"]; tg = lambda s: s.replace("{gia}", vnd(bm["price"])).replace("{ngay}", NGAY)
+    k = {**k, "desc": tg(k["desc"]), "lead": tg(k["lead"]), "faq": [(q, tg(a)) for q, a in k["faq"]]}
+    page(k["u"], k["title"] + TEN, k["desc"], ab + "bia.jpg", f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{k["lead"]}</p></div>
+<div class="bo-bm to">{"".join(f'<section id="{m}"><img src="/{ab}{m}.jpg" alt="{k["loai"]} {esc(t)}: {esc(mt)}" width="{w}" height="{h}"{" loading=lazy" if n else ""}><h2>{t}</h2><p>{mt}</p><p>{hop}</p><p class="pd-price">{vnd(bm["price"])}</p><div class="so-luong" data-ten="{esc(t)}"><button type="button" data-buoc="-1" aria-label="Bớt một {dv} mẫu {esc(t)}">−</button><input type="number" min="0" max="99" value="0" inputmode="numeric" autocomplete="off" aria-label="Số lượng mẫu {esc(t)}"><button type="button" data-buoc="1" aria-label="Thêm một {dv} mẫu {esc(t)}">+</button></div></section>' for n, (m, t, mt, hop) in enumerate(k["mau"]))}</div>
+<div class="dat-truoc" id="dat-truoc" data-gia="{bm["price"]}" data-dv="{dv}" data-goi="{k["goi"]}"><b aria-live="polite">Bạn chưa chọn mẫu nào</b><textarea rows="9" readonly hidden aria-label="Lời nhắn gửi shop"></textarea><a class="btn" href="{SHOPEE}" {EXT}>Chép lời nhắn và mở Shopee</a><p role="status"></p></div>
+<div class="text"><h2>Đặt trước như thế nào?</h2><ol>{"".join(f"<li>{x}</li>" for x in k["buoc"])}</ol>{faq(k["faq"])}<h2>Cần {k["loai"].lower()} ngay?</h2><p>Bạn xem <a href="{url(bm)}">{h1sp(bm)[0].lower() + h1sp(bm)[1:]}</a> có sẵn, giá {vnd(bm["price"])}, ghi nhận trên Shopee ngày {NGAY}.</p></div>''',
+  [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + k["u"], "publisher": SHOP_ID, "image": [f"{U}/{ab}{m}.jpg" for m, *_ in k["mau"]]}, faqld(k["faq"])], crumb=[("Sản phẩm", SPM), (k["ten"], k["u"])], script='<script defer src="/js/dat-truoc.js"></script>')
 
 # ---------- Từng sản phẩm ----------
 for p in P:
@@ -236,7 +239,7 @@ for p in P:
 {chon}<h2>Hợp với ai</h2><p>{s['who']}</p>
 {wish}
 {faq(f)}<!--phu-->{bai_lq(lq)}</div>
-{dau("BOOKMARK ĐẶT TRƯỚC", BO_BM["u"], "Chọn mẫu") + o_bm() if p["cat"] == "bookmark" else ""}
+{"".join(o_bo(b) for b in BO_DS if b["sp"] == p["id"])}
 {dau("SẢN PHẨM KHÁC", SPM)}{luoi(others[:5], "flat five")}'''
     prod = {"@type": "Product", "@id": U + u + "#san-pham", "name": s["h1"], "alternateName": p["name"], "description": s["desc"], "image": U + "/" + p["img"], "sku": p["id"], "category": txt(c["ten"]).capitalize(), "url": U + u, "offers": {"@type": "Offer", "price": p["price"], "priceCurrency": "VND", "itemCondition": "https://schema.org/NewCondition", "url": buy(p), "seller": SHOP_ID}}
     if s["brand"]: prod["brand"] = {"@type": "Brand", "name": "Meow trenmay"}
