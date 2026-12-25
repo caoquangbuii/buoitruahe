@@ -25,6 +25,7 @@ const tile = (c, i) => `<a class="tile" href="#dm-${c.id}" aria-label="${esc(c.n
   ${cut(c.art, [1, 4, 0][i % 3], 212, 12, .84)}<text x="24" y="88" class="tile-t">${esc(c.banner[0])}</text><text x="24" y="120" class="tile-t">${esc(c.banner[1])}</text></svg>${itemsOf(c).length ? "" : "<small>Đang cập nhật</small>"}</a>`;
 
 const SLIDES = [
+  { t: ["TỰ THIẾT KẾ", "THIỆP CỦA BẠN"], s: "49 mẫu, gửi bằng link, miễn phí", href: "/thiet-ke-thiep/", bg: ["#dcecc6", "#a5cf86"], cta: "LÀM THIỆP", art: () => `<svg x="372" y="56" width="330" height="301" viewBox="90 30 1020 600" preserveAspectRatio="xMidYMid slice"><image href="/thiet-ke-thiep/anh-bia.jpg" width="1200" height="630"/></svg>` },
   { t: ["GỬI LỜI CHÚC", "BẰNG TẤM THIỆP XINH"], s: "Sinh nhật, Giáng sinh, tình yêu, bạn bè", href: "#dm-thiep", bg: ["#e9f4da", "#a5cf86"], art: () => cut("card", 1, 440, 90, 1.2, -4) + cut("envelope", 3, 384, 226, .8) + cut("gift", 0, 576, 226, .66) },
   { t: ["ĐỌC TỚI ĐÂU", "ĐÁNH DẤU TỚI ĐÓ"], s: "Bookmark nhựa cứng dễ thương", href: "#dm-bookmark", bg: ["#fff3cc", "#f7cb63"], art: () => cut("bookmark", 0, 424, 74, 1.35) + cut("notebook", 1, 566, 226, .7, 8) },
   { t: ["THƯ TAY", "VẪN LUÔN ĐẶC BIỆT"], s: "Bao thư trắng nắp xéo A6 dày dặn", href: "#dm-phong-bi", bg: ["#fdf6e3", "#f5c9a0"], art: () => cut("envelope", 4, 424, 74, 1.3) + cut("fountain", 0, 560, 210, .8) },
@@ -32,7 +33,7 @@ const SLIDES = [
 const slide = (s, i) => `<a class="slide" href="${s.href}" aria-label="${s.t.join(" ")}. ${s.s}"><svg viewBox="0 0 702 413" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${grad("s" + i, ...s.bg)}<rect width="702" height="413" fill="url(#s${i})"/>
   <g fill="#fff" opacity=".3"><circle cx="560" cy="200" r="170"/><circle cx="40" cy="380" r="90"/><circle cx="330" cy="20" r="54"/></g>${s.art()}
   <text x="34" y="150" class="hero-t">${s.t[0]}</text><text x="34" y="198" class="hero-t two">${s.t[1]}</text><text x="36" y="244" class="hero-s">${s.s}</text>
-  <rect x="34" y="276" width="150" height="44" rx="22" fill="#34743a"/><text x="109" y="304" class="hero-b">XEM NGAY  ›</text></svg></a>`;
+  <rect x="34" y="276" width="150" height="44" rx="22" fill="#34743a"/><text x="109" y="304" class="hero-b">${s.cta || "XEM NGAY"}  ›</text></svg></a>`;
 const sideBan = (t1, t2, attrs, pic, i) => `<a ${attrs} aria-label="${t1} ${t2}"><svg viewBox="0 0 228 191" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${grad("sd" + i, "#4f9345", "#b5d89a")}<rect width="228" height="191" fill="url(#sd${i})"/><circle cx="190" cy="40" r="60" fill="#fff" opacity=".18"/>${pic}<text x="16" y="50" class="side-t">${t1}</text><text x="16" y="78" class="side-t">${t2}</text></svg></a>`;
 const service = (i, t, d) => `<li><svg class="i"><use href="#i-${i}"/></svg><div><h2>${t}</h2><p>${d}</p></div></li>`;
 

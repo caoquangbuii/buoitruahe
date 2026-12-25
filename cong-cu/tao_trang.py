@@ -157,6 +157,14 @@ put("ld", ld(ORG, {"@type": "WebSite", "name": "Buổi Trưa Hè", "alternateNam
 put("sp", f'<div class="wrap"><h1>Buổi Trưa Hè – Thiệp và văn phòng phẩm</h1><h2>Sản phẩm của shop</h2><div class="grid flat">{"".join(map(card, P))}</div></div>')
 put("gt", f'<section class="wrap about"><div class="sec-h"><h2>VỀ BUỔI TRƯA HÈ</h2></div><div class="text"><p>{GIOI_THIEU}</p>{faq(hd)}<h2>Tự thiết kế thiệp</h2><p><a href="{TK}">Làm thiệp chúc mừng online miễn phí</a> với {len(DS_MAU)} mẫu, gửi bằng link, ảnh hoặc clip.</p><h2>Bài viết</h2><ul><li><a href="{b}">{BAI["title"]}</a></li>{"".join(f'<li><a href="/bai-viet/{k["slug"]}/">{k["title"]}</a></li>' for k in BAI_KHAC)}</ul></div></section>')
 (R/"index.html").write_text(idx, "utf-8", newline="\n")
+# Gắn số phiên bản theo nội dung tệp, để trình duyệt không dùng bản cũ sau khi cập nhật
+import hashlib
+def pb(m, thu):
+    tep = (R if m[2][0] == "/" else thu)/m[2].lstrip("/")
+    return f'{m[1]}="{m[2]}?v={hashlib.sha1(tep.read_bytes().replace(bytes([13]), b"")).hexdigest()[:8]}"'
+for h in R.rglob("*.html"):
+    s = h.read_text("utf-8"); n = re.sub(r'(href|src)="((?!https?:|data:)[^"?#]+\.(?:css|js))(?:\?v=\w+)?"', lambda m: pb(m, h.parent), s)
+    if n != s: h.write_text(n, "utf-8", newline="\n")
 d = datetime.date.today().isoformat()
 (R/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{U}{u}</loc><lastmod>{d}</lastmod></url>\n" for u in urls) + "</urlset>\n", "utf-8")
 (R/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n", "utf-8")
