@@ -18,13 +18,14 @@ def dau_trang(nhom):
   <a class="logo" href="/" aria-label="Buổi Trưa Hè, về trang chủ">{LOGO}</a>
   <form class="search" action="{SPM}" role="search"><input name="q" type="search" placeholder="Bạn tìm gì..." aria-label="Tìm sản phẩm" autocomplete="off"><button aria-label="Tìm kiếm">{i("search")}</button></form>
   <a class="head-link help" href="{HD}"><b>Hỗ trợ</b><span>Cách đặt hàng</span></a>
+  <a class="head-link help fb" href="{FACEBOOK}" {EXT}><b>Facebook</b><span>Fanpage của shop</span></a>
   <a class="head-link cart" href="{SHOPEE}" {EXT}><span class="cart-i">{i("cart")}</span><span class="cart-t"><b>Mua trên Shopee</b><span>shopee.vn/buoitruahe</span></span></a>
   <button class="burger" id="burger" aria-label="Mở danh mục" aria-expanded="false" aria-controls="cats">{i("menu")}</button>
 </header>
 <div class="wrap"><div class="bar">
   <button class="bar-cat" id="catToggle" aria-expanded="false" aria-controls="cats">{i("menu")}DANH MỤC SẢN PHẨM</button>
   <nav class="bar-nav" aria-label="Menu chính"><a href="{SPM}">SẢN PHẨM</a><a href="{TK}">TỰ THIẾT KẾ THIỆP</a><a href="{BV}">BÀI VIẾT</a><a href="{HD}">CÁCH MUA HÀNG</a><a href="{GT}">GIỚI THIỆU</a></nav>
-  <nav class="cats" id="cats" aria-label="Danh mục sản phẩm">{muc}<div class="chi-dt"><a href="{TK}"><b>TỰ THIẾT KẾ THIỆP</b></a><a href="{BV}"><b>BÀI VIẾT</b></a><a href="{GT}"><b>GIỚI THIỆU SHOP</b></a></div></nav>
+  <nav class="cats" id="cats" aria-label="Danh mục sản phẩm">{muc}<div class="chi-dt"><a href="{TK}"><b>TỰ THIẾT KẾ THIỆP</b></a><a href="{BV}"><b>BÀI VIẾT</b></a><a href="{GT}"><b>GIỚI THIỆU SHOP</b></a><a href="{FACEBOOK}" {EXT}><b>FANPAGE FACEBOOK</b></a></div></nav>
 </div></div>'''
 
 def chan_trang(nhom, bai, lien_he, dip):
@@ -35,7 +36,7 @@ def chan_trang(nhom, bai, lien_he, dip):
   <section><h2>BUỔI TRƯA HÈ</h2><a class="logo big" href="/" aria-label="Về trang chủ">{LOGO}</a>{"".join(f"<p>{x}</p>" for x in lien_he)}</section>
   <section><h2>SẢN PHẨM</h2>{li(sp)}</section>
   <section><h2>THÔNG TIN</h2>{li(tt)}</section>
-  <section><h2>GHÉ SHOP TRÊN SHOPEE</h2><p>Xem mẫu mới, nhắn tin và đặt hàng tại gian hàng Buổi Trưa Hè.</p><a class="btn light" href="{SHOPEE}" {EXT}>Mở Shopee</a><p style="margin-top:18px"><a href="{YOUTUBE}" {EXT}>Kênh YouTube @buoitruahe</a><br><a href="{FACEBOOK}" {EXT}>Fanpage Facebook buoitruahe.shop</a></p></section>
+  <section><h2>GHÉ SHOP TRÊN SHOPEE</h2><p>Xem mẫu mới, nhắn tin và đặt hàng tại gian hàng Buổi Trưa Hè.</p><a class="btn light" href="{SHOPEE}" {EXT}>Mở Shopee</a><h2 class="theo-doi">THEO DÕI SHOP</h2><a class="btn fb" href="{FACEBOOK}" {EXT}>Fanpage Facebook</a><p style="margin-top:14px"><a href="{YOUTUBE}" {EXT}>Kênh YouTube @buoitruahe</a></p></section>
 </div></footer>
 <nav class="tabs" aria-label="Điều hướng nhanh"><a href="/">{i("home")}Trang chủ</a><a href="{TK}">{i("pen")}Làm thiệp</a><a href="{SPM}">{i("grid")}Sản phẩm</a><a href="{SHOPEE}" {EXT}>{i("cart")}Shopee</a><a href="{HD}">{i("help")}Hỗ trợ</a></nav>
 {BIEU_TUONG}'''

@@ -178,6 +178,7 @@ page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", 
 {"".join(f'<section class="wrap">{o_bo(b)}</section>' for b in BO_DS)}
 <section class="wrap">{dau("DANH MỤC")}<div class="tiles">{"".join(o_dm(n, c) for n, c in enumerate(CO))}</div>{f"""<div class="tiles more-cats">{"".join(o_dm(n + len(CO), c) for n, c in enumerate(SAP))}</div>""" if SAP else ""}</section>
 <section class="wrap">{dau("VIDEO CỦA SHOP", YOUTUBE, "Kênh YouTube")}<div class="phim">{"".join(map(o_video, PHIM))}</div></section>
+<section class="wrap"><div class="dai-fb"><div><h2>Theo dõi Buổi Trưa Hè trên Facebook</h2><p>Xem mẫu mới và nhắn tin cho shop tại fanpage chính thức facebook.com/buoitruahe.shop.</p></div><a class="btn fb" href="{FACEBOOK}" {EXT}>Mở fanpage</a></div></section>
 <section class="wrap">{dau("BÀI VIẾT", BV)}<div class="ds-bai">{"".join(map(the_bai, MOI_NHAT[:4]))}</div></section>
 <section class="wrap">{dau("HỎI ĐÁP VỀ SHOP", HD, "Cách mua hàng")}<div class="text hoi">{"".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in hd)}</div></section>''', [ds_ld(P), faqld(hd)], home=True)
 
@@ -279,7 +280,7 @@ page(BV, td + TEN, md, P[0]["img"], f'<div class="text"><h1>{td}</h1><p class="l
 k = MUA_HANG; f = dienf(k["faq"])
 page(HD, k["title"] + TEN, k["desc"], P[0]["img"], f'<div class="text"><h1>{k["h1"]}</h1><p class="lead">{k["lead"]}</p><p><a class="btn" href="{SHOPEE}" {EXT}>Mở gian hàng Shopee</a></p>{dien(k["than"])}{faq(f)}</div>', [{"@type": "WebPage", "name": k["h1"], "url": U + HD, "about": SHOP_ID}, faqld(f)], crumb=[("Hướng dẫn mua hàng", HD)])
 k = GIOI_THIEU_TRANG; f = dienf(k["faq"])
-page(GT, k["title"] + TEN, k["desc"], P[0]["img"], f'<div class="text"><h1>{k["h1"]}</h1><p class="lead">{GIOI_THIEU}</p>{dien(k["than"])}{faq(f)}</div>', [{"@type": "AboutPage", "name": k["h1"], "url": U + GT, "mainEntity": SHOP_ID}, faqld(f)], crumb=[("Giới thiệu", GT)])
+page(GT, k["title"] + TEN, k["desc"], P[0]["img"], f'<div class="text"><h1>{k["h1"]}</h1><p class="lead">{GIOI_THIEU}</p>{dien(k["than"])}<h2>Kênh chính thức của shop</h2><ul><li><a href="{SHOPEE}" {EXT}>Gian hàng Shopee buoitruahe</a>: đặt hàng và thanh toán.</li><li><a href="{FACEBOOK}" {EXT}>Fanpage Facebook Buổi Trưa Hè</a>: xem mẫu mới, nhắn tin.</li><li><a href="{YOUTUBE}" {EXT}>Kênh YouTube @buoitruahe</a>: video hướng dẫn làm thiệp.</li></ul>{faq(f)}</div>', [{"@type": "AboutPage", "name": k["h1"], "url": U + GT, "mainEntity": SHOP_ID}, faqld(f)], crumb=[("Giới thiệu", GT)])
 
 # ---------- Tự thiết kế thiệp (mẫu lấy từ thiet-ke-thiep/js/du-lieu.js) ----------
 dl = (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")
