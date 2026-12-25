@@ -143,7 +143,7 @@ THEM = {
 
 BAI_KHAC += [
 dict(slug="loi-chuc-nam-moi-2027", ngay="2026-12-25", img="58023336755", nut="Lời chúc năm mới 2027",
-  video=dict(id="YKXNIUkai6s", dau="6 mẫu thiệp năm mới 2027 làm online miễn phí", ten="6 mẫu thiệp chúc năm mới 2027 miễn phí, bạn chọn mẫu mấy?", mo="Video 34 giây giới thiệu 6 mẫu thiệp chúc năm mới 2027 gửi bạn thân, người yêu, bố mẹ, thầy cô, em nhỏ và đồng nghiệp.", ngay="2026-12-25T13:41:00+07:00", dai="PT34S"),
+  video=dict(id="oxQjxbG2QJY", dau="6 mẫu thiệp năm mới 2027 làm online miễn phí", ten="6 mẫu thiệp chúc năm mới 2027 miễn phí, bạn chọn mẫu mấy?", mo="Video 34 giây giới thiệu 6 mẫu thiệp chúc năm mới 2027 gửi bạn thân, người yêu, bố mẹ, thầy cô, em nhỏ và đồng nghiệp.", ngay="2026-12-25T15:05:00+07:00", dai="PT34S"),
   tt="Lời chúc năm mới 2027 ngắn gọn, ý nghĩa để viết thiệp",
   title="Lời chúc năm mới 2027 ngắn gọn để viết thiệp: 30 mẫu theo người nhận",
   desc="30 lời chúc năm mới 2027 và Tết Đinh Mùi ngắn gọn cho gia đình, bạn bè, người yêu, đồng nghiệp, thầy cô, khách hàng. Chép lại hoặc sửa theo ý bạn.",
@@ -201,7 +201,7 @@ HOI_THIET_KE = [
 # Bài có ảnh riêng: anh = ảnh bìa (đường dẫn, mô tả, rộng, cao), nho = ảnh nhỏ trong danh sách bài, sp = sản phẩm hiện cuối bài.
 BAI_KHAC += [
 dict(slug="lam-thiep-online-gui-zalo", ngay="2026-12-25", img="43437497763", nut="Làm thiệp online gửi Zalo",
-  video=dict(id="kIe6oFOlJhY", ten="Làm thiệp Tết online gửi ông bà qua Zalo, miễn phí", mo="Video 38 giây hướng dẫn làm thiệp Tết online: chọn mẫu, ghi tên người nhận, chọn lời chúc, chép link và gửi qua Zalo.", ngay="2026-12-25T13:51:00+07:00", dai="PT38S"),
+  video=dict(id="sv7_8GWCzWU", ten="Làm thiệp Tết online gửi ông bà qua Zalo, miễn phí", mo="Video 37 giây hướng dẫn làm thiệp Tết online: chọn mẫu, ghi tên người nhận, chọn lời chúc, chép link và gửi qua Zalo.", ngay="2026-12-25T15:05:00+07:00", dai="PT37S"),
   tt="Cách làm thiệp online gửi qua Zalo miễn phí",
   title="Cách làm thiệp online gửi qua Zalo miễn phí, có tên người nhận",
   desc="Làm thiệp online miễn phí rồi gửi qua Zalo trong 5 bước: chọn mẫu, ghi tên người nhận, viết lời chúc. So sánh gửi bằng link, ảnh hay clip.",
