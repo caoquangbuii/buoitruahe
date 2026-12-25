@@ -170,4 +170,5 @@ th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}th{backgroun
 .art-top img{width:100%;height:auto;border-radius:6px}.art-top h1{font-size:28px;line-height:1.25;margin-bottom:12px}
 .lead{font-size:16px;line-height:1.6;margin-bottom:18px;max-width:62ch}
 @media(max-width:800px){.sub-head .logo{width:92px}.art-top{grid-template-columns:1fr;gap:18px}.art-top h1,.text h1{font-size:24px}}
-.art-img{max-width:min(420px,100%);height:auto;border-radius:6px;margin:20px 0}.text li a,.text td a{color:var(--brand);text-decoration:underline}.text th,.text td{vertical-align:top}.text td:nth-child(2){white-space:nowrap}
+.art-img{max-width:min(420px,100%);height:auto;border-radius:6px;margin:20px 0}.text li a,.text td a{color:var(--brand);text-decoration:underline}.text th,.text td{vertical-align:top}.text td:nth-child(2):nth-last-child(2){white-space:nowrap}
+.text tbody th{text-align:left;white-space:nowrap}.text h2 a{color:var(--brand)}

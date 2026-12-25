@@ -74,17 +74,20 @@ def page(path, title, desc, img, body, data, typ):
 urls = ["/"]
 for p in P:
     s = SP[p["id"]]; gia = f"{vnd(p['price'])}, ghi nhận ngày {NGAY}. Giá và khuyến mại mới nhất xem trên Shopee."
-    f = [(q, a.replace("{gia}", gia)) for q, a in s["faq"]] + [(f"Mua {p['short'][0].lower() + p['short'][1:]} ở đâu?", "Bạn đặt tại gian hàng Buổi Trưa Hè trên Shopee. Chọn mẫu, số lượng rồi thanh toán trên Shopee.")]
+    f = [(q, a.replace("{gia}", gia)) for q, a in s["faq"] + THEM[p["id"]]["faq"]] + [(f"Mua {p['short'][0].lower() + p['short'][1:]} ở đâu?", "Bạn đặt tại gian hàng Buổi Trưa Hè trên Shopee. Chọn mẫu, số lượng rồi thanh toán trên Shopee.")]
     others = [o for o in P if o is not p and o["cat"] == p["cat"]] + [o for o in P if o["cat"] != p["cat"] and o is not p]
     wish = "<h2>Gợi ý lời chúc để viết</h2><ul>" + "".join(f"<li>{w}</li>" for w in s["wish"]) + '</ul><p>Xem thêm <a href="/bai-viet/viet-gi-trong-thiep/">cách viết thiệp và lời chúc theo từng dịp</a>.</p>' if s["wish"] else ""
     br = "<p>Trên sản phẩm có in tên Meow trenmay.</p>" if s["brand"] else ""
+    m = THEM[p["id"]]; ten = m.get("ten")
+    nhanh = "<h2>Thông tin nhanh</h2><table><tbody>" + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in [("Loại", m["loai"]), ("Giá", f"{vnd(p['price'])} (ngày {NGAY})"), ("Dịp phù hợp", m["dip"]), ("Nơi bán", "Shopee Buổi Trưa Hè")]) + "</tbody></table>"
+    chon = f"<h2>{'Đựng được giấy gì?' if ten else 'Nên chọn mẫu nào?'}</h2><table><thead><tr><th>{ten or 'Bạn tặng cho'}</th><th>{m.get('goi', 'Mẫu gợi ý')}</th></tr></thead><tbody>" + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in m["chon"]) + "</tbody></table>" + ("" if ten else "<p>Mẫu còn hàng xem ở phần phân loại trên Shopee.</p>")
     body = f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/#dm-{p['cat']}">{ {"thiep":"Thiệp &amp; postcard","phong-bi":"Bìa thư, phong bì","bookmark":"Bookmark"}[p["cat"]] }</a></nav>
 <div class="art-top"><img src="/{p['img']}" alt="{esc(s['h1'])}: {esc(txt(s['items'][0]).rstrip('.'))}" width="1024" height="1024">
 <div><h1>{s['h1']}</h1><p class="lead">{s['lead']}</p>
 <p class="pd-price">{vnd(p['price'])}{f' <i class="off">-{p["off"]}%</i>' if p['off'] else ''}</p>
 <a class="btn" href="{buy(p)}" {EXT}>Mua trên Shopee</a><p class="sub">Giá ghi nhận ngày {NGAY}. Mẫu, số lượng và khuyến mại mới nhất xem trên Shopee.</p></div></div>
-<div class="text"><h2>{s['h2']}</h2><ul>{"".join(f"<li>{i}</li>" for i in s['items'])}</ul>{br}
-<h2>Hợp với ai</h2><p>{s['who']}</p>
+<div class="text">{nhanh}<h2>{s['h2']}</h2><ul>{"".join(f"<li>{i}</li>" for i in s['items'])}</ul>{br}
+{chon}<h2>Hợp với ai</h2><p>{s['who']}</p>
 {wish}
 {faq(f)}</div>
 <div class="sec-h"><h2>SẢN PHẨM KHÁC</h2><a href="/#tat-ca">Xem thêm</a></div><div class="grid flat five">{"".join(map(card, others[:5]))}</div>'''
@@ -95,7 +98,7 @@ for p in P:
 
 b = f"/bai-viet/{BAI['slug']}/"
 dip = "".join(f'<h2>{t}</h2><ul>{"".join(f"<li>{w}</li>" for w in SP[i]["wish"])}</ul><p>Thiệp hợp dịp này: <a href="{url(BY[i])}">{SP[i]["h1"]}</a>.</p>' for t, i in BAI["dip"])
-body = f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Bài viết</nav>
+body = f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a></nav>
 <div class="text"><h1>{BAI['title']}</h1><p class="lead">{BAI['lead']}</p>
 <h2>Cách viết thiệp trong bốn bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BAI['steps'])}</ol>
 {dip}
@@ -110,14 +113,20 @@ def dien(s):
     return s.replace("[[ngay]]", NGAY)
 for k in BAI_KHAC:
     b2 = f"/bai-viet/{k['slug']}/"; f = [(q, dien(a)) for q, a in k["faq"]]; im = BY[k["img"]]["img"]
-    body = f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Bài viết</nav>
+    body = f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a></nav>
 <div class="text"><h1>{k['title']}</h1><p class="lead">{dien(k['lead'])}</p>
 <img class="art-img" src="/{im}" alt="{esc(SP[k['img']]['h1'])} của Buổi Trưa Hè" width="1024" height="1024">
 {dien(k['than'])}
 {faq(f)}</div>
 <div class="sec-h"><h2>SẢN PHẨM CỦA SHOP</h2><a href="/#tat-ca">Xem thêm</a></div><div class="grid flat five">{"".join(card(p) for p in P[-5:])}</div>'''
     ar = {**art, "headline": k["title"], "description": k["desc"], "image": f"{U}/{im}", "datePublished": k["ngay"], "mainEntityOfPage": U + b2}
-    page(b2, k["nut"] + ": gợi ý quà nhỏ | Buổi Trưa Hè", k["desc"], im, body, ld(ar, ORG, crumb(("Trang chủ", "/"), (k["title"], b2)), faqld(f)), "article"); urls.append(b2)
+    page(b2, k.get("tt", k["nut"] + ": gợi ý quà nhỏ") + " | Buổi Trưa Hè", k["desc"], im, body, ld(ar, ORG, crumb(("Trang chủ", "/"), (k["title"], b2)), faqld(f)), "article"); urls.append(b2)
+
+# Trang tổng hợp bài viết
+ds = [(k["slug"], k["title"], k["desc"]) for k in reversed(BAI_KHAC)] + [(BAI["slug"], BAI["title"], BAI["desc"])]
+td = "Bài viết: lời chúc, quà tặng, thư tay"; md = "Các bài hướng dẫn của Buổi Trưa Hè: mẫu lời chúc theo dịp, gợi ý quà tặng nhỏ, cách viết thiệp và chọn bao thư."
+page("/bai-viet/", td + " | Buổi Trưa Hè", md, P[0]["img"], f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Bài viết</nav>
+<div class="text"><h1>{td}</h1><p class="lead">{md}</p>{"".join(f'<h2><a href="/bai-viet/{a}/">{x}</a></h2><p>{y}</p>' for a, x, y in ds)}</div>''', ld(ORG, {"@type": "CollectionPage", "name": td, "url": U + "/bai-viet/"}, crumb(("Trang chủ", "/"), ("Bài viết", "/bai-viet/"))), "website"); urls.append("/bai-viet/")
 
 # Trang chủ: chèn vào giữa các dấu <!--x--> ... <!--/x-->
 hd = [(q, a.replace("{ngay}", NGAY)) for q, a in HOI_DAP]

@@ -112,3 +112,75 @@ BAI_KHAC = [dict(slug="qua-tang-duoi-30k", ngay="2026-12-25", img="58023336755",
   faq=[("Dưới 20.000₫ thì tặng được gì?", "Bạn có thể chọn thẻ lời chúc may mắn ([[gia:58023336755]]), bookmark nhựa cứng ([[gia:51173408055]]) hoặc bao thư A6 ([[gia:52423270379]]) để gửi kèm thư tay."),
    ("Quà nhỏ nào hợp tặng cả lớp hoặc cả nhóm?", "Thẻ lời chúc may mắn và bookmark, vì mỗi món [[gia:58023336755]] và có nhiều mẫu khác nhau. Số lượng trong từng lựa chọn được ghi trên Shopee, bạn xem trước khi đặt."),
    ("Mua những món này ở đâu?", "Tất cả đều có tại gian hàng <a href=\"https://shopee.vn/buoitruahe\" target=\"_blank\" rel=\"noopener\">Buổi Trưa Hè trên Shopee</a>. Đặt hàng, thanh toán và giao hàng đều qua Shopee.")])]
+
+# Bổ sung cho trang sản phẩm: loại, dịp, bảng "chọn mẫu nào" (tình huống, gợi ý) và câu hỏi thêm.
+THEM = {
+"43437497763": dict(loai="Postcard sinh nhật để viết tay", dip="Sinh nhật bạn thân, em nhỏ, đồng nghiệp",
+  chon=[("Bạn thân, thích đùa", "Háp bi new tuổi"), ("Đồng nghiệp, người mới quen", "Happy Birthday"), ("Em nhỏ thích thú cưng", "Cả hai mẫu, vì đều có hình thú và bánh kem")],
+  faq=[("Viết gì trong thiệp sinh nhật cho ngắn gọn?", "Viết ba ý: gọi tên người nhận, nhắc một kỷ niệm chung và chúc một điều cụ thể. Ví dụ: “Thêm một tuổi, thêm một năm mình được làm bạn với nhau. Sinh nhật vui nhé!”")]),
+"55223216814": dict(loai="Postcard Giáng sinh để viết tay hoặc bày bàn", dip="Giáng sinh, trao quà cuối năm",
+  chon=[("Thích chữ tiếng Việt", "Giáng sinh an lành"), ("Thích ông già Noel", "Merry Xmas"), ("Người yêu mèo", "Giáng sinh an lành, có sáu chú mèo xếp thành cây thông")],
+  faq=[("Nên tặng thiệp Giáng sinh ngày nào?", "Nên trao trước hoặc đúng tối 24/12. Nếu mua qua Shopee, bạn xem ngày giao dự kiến khi đặt hàng để kịp dịp lễ.")]),
+"40137522044": dict(loai="Postcard tình yêu để viết tay", dip="Valentine 14/2, kỷ niệm, sinh nhật người yêu, tỏ tình",
+  chon=[("Tặng crush, chưa chính thức", "Đưa tay đây nào, mãi bên nhau bạn nhớ"), ("Người yêu thích hài hước", "Chúc mừng bạn đã có được tôi"), ("Kỷ niệm ngày yêu nhau", "Mãi đẹt tini"), ("Muốn điền tên người nhận", "Giấy chứng nhận tình yêu")],
+  faq=[("Viết gì trong thiệp tặng người yêu?", "Viết một điều nhỏ mà chỉ hai người biết, rồi nói lời cảm ơn. Ví dụ: “Cảm ơn vì đã chọn ở cạnh nhau, cả những ngày bình thường nhất.”")]),
+"49973297873": dict(loai="Postcard động lực có lời nhắn tiếng Việt", dip="Động viên, chia tay đồng nghiệp, trước kỳ thi",
+  chon=[("Bạn đang mất niềm tin", "Rừng cây, có câu “Nếu niềm tin là một chiếc lá…”"), ("Đồng nghiệp chuyển việc", "Chuyến xe"), ("Người bắt đầu chặng mới", "Bước chân"), ("Người thích tranh mơ mộng", "Vườn hoa đêm")],
+  faq=[("Viết gì để động viên một người bạn?", "Ghi nhận cố gắng của họ trước khi khuyên. Ví dụ: “Hôm nay bạn đã cố gắng rồi. Nghỉ một chút rồi mình tiếp tục nhé.”")]),
+"51923217267": dict(loai="Thiệp kiểu giấy chứng nhận, có dòng trống điền tên", dip="Sinh nhật, tốt nghiệp, kỷ niệm, khen bạn bè",
+  chon=[("Sinh nhật", "Giấy chứng nhận Thêm tuổi mới"), ("Lễ tốt nghiệp", "Giấy chứng nhận Tốt nghiệp"), ("Khen bạn, khen học sinh", "Giấy chứng nhận Bạn giỏi"), ("Tặng người yêu", "Giấy chứng nhận Tình yêu")],
+  faq=[("Đây có phải giấy khen chính thức không?", "Không. Đây là thiệp vui để tặng, trình bày theo kiểu giấy khen, không có giá trị như giấy tờ chính thức.")]),
+"58023336755": dict(loai="Thẻ in sẵn câu chúc tiếng Việt", dip="Trước kỳ thi, năm mới, khai trương, nhận việc mới",
+  chon=[("Người sắp đi thi", "Học đâu nhớ đó, thi tới đâu đậu tới đó"), ("Khai trương, năm mới", "Tiền tài gõ cửa, vận may bất ngờ, tài khoản ting ting"), ("Người bắt đầu việc mới", "Chúc bạn thuận buồm xuôi gió, may mắn ngập tràn, vạn sự hanh thông"), ("Bạn đang mong một điều", "Bạn sẽ được vũ trụ ưu ái…")],
+  faq=[("Dùng thẻ lời chúc như thế nào?", "Kẹp thẻ vào hộp quà, phong bì, cuốn sách hoặc để trong ví. Thẻ đã in sẵn lời chúc nên không cần viết thêm.")]),
+"52423270379": dict(loai="Bao thư giấy trắng trơn, nắp xéo", dip="Gửi thư tay, đựng thiệp, thư mời, thư cảm ơn", ten="Bạn muốn đựng", goi="Cách đặt vào bao",
+  chon=[("Giấy A6 (14,8 x 10,5 cm)", "Để phẳng"), ("Giấy A5 (21 x 14,8 cm)", "Gấp đôi"), ("Giấy A4 (29,7 x 21 cm)", "Gấp đôi hai lần, còn bằng khổ A6"), ("Ảnh 10 x 15 cm", "Để phẳng, vừa sát bao")],
+  faq=[("Bao thư A6 đựng thư A4 được không?", "Được nếu gấp đôi hai lần để tờ A4 còn khổ A6. Gấp ba như thư công ty thì không vừa, vì chiều dài vẫn là 21 cm. Xem thêm <a href=\"/bai-viet/bao-thu-a6-dung-giay-gi/\">hướng dẫn chọn giấy cho bao thư A6</a>.")]),
+"51173408055": dict(loai="Thanh đánh dấu sách bằng nhựa cứng", dip="Đầu năm học, mùa thi, tặng kèm sách",
+  chon=[("Học sinh, sinh viên", "Học đi đôi với hành"), ("Người đang ôn thi", "Bạn ơi cố lên"), ("Người thích tiếng Anh, thích thú cưng", "Keep going")],
+  faq=[("Tặng sách nên kèm gì cho ý nghĩa?", "Kẹp một bookmark vào trang bạn thích nhất, rồi viết vài dòng lý do chọn cuốn sách đó.")]),
+}
+
+BAI_KHAC += [
+dict(slug="loi-chuc-nam-moi-2027", ngay="2026-12-25", img="58023336755", nut="Lời chúc năm mới 2027",
+  tt="Lời chúc năm mới 2027 ngắn gọn, ý nghĩa để viết thiệp",
+  title="Lời chúc năm mới 2027 ngắn gọn để viết thiệp: 30 mẫu theo người nhận",
+  desc="30 lời chúc năm mới 2027 và Tết Đinh Mùi ngắn gọn cho gia đình, bạn bè, người yêu, đồng nghiệp, thầy cô, khách hàng. Chép lại hoặc sửa theo ý bạn.",
+  lead="Lời chúc năm mới hay nhất là lời ngắn và nói đúng điều người nhận đang mong. Dưới đây là 30 mẫu chia theo người nhận, dùng được cho Tết Dương lịch 1/1/2027 và Tết Đinh Mùi, mùng Một rơi vào ngày 6/2/2027.",
+  than="""<h2>Lời chúc năm mới cho ông bà, cha mẹ</h2><ul>
+<li>Năm mới con chúc ba mẹ nhiều sức khỏe, ngủ ngon và bớt lo cho con.</li><li>Chúc ông bà năm Đinh Mùi an khang, nhà mình đông đủ, tiếng cười đầy sân.</li><li>Con cảm ơn ba mẹ vì một năm nữa luôn chờ con về. Chúc ba mẹ năm mới bình an.</li><li>Năm mới con chỉ mong ba mẹ khỏe, để con còn được ăn cơm nhà thật lâu.</li><li>Chúc cả nhà mình năm 2027 ít bệnh, nhiều vui, bữa cơm nào cũng đủ mặt.</li></ul>
+<h2>Lời chúc năm mới cho bạn bè</h2><ul>
+<li>Năm 2027 chúc bạn tiền vào đều, buồn đi vội.</li><li>Năm cũ cảm ơn vì đã nghe mình than. Năm mới mình hứa than ít hơn một chút.</li><li>Chúc bạn năm mới làm được điều đã hẹn từ năm ngoái.</li><li>Năm mới vẫn là bạn của nhau nhé, khỏi cần gia hạn.</li><li>Chúc bạn một năm đi đâu cũng thuận, gặp ai cũng quý.</li></ul>
+<h2>Lời chúc năm mới cho người yêu</h2><ul>
+<li>Năm mới mình không ước gì nhiều, chỉ mong vẫn được nắm tay bạn đi qua năm nữa.</li><li>Cảm ơn vì đã làm năm cũ của mình dịu dàng hơn. Năm 2027 lại ở cạnh nhau nhé.</li><li>Chúc người mình thương một năm bình an, còn chuyện làm bạn vui để mình lo.</li><li>Giao thừa nào cũng muốn người đầu tiên mình nhắn là bạn.</li><li>Thêm một năm, thêm một trang chuyện của hai đứa mình.</li></ul>
+<h2>Lời chúc năm mới cho đồng nghiệp, sếp</h2><ul>
+<li>Chúc anh chị năm mới nhiều sức khỏe, công việc hanh thông, về nhà đúng giờ.</li><li>Cảm ơn mọi người vì một năm làm việc cùng nhau. Chúc cả nhóm năm 2027 bứt phá và vui vẻ.</li><li>Chúc sếp năm mới nhiều sức khỏe, dẫn dắt cả nhóm đi qua thêm nhiều cột mốc.</li><li>Năm mới chúc bạn dự án suôn sẻ, họp ít mà hiệu quả.</li><li>Rất vui vì được làm cùng bạn. Chúc bạn một năm mới nhiều cơ hội tốt.</li></ul>
+<h2>Lời chúc năm mới cho thầy cô</h2><ul>
+<li>Em kính chúc thầy cô năm mới mạnh khỏe, bình an và luôn giữ được niềm vui đứng lớp.</li><li>Cảm ơn cô vì những điều em học được cả ngoài trang sách. Chúc cô năm mới an lành.</li><li>Năm mới em chúc thầy và gia đình nhiều sức khỏe, vạn sự như ý.</li><li>Em chúc cô một năm mới có thật nhiều học trò ngoan và những ngày nhẹ nhàng.</li><li>Kính chúc thầy năm Đinh Mùi an khang. Em luôn nhớ lời thầy dặn.</li></ul>
+<h2>Lời chúc năm mới cho khách hàng</h2><ul>
+<li>Cảm ơn bạn đã ủng hộ trong năm qua. Chúc bạn và gia đình năm 2027 bình an, thịnh vượng.</li><li>Năm mới chúc quý khách nhiều sức khỏe, công việc thuận lợi. Rất mong được phục vụ bạn thêm nhiều năm nữa.</li><li>Mỗi đơn hàng của bạn là một niềm vui với chúng tôi. Chúc bạn năm mới an lành.</li><li>Chúc quý khách năm Đinh Mùi vạn sự hanh thông, buôn may bán đắt.</li><li>Cảm ơn vì đã tin tưởng. Chúc bạn một năm mới đủ đầy và nhiều tin vui.</li></ul>
+<h2>Viết thiệp năm mới thế nào cho khỏi chung chung?</h2><ol><li><b>Gọi tên người nhận</b> thay vì “bạn thân mến”.</li><li><b>Nhắc một chuyện của năm cũ</b> mà hai người cùng trải qua.</li><li><b>Chúc một điều cụ thể</b> họ đang mong: đậu đại học, đổi việc, khỏe lại.</li><li><b>Ký tên và ghi ngày</b> để sau này đọc lại vẫn nhớ.</li></ol>
+<p>Shop chưa có thiệp in riêng cho Tết. Để tặng dịp này, bạn có thể chọn [[sp:58023336755|thẻ lời chúc may mắn]] ([[gia:58023336755]]) in câu “Tiền tài gõ cửa, vận may bất ngờ, tài khoản ting ting”, [[sp:49973297873|thiệp động lực]] ([[gia:49973297873]]) để tự viết lời chúc, hoặc viết thư tay rồi cho vào [[sp:52423270379|bao thư trắng A6]] ([[gia:52423270379]]).</p>""",
+  faq=[("Tết Nguyên đán 2027 vào ngày nào?", "Mùng Một Tết Đinh Mùi là thứ Bảy, ngày 6/2/2027 dương lịch."), ("Năm 2027 là năm con gì?", "Năm 2027 là năm Đinh Mùi, tức năm con Dê, tính từ ngày 6/2/2027."), ("Lời chúc năm mới nên dài bao nhiêu?", "Một đến ba câu là đủ. Tin nhắn nên gọn trong một câu, thiệp viết tay có thể thêm một câu nhắc kỷ niệm chung.")]),
+dict(slug="bao-thu-a6-dung-giay-gi", ngay="2026-12-25", img="52423270379", nut="Bao thư A6 đựng giấy gì",
+  tt="Bao thư A6 kích thước bao nhiêu, đựng vừa giấy gì?",
+  title="Bao thư A6 kích thước bao nhiêu, đựng vừa giấy gì? Cách gấp thư A4, A5",
+  desc="Bao thư A6 khoảng 16 x 11 cm, đựng vừa giấy A6 để phẳng, A5 gấp đôi, A4 gấp hai lần. Bảng kích thước, cách gấp thư và cách ghi bao thư.",
+  lead="Bao thư A6 là loại bao đựng vừa tờ giấy A6 (14,8 x 10,5 cm) để phẳng. Bao thường lớn hơn tờ giấy một chút: bao của Buổi Trưa Hè là 16 x 11 cm. Bao cũng đựng được tờ A5 gấp đôi hoặc tờ A4 gấp đôi hai lần.",
+  than="""<h2>Bảng giấy đựng vừa bao thư 16 x 11 cm</h2>
+<table><thead><tr><th>Loại giấy</th><th>Kích thước</th><th>Vừa không?</th></tr></thead><tbody>
+<tr><td>Giấy A6</td><td>14,8 x 10,5 cm</td><td>Vừa, để phẳng</td></tr>
+<tr><td>Giấy A5</td><td>21 x 14,8 cm</td><td>Vừa khi gấp đôi</td></tr>
+<tr><td>Giấy A4</td><td>29,7 x 21 cm</td><td>Vừa khi gấp đôi hai lần</td></tr>
+<tr><td>Ảnh 10 x 15</td><td>15 x 10 cm</td><td>Vừa, để phẳng</td></tr>
+<tr><td>Ảnh 13 x 18</td><td>18 x 13 cm</td><td>Không vừa</td></tr>
+<tr><td>Danh thiếp</td><td>khoảng 9 x 5,5 cm</td><td>Vừa, còn rộng</td></tr>
+</tbody></table>
+<p>Bảng tính theo kích thước giấy. Thư nhiều tờ hoặc giấy dày sẽ cộm và khó dán nắp, nên thử trước với một bao.</p>
+<h2>Cách gấp thư A4 cho vừa bao A6</h2><ol><li>Đặt tờ A4 dọc, gấp đôi từ trên xuống. Tờ giấy còn khổ A5.</li><li>Xoay lại, gấp đôi thêm một lần. Tờ giấy còn khổ A6.</li><li>Miết nhẹ nếp gấp cho phẳng, rồi đặt vào bao với mép gấp xuống dưới.</li></ol>
+<p>Đừng gấp ba như thư công ty. Kiểu đó giữ nguyên chiều dài 21 cm nên không vào được bao 16 cm.</p>
+<h2>Cách gấp thư A5 cho vừa bao A6</h2><p>Chỉ cần gấp đôi một lần theo chiều dài 21 cm. A5 là khổ gọn cho thư tay một trang: đủ chỗ viết mà vào bao vẫn phẳng.</p>
+<h2>Nên ghi gì trên bao thư?</h2><ul><li><b>Trao tận tay:</b> chỉ cần tên người nhận ở giữa mặt trước.</li><li><b>Gửi bưu điện:</b> người gửi ở góc trên bên trái, người nhận ở phía dưới bên phải, kèm địa chỉ đầy đủ và số điện thoại.</li><li><b>Thư mở vào một dịp:</b> ghi “Mở khi buồn”, “Mở vào sinh nhật” để người nhận có thêm bất ngờ.</li></ul>
+<p>Buổi Trưa Hè có [[sp:52423270379|bao thư trắng A6 nắp xéo]] giá [[gia:52423270379]], ghi nhận ngày [[ngay]]. Chưa biết viết gì, bạn xem <a href="/bai-viet/viet-gi-trong-thiep/">gợi ý lời chúc theo từng dịp</a>.</p>""",
+  faq=[("Giấy A6 kích thước bao nhiêu?", "Giấy A6 là 14,8 x 10,5 cm, bằng một phần tư tờ A4."), ("Bao thư A6 đựng được tiền mừng không?", "Được. Tờ 500.000₫ dài khoảng 15,2 cm nên để phẳng vừa trong bao dài 16 cm."), ("Bao thư A6 và C6 khác nhau thế nào?", "C6 là khổ bao tiêu chuẩn 16,2 x 11,4 cm, làm ra để đựng giấy A6. “Bao thư A6” là cách gọi thông dụng cho bao đựng vừa giấy A6, kích thước có thể chênh vài milimét tùy nơi bán.")]),
+]
