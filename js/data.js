@@ -9,8 +9,8 @@ const SHOP = {
   address: "TP. Hồ Chí Minh",
 };
 
-/* Danh mục chưa có sản phẩm tự hiện nhãn "Đang cập nhật".
-   Thêm sản phẩm có cat trùng id danh mục là nhãn tự mất. */
+/* Danh mục chưa có sản phẩm tự nằm ở phần "Sắp có".
+   Có 1 sản phẩm: menu dẫn thẳng tới sản phẩm đó. Từ 2 sản phẩm: tự có trang /danh-muc/... */
 const CATEGORIES = [
   { id: "thiep", name: "THIỆP & POSTCARD", banner: ["THIỆP", "& POSTCARD"], art: "card" },
   { id: "phong-bi", name: "BÌA THƯ, PHONG BÌ", banner: ["BÌA THƯ", "PHONG BÌ"], art: "envelope" },
@@ -31,18 +31,12 @@ const CATEGORIES = [
 
 /* id: số cuối trong đường dẫn sản phẩm Shopee. old: giá trước giảm (nếu có). */
 const PRODUCTS = [
-  { id: "43437497763", cat: "thiep", slug: "thiep-sinh-nhat", short: "Thiệp sinh nhật", name: "Thiệp sinh nhật viết tay - postcard sinh nhật dễ thương", price: 26000, img: "images/43437497763.jpg" },
-  { id: "55223216814", cat: "thiep", slug: "thiep-giang-sinh", short: "Thiệp Giáng sinh", name: "Thiệp Giáng sinh viết tay - postcard tặng bạn bè, để bàn trang trí dễ thương", price: 26000, img: "images/55223216814.jpg" },
-  { id: "40137522044", cat: "thiep", slug: "thiep-tinh-yeu", short: "Thiệp tình yêu", name: "Thiệp tình yêu viết tay - postcard tỏ tình, tình yêu, tặng người yêu crush", price: 26000, img: "images/40137522044.jpg" },
-  { id: "49973297873", cat: "thiep", slug: "thiep-dong-luc", short: "Thiệp động lực", name: "Thiệp viết tay - postcard động lực dễ thương - quà tặng đồng nghiệp bạn bè", price: 26000, img: "images/49973297873.jpg" },
-  { id: "51923217267", cat: "thiep", slug: "thiep-giay-khen", short: "Thiệp giấy khen", name: "Thiệp giấy chứng nhận giấy khen viết tay dễ thương tặng sinh nhật tốt nghiệp tình yêu bạn bè", price: 26000, img: "images/51923217267.jpg" },
-  { id: "58023336755", cat: "thiep", slug: "the-loi-chuc-may-man", short: "Thẻ lời chúc may mắn", name: "Bộ thẻ lời chúc may mắn hình hoạt hình tiếng Việt dễ thương", price: 15000, img: "images/58023336755.jpg" },
-  { id: "52423270379", cat: "phong-bi", slug: "bao-thu-trang-a6", short: "Bao thư trắng A6", name: "Bao thư trắng nắp xéo A6 16x11cm dày dặn", price: 6000, off: 40, img: "images/52423270379.jpg" },
-  { id: "51173408055", cat: "bookmark", slug: "bookmark-nhua", short: "Bookmark nhựa cứng", name: "Bookmark đánh dấu sách nhựa cứng dễ thương", price: 15000, img: "images/51173408055.jpg" },
+  { id: "43437497763", cat: "thiep", slug: "thiep-sinh-nhat", short: "Thiệp sinh nhật", name: "Thiệp sinh nhật viết tay - postcard sinh nhật dễ thương", price: 26000, img: "images/thiep-sinh-nhat.jpg" },
+  { id: "55223216814", cat: "thiep", slug: "thiep-giang-sinh", short: "Thiệp Giáng sinh", name: "Thiệp Giáng sinh viết tay - postcard tặng bạn bè, để bàn trang trí dễ thương", price: 26000, img: "images/thiep-giang-sinh.jpg" },
+  { id: "40137522044", cat: "thiep", slug: "thiep-tinh-yeu", short: "Thiệp tình yêu", name: "Thiệp tình yêu viết tay - postcard tỏ tình, tình yêu, tặng người yêu crush", price: 26000, img: "images/thiep-tinh-yeu.jpg" },
+  { id: "49973297873", cat: "thiep", slug: "thiep-dong-luc", short: "Thiệp động lực", name: "Thiệp viết tay - postcard động lực dễ thương - quà tặng đồng nghiệp bạn bè", price: 26000, img: "images/thiep-dong-luc.jpg" },
+  { id: "51923217267", cat: "thiep", slug: "thiep-giay-khen", short: "Thiệp giấy khen", name: "Thiệp giấy chứng nhận giấy khen viết tay dễ thương tặng sinh nhật tốt nghiệp tình yêu bạn bè", price: 26000, img: "images/thiep-giay-khen.jpg" },
+  { id: "58023336755", cat: "thiep", slug: "the-loi-chuc-may-man", short: "Thẻ lời chúc may mắn", name: "Bộ thẻ lời chúc may mắn hình hoạt hình tiếng Việt dễ thương", price: 15000, img: "images/the-loi-chuc-may-man.jpg" },
+  { id: "52423270379", cat: "phong-bi", slug: "bao-thu-trang-a6", short: "Bao thư trắng A6", name: "Bao thư trắng nắp xéo A6 16x11cm dày dặn", price: 6000, off: 40, img: "images/bao-thu-trang-a6.jpg" },
+  { id: "51173408055", cat: "bookmark", slug: "bookmark-nhua", short: "Bookmark nhựa cứng", name: "Bookmark đánh dấu sách nhựa cứng dễ thương", price: 15000, img: "images/bookmark-nhua.jpg" },
 ];
-
-const PAGES = {
-  "mua-hang": { title: "Hướng dẫn mua hàng", steps: ["Chọn sản phẩm bạn thích trên trang này.", "Bấm “Mua trên Shopee” để mở đúng sản phẩm đó trong gian hàng Buổi Trưa Hè.", "Chọn mẫu, số lượng rồi đặt hàng và thanh toán trên Shopee."] },
-  "van-chuyen": { title: "Chính sách vận chuyển", text: "Đơn hàng được đặt và giao qua Shopee, nên phí và thời gian giao hiển thị khi bạn đặt hàng trên Shopee.", link: ["Xem chính sách vận chuyển của Shopee", "https://help.shopee.vn/portal/article/77250"] },
-  "doi-tra": { title: "Đổi trả và hoàn tiền", text: "Yêu cầu trả hàng hoặc hoàn tiền được gửi ngay trong đơn hàng trên Shopee.", link: ["Xem chính sách trả hàng của Shopee", "https://help.shopee.vn/portal/article/77251"] },
-};

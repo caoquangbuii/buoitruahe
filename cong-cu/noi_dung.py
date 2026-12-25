@@ -84,7 +84,7 @@ BAI = dict(slug="viet-gi-trong-thiep", title="Viết gì trong thiệp? Gợi ý
   faq=[("Viết thiệp bao nhiêu câu là đủ?", "Ba đến năm câu là đủ cho một tấm postcard. Viết dài hơn thì nên dùng thêm giấy thư."), ("Nên dùng bút gì để viết thiệp?", "Thử bút lên một góc nhỏ trước. Để mực khô hẳn rồi mới cho thiệp vào bao, tránh lem.")])
 
 # Bài viết thêm. Trong "than": [[gia:ID]] = giá, [[sp:ID|chữ]] = đường dẫn tới sản phẩm. Giá tự lấy từ js/data.js.
-BAI_KHAC = [dict(slug="qua-tang-duoi-30k", ngay="2026-12-25", img="58023336755", nut="Quà tặng dưới 30.000₫",
+BAI_KHAC = [dict(slug="qua-tang-duoi-30k", ngay="2026-12-25", img="58023336755", nut="Quà tặng dưới 30.000₫", tt="Quà tặng dưới 30.000₫: 8 món nhỏ dễ thương",
   title="Quà tặng dưới 30.000₫: 8 món nhỏ dễ thương cho bạn bè, đồng nghiệp",
   desc="8 món quà nhỏ dưới 30.000₫ kèm giá: thiệp viết tay, thẻ lời chúc, bookmark, bao thư A6. Gợi ý chọn theo người nhận, theo dịp và cách tặng cho có tâm.",
   lead="Với dưới 30.000₫, bạn có thể tặng một tấm thiệp viết tay ([[gia:43437497763]]), một thẻ lời chúc may mắn ([[gia:58023336755]]), một chiếc bookmark ([[gia:51173408055]]) hoặc một lá thư tay đặt trong bao thư A6 ([[gia:52423270379]]). Món quà nhỏ đáng nhớ là nhờ lời bạn viết kèm, không phải nhờ giá tiền.",
@@ -192,5 +192,5 @@ HOI_THIET_KE = [
  ("Người nhận xem thiệp bằng cách nào?", "Người nhận bấm vào link, mở phong bì trên màn hình là thấy thiệp. Không cần cài ứng dụng."),
  ("Lời chúc của tôi có bị lưu lại không?", "Trang không gửi lời chúc về máy chủ của shop. Nội dung nằm trong chính đường link, nên ai có link đều đọc được. Bản đang làm dở được lưu trong trình duyệt của bạn."),
  ("Có tự thêm ảnh của mình vào thiệp được không?", "Hiện chưa. Bạn có thể chọn mẫu, viết chữ, thêm tối đa 3 sticker, đổi màu và thêm nhạc."),
- ("Muốn tặng thiệp giấy thì sao?", "Shop có <a href=\"/#dm-thiep\">thiệp postcard để viết tay</a> bán trên Shopee. Bạn có thể soạn lời chúc ở đây trước rồi chép tay lên thiệp."),
+ ("Muốn tặng thiệp giấy thì sao?", "Shop có <a href=\"/danh-muc/thiep/\">thiệp postcard để viết tay</a> bán trên Shopee. Bạn có thể soạn lời chúc ở đây trước rồi chép tay lên thiệp."),
 ]

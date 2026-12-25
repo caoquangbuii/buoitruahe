@@ -1,41 +1,80 @@
-# Tạo trang riêng cho từng sản phẩm, phần giới thiệu ở trang chủ và sitemap.
-import re, json, html, pathlib, datetime
+# Tạo toàn bộ trang web từ js/data.js (giá, sản phẩm), noi_dung.py, noi_dung_trang.py và khung.py.
+# Chạy từ thư mục gốc của trang: python cong-cu/tao_trang.py
+import re, json, html, datetime, hashlib
+from khung import *
 from noi_dung import *
-R = pathlib.Path(__file__).resolve().parent.parent
-U = "https://buoitruahe.shop"
+from noi_dung_trang import *
+R = GOC; U = "https://buoitruahe.shop"; HOM_NAY = datetime.date.today().isoformat()
 js = (R/"js/data.js").read_text("utf-8")
-g = lambda k, s: (re.search(k + r': "([^"]*)"', s) or [0, ""])[1]
+g = lambda k, s: (re.search(r"\b" + k + r': "([^"]*)"', s) or [0, ""])[1]
 NGAY, SHOPID = g("priceDate", js), g("shopId", js)
+
+# ---------- Dữ liệu ----------
 P = []
-for line in re.findall(r"^\s*\{ id: \"\d+\".*$", js, re.M):
+for line in re.findall(r'^\s*\{ id: "\d+".*$', js, re.M):
     p = {k: g(k, line) for k in ("id", "cat", "slug", "short", "name", "img")}
     p["price"] = int(re.search(r"price: (\d+)", line)[1]); o = re.search(r"off: (\d+)", line); p["off"] = o and o[1]
-    assert p["slug"] == SP[p["id"]]["slug"], p["id"]; P.append(p)
+    assert p["slug"] == SP[p["id"]]["slug"] and p["id"] in BANG and p["id"] in THEM, p["id"]; P.append(p)
 assert len(P) == len(SP)
 BY = {p["id"]: p for p in P}
+CAT = [dict(id=a, ten=html.escape(b), banner=[html.escape(c), html.escape(d)], art=e) for a, b, c, d, e in re.findall(r'\{ id: "([\w-]+)", name: "([^"]+)", banner: \["([^"]+)", "([^"]+)"\], art: "(\w+)" \}', js)]
+trong = lambda c: [p for p in P if p["cat"] == c["id"]]
+CO, SAP = [c for c in CAT if trong(c)], [c for c in CAT if not trong(c)]
+assert sum(len(trong(c)) for c in CO) == len(P)
+
 vnd = lambda n: f"{n:,}".replace(",", ".") + "₫"
 esc = html.escape
 txt = lambda s: html.unescape(re.sub("<[^>]+>", "", s))
 url = lambda p: f"/san-pham/{p['slug']}/"
 buy = lambda p: f"https://shopee.vn/product/{SHOPID}/{p['id']}"
-EXT = 'target="_blank" rel="noopener"'
-idx = (R/"index.html").read_text("utf-8")
-icons = re.search(r"<svg hidden>.*?</svg>\s*(?=<script)", idx, re.S)[0]
-favicon = re.search(r'<link rel="icon".*', idx)[0]
-fix = lambda s: re.sub(r'href="#(?!i-)', 'href="/#', s).replace('href="images/', 'href="/images/').replace('/#trang-chu"', '/"')
-foot = fix(re.search(r'<footer class="foot">.*?</footer>', idx, re.S)[0]).replace('<div id="contact"></div>', "<p>Địa chỉ: " + esc(g("address", js)) + "</p>")
-tabs = fix(re.search(r'<nav class="tabs".*?</nav>', idx, re.S)[0])
-logo = fix(re.search(r'<a class="logo" .*?</a>', idx, re.S)[0])
-nav = fix(re.search(r'<nav class="bar-nav".*?</nav>', idx, re.S)[0])
-cart = re.search(r'<a class="head-link cart".*?</a>', idx, re.S)[0]
-ORG = {"@type": "OnlineStore", "@id": U + "/#shop", "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "logo": U + "/images/logo.webp", "description": txt(GIOI_THIEU), "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"}, "sameAs": ["https://shopee.vn/buoitruahe"]}
-ld = lambda *a: '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": list(a)}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
-faqld = lambda f: {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in f]}
-crumb = lambda *c: {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": U + u} for i, (n, u) in enumerate(c)]}
-faq = lambda f: '<h2>Câu hỏi thường gặp</h2>' + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in f)
-card = lambda p: f'<article class="card"><a href="{url(p)}"><span class="pic"><img src="/{p["img"]}" alt="{esc(p["short"])}" loading="lazy"></span><strong>{vnd(p["price"])}</strong><h3>{esc(p["name"])}</h3></a></article>'
+h1sp = lambda p: SP[p["id"]]["h1"]
+nho = lambda p: "/" + p["img"].replace("images/", "images/nho/")
+def cat_url(c):
+    ds = trong(c); return f"/danh-muc/{c['id']}/" if len(ds) > 1 else url(ds[0]) if ds else SPM + "#sap-co"
+def dien(s):
+    s = re.sub(r"\[\[gia:(\d+)\]\]", lambda m: vnd(BY[m[1]]["price"]), s)
+    s = re.sub(r"\[\[sp:(\d+)\|([^\]]+)\]\]", lambda m: f'<a href="{url(BY[m[1]])}">{m[2]}</a>', s)
+    return s.replace("[[ngay]]", NGAY).replace("{ngay}", NGAY)
+dienf = lambda f: [(q, dien(a)) for q, a in f]
 
-def page(path, title, desc, img, body, data, typ):
+NHOM = [(c["ten"], cat_url(c), [(p["short"], url(p)) for p in trong(c)] if len(trong(c)) > 1 else []) for c in CO] + ([("DANH MỤC SẮP CÓ", SPM + "#sap-co", [])] if SAP else [])
+LIEN_HE = [f"{t}: {esc(g(k, js))}" for t, k in (("Địa chỉ", "address"), ("Điện thoại", "phone"), ("Zalo", "zalo"), ("Email", "email")) if g(k, js)]
+BAI_VIET = [dict(slug=BAI["slug"], title=BAI["title"], desc=BAI["desc"], ngay="2026-12-25", nut="Viết gì trong thiệp", img=P[0]["id"])] + BAI_KHAC
+MOI_NHAT = sorted(BAI_VIET, key=lambda k: k["ngay"], reverse=True)
+DAU, CHAN = dau_trang(NHOM), chan_trang(NHOM, [(k["nut"], f"/bai-viet/{k['slug']}/") for k in MOI_NHAT[:3]], LIEN_HE)
+
+# ---------- Dữ liệu cho máy tìm kiếm ----------
+SHOP_ID = {"@id": U + "/#shop"}
+ORG = {"@type": "OnlineStore", **SHOP_ID, "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "logo": U + "/images/logo.webp", "image": U + "/images/logo.webp", "description": txt(GIOI_THIEU),
+       "disambiguatingDescription": "Shop thiệp và văn phòng phẩm tại TP. Hồ Chí Minh, không phải bài thơ cùng tên.", "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"}, "sameAs": [SHOPEE]}
+SITE = {"@type": "WebSite", "@id": U + "/#website", "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "inLanguage": "vi", "publisher": SHOP_ID}
+ld = lambda *a: '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [ORG, SITE, *a]}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+faqld = lambda f: {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in f]}
+ds_ld = lambda ds: {"@type": "ItemList", "numberOfItems": len(ds), "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": U + url(p), "name": h1sp(p)} for n, p in enumerate(ds)]}
+
+# ---------- Khối giao diện ----------
+faq = lambda f: '<h2>Câu hỏi thường gặp</h2>' + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in f)
+def card(p, tag="h3"):
+    c = next(c for c in CAT if c["id"] == p["cat"])
+    return f'<article class="card" data-gia="{p["price"]}" data-tim="{esc(p["name"] + " " + h1sp(p) + " ")}{c["ten"]}"><a href="{url(p)}"><span class="pic"><img src="{nho(p)}" alt="{esc(h1sp(p))}" width="440" height="440" loading="lazy">{f"""<i class="tag">-{p["off"]}%</i>""" if p["off"] else ""}</span><strong>{vnd(p["price"])}</strong><{tag}>{h1sp(p)}</{tag}></a></article>'
+luoi = lambda ds, lop="flat": f'<div class="grid {lop}">{"".join(map(card, ds))}</div>'
+dau = lambda t, u="", chu="Xem thêm": f'<div class="sec-h"><h2>{t}</h2>{f"""<a href="{u}">{chu}</a>""" if u else ""}</div>'
+def bang(ds):
+    return '<div class="cuon"><table><thead><tr><th>Sản phẩm</th><th>Giá</th><th>Hợp dịp</th><th>Điểm đáng chú ý</th></tr></thead><tbody>' + "".join(f'<tr><td><a href="{url(p)}">{h1sp(p)}</a></td><td>{vnd(p["price"])}</td><td>{BANG[p["id"]][0]}</td><td>{BANG[p["id"]][1]}</td></tr>' for p in ds) + f"</tbody></table></div><p>Giá ghi nhận trên Shopee ngày {NGAY}, chưa gồm phí giao hàng. Giá mới nhất xem trên Shopee.</p>"
+bai_lq = lambda ds: '<h2>Đọc thêm</h2><ul>' + "".join(f'<li><a href="/bai-viet/{k["slug"]}/">{k["title"]}</a></li>' for k in ds) + "</ul>" if ds else ""
+
+# ---------- Ghi trang ----------
+SO = R/"cong-cu/ngay-sua.json"; so = json.loads(SO.read_text("utf-8")) if SO.exists() else {}
+urls = []  # (đường dẫn, ảnh, tiêu đề, mô tả)
+vn = lambda d: "/".join(reversed(d.split("-")))
+def page(path, title, desc, img, body, data=(), typ="website", them="", home=False, crumb=(), script="", dang=""):
+    """Phần nội dung trước <!--phu--> quyết định ngày sửa. {{SUA}}, {{SUA_VN}} được thay bằng ngày đó."""
+    chinh = re.sub(r"\s+", " ", title + desc + txt(body.split("<!--phu-->")[0])); ma = hashlib.sha1(chinh.encode()).hexdigest()[:12]
+    if so.get(path, [""])[0] != ma: so[path] = [ma, HOM_NAY]
+    sua = max(so[path][1], dang)
+    vet = [("Trang chủ", "/"), *crumb]
+    duong = "" if home or not crumb else '<nav class="crumb" aria-label="Đường dẫn">' + " › ".join(f'<a href="{u}">{t}</a>' for t, u in vet[:-1]) + f' › <span aria-current="page">{vet[-1][0]}</span></nav>'
+    data = list(data) + ([{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": txt(t), "item": U + u} for n, (t, u) in enumerate(vet)]}] if crumb else [])
     out = f'''<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -43,131 +82,179 @@ def page(path, title, desc, img, body, data, typ):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{U}{path}">
-<meta property="og:type" content="{typ}">
+<meta name="robots" content="{"noindex" if path == "/404.html" else "index, follow, max-image-preview:large, max-snippet:-1"}">
+{'<meta name="msvalidate.01" content="B9B020619F0AFE08196ACEF528B5D510">' + chr(10) if home else ""}{f'<link rel="canonical" href="{U}{path}">' + chr(10) if path != "/404.html" else ""}<meta property="og:type" content="{typ}">
 <meta property="og:site_name" content="Buổi Trưa Hè">
+<meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{U}{path}">
 <meta property="og:image" content="{U}/{img}">
-{favicon}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-{data}
+{them}{ld(*data)}
 </head>
-<body>
-<a class="skip" href="#main">Đến nội dung chính</a>
-<header class="wrap head sub-head">
-  {logo}
-  {cart}
-</header>
-<div class="wrap"><div class="bar">{nav}</div></div>
-<main id="main" class="wrap art">
-{body}
+<body{' class="is-home"' if home else ""}>
+{DAU}
+<main id="main" tabindex="-1"{"" if home else ' class="wrap art"'}>
+{duong}{body}
 </main>
-{foot}
-{tabs}
-{icons}</body>
+{CHAN}
+{'<script defer src="/js/art.js"></script>' if "data-cut" in body or "data-art" in body else ""}<script defer src="/js/app.js"></script>{script}
+</body>
 </html>
-'''
-    f = R/path.strip("/")/"index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(out, "utf-8", newline="\n")
+'''.replace("{{SUA}}", sua).replace("{{SUA_VN}}", vn(sua))
+    assert "[[" not in out and "{{" not in out, path
+    f = R/path.strip("/"); f = f if path.endswith(".html") else f/"index.html"
+    f.parent.mkdir(parents=True, exist_ok=True); f.write_text(out, "utf-8", newline="\n")
+    if path != "/404.html": urls.append((path, img, txt(title).replace(" | Buổi Trưa Hè", ""), desc))
+TEN = " | Buổi Trưa Hè"
 
-urls = ["/"]
+# ---------- Trang chủ ----------
+cut = lambda *a: f'<g data-cut="{",".join(map(str, a))}"></g>'
+grad = lambda i, a, b: f'<defs><linearGradient id="{i}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>'
+u_thiep, u_bt, u_bm = "/danh-muc/thiep/", url(BY[BT]), url(BY[BM])
+SLIDES = [
+ (("TỰ THIẾT KẾ", "THIỆP CỦA BẠN"), "49 mẫu, gửi bằng link, miễn phí", TK, ("#dcecc6", "#a5cf86"), "LÀM THIỆP", '<svg x="372" y="56" width="330" height="301" viewBox="90 30 1020 600" preserveAspectRatio="xMidYMid slice"><image href="/thiet-ke-thiep/anh-bia.jpg" width="1200" height="630"/></svg>'),
+ (("GỬI LỜI CHÚC", "BẰNG TẤM THIỆP XINH"), "Sinh nhật, Giáng sinh, tình yêu, bạn bè", u_thiep, ("#e9f4da", "#a5cf86"), "XEM NGAY", cut("card", 1, 440, 90, 1.2, -4) + cut("envelope", 3, 384, 226, .8) + cut("gift", 0, 576, 226, .66)),
+ (("ĐỌC TỚI ĐÂU", "ĐÁNH DẤU TỚI ĐÓ"), "Bookmark nhựa cứng dễ thương", u_bm, ("#fff3cc", "#f7cb63"), "XEM NGAY", cut("bookmark", 0, 424, 74, 1.35) + cut("notebook", 1, 566, 226, .7, 8)),
+ (("THƯ TAY", "VẪN LUÔN ĐẶC BIỆT"), "Bao thư trắng nắp xéo A6 dày dặn", u_bt, ("#fdf6e3", "#f5c9a0"), "XEM NGAY", cut("envelope", 4, 424, 74, 1.3) + cut("fountain", 0, 560, 210, .8))]
+def slide(n, s):
+    (a, b), c, u, bg, nut, hinh = s
+    return f'''<a class="slide" href="{u}" aria-label="{a} {b}. {c}"><svg viewBox="0 0 702 413" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{grad(f"s{n}", *bg)}<rect width="702" height="413" fill="url(#s{n})"/><g fill="#fff" opacity=".3"><circle cx="560" cy="200" r="170"/><circle cx="40" cy="380" r="90"/><circle cx="330" cy="20" r="54"/></g>{hinh}<text x="34" y="150" class="hero-t">{a}</text><text x="34" y="198" class="hero-t two">{b}</text><text x="36" y="244" class="hero-s">{c}</text><rect x="34" y="276" width="150" height="44" rx="22" fill="#34743a"/><text x="109" y="304" class="hero-b">{nut}  ›</text></svg></a>'''
+def ben(n, a, b, thuoc, hinh):
+    return f'<a {thuoc} aria-label="{a} {b}"><svg viewBox="0 0 228 191" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{grad(f"sd{n}", "#4f9345", "#b5d89a")}<rect width="228" height="191" fill="url(#sd{n})"/><circle cx="190" cy="40" r="60" fill="#fff" opacity=".18"/>{hinh}<text x="16" y="50" class="side-t">{a}</text><text x="16" y="78" class="side-t">{b}</text></svg></a>'
+MAU_O = [("#e6f2d6", "#a9d08a"), ("#fff3cc", "#f7cf70"), ("#fdf0e0", "#f3c193")]
+def o_dm(n, c):
+    return f'<a class="tile" href="{cat_url(c)}" aria-label="{c["ten"]}{"" if trong(c) else ", sắp có"}"><svg viewBox="0 0 380 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{grad(f"t{n}", *MAU_O[n % 3])}<rect width="380" height="190" fill="url(#t{n})"/><circle cx="300" cy="95" r="92" fill="#fff" opacity=".35"/>{cut(c["art"], [1, 4, 0][n % 3], 212, 12, .84)}<text x="24" y="88" class="tile-t">{c["banner"][0]}</text><text x="24" y="120" class="tile-t">{c["banner"][1]}</text></svg>{"" if trong(c) else "<small>Sắp có</small>"}</a>'
+dv = lambda ic, t, d: f"<li>{i(ic)}<div><b>{t}</b><p>{d}</p></div></li>"
+bia = f'<a class="cat-ban" href="{SPM}" aria-label="Tất cả sản phẩm"><svg viewBox="0 0 234 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{grad("sbn", "#fff3cc", "#f7cf70")}<rect width="234" height="580" fill="url(#sbn)"/><g fill="#fff" opacity=".35"><circle cx="30" cy="60" r="34"/><circle cx="190" cy="30" r="46"/><circle cx="205" cy="250" r="30"/><circle cx="22" cy="400" r="22"/></g><text x="117" y="104" class="ban-t">GỬI LỜI</text><text x="117" y="150" class="ban-t">THƯƠNG</text>{cut("envelope", 1, 17, 180, 1)}{cut("card", 3, 17, 360, 1)}</svg></a>'
+the_bai = lambda k: f'<a class="bai" href="/bai-viet/{k["slug"]}/"><img src="{nho(BY[k["img"]])}" alt="" width="440" height="440" loading="lazy"><span><b>{k["title"]}</b><i>{k["desc"]}</i></span></a>'
+hd = dienf(HOI_DAP)
+DS_MAU_SO = len(re.findall(r"\bm\('([\w-]+)', '([^']+)', '(\w+)'", (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")))
+page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", "Buổi Trưa Hè bán thiệp sinh nhật, Giáng sinh, tình yêu, thẻ lời chúc, bao thư A6 và bookmark hình hoạt hình, giá 6.000₫ đến 26.000₫, đặt qua Shopee.", P[0]["img"], f'''<div class="wrap"><div class="hero"><div class="slider" role="region" aria-label="Nổi bật"><div class="track">{"".join(slide(n, s) for n, s in enumerate(SLIDES))}</div>
+<button class="arr prev" aria-label="Banner trước">‹</button><button class="arr next" aria-label="Banner sau">›</button><button class="pause" aria-label="Dừng băng chuyền">❚❚</button></div>
+<div class="side">{ben(0, "GHÉ SHOP", "TRÊN SHOPEE", f'href="{SHOPEE}" {EXT}', cut("tote", 3, 104, 78, .6))}{ben(1, "BAO THƯ A6", "ĐANG GIẢM GIÁ", f'href="{u_bt}"', cut("envelope", 1, 104, 78, .6))}</div></div>
+<div class="mo-dau"><h1>Buổi Trưa Hè – Thiệp và văn phòng phẩm</h1><p>{GIOI_THIEU}</p></div>
+<ul class="services">{dv("badge", "4,9/5 trên Shopee", f"Từ 21 lượt đánh giá của khách mua, ghi nhận ngày {NGAY}")}{dv("chat", "Lời chúc cho mọi dịp", "Sinh nhật, Giáng sinh, tốt nghiệp, tình yêu và bạn bè")}{dv("box", "Đặt hàng qua Shopee", "Thanh toán và giao hàng ngay trong ứng dụng quen thuộc")}</ul></div>
+<section class="wrap"><a class="tk-moi" href="{TK}"><span><b>Tự thiết kế thiệp online</b><i>Chọn một trong {DS_MAU_SO} mẫu, viết lời chúc rồi gửi bằng link hoặc ảnh. Miễn phí.</i><em class="btn">Làm thiệp ngay</em></span><img src="/thiet-ke-thiep/anh-bia.jpg" alt="" width="1200" height="630"></a></section>
+<section class="wrap">{dau("SẢN PHẨM CỦA SHOP", SPM, "Xem bảng giá")}<div class="grid">{bia}{"".join(map(card, P))}</div></section>
+<section class="wrap">{dau("DANH MỤC")}<div class="tiles">{"".join(o_dm(n, c) for n, c in enumerate(CO))}</div>{f"""<div class="tiles more-cats">{"".join(o_dm(n + len(CO), c) for n, c in enumerate(SAP))}</div>""" if SAP else ""}</section>
+<section class="wrap">{dau("BÀI VIẾT", BV)}<div class="ds-bai">{"".join(map(the_bai, MOI_NHAT[:4]))}</div></section>
+<section class="wrap">{dau("HỎI ĐÁP VỀ SHOP", HD, "Cách mua hàng")}<div class="text hoi">{"".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in hd)}</div></section>''', [ds_ld(P), faqld(hd)], home=True)
+
+# ---------- Tất cả sản phẩm ----------
+k = TAT_CA; f = dienf(k["faq"])
+page(SPM, k["title"] + TEN, k["desc"], P[0]["img"], f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{dien(k["lead"])}</p></div>
+<div class="list-bar"><span><span id="dem">{len(P)} sản phẩm</span> <a class="more" id="xoa-tim" href="{SPM}" hidden>Xem tất cả</a></span><label hidden>Sắp xếp <select id="sort"><option value="">Mặc định</option><option value="up">Giá thấp đến cao</option><option value="down">Giá cao đến thấp</option></select></label></div>
+<div class="grid flat" id="ds-sp">{"".join(card(p, "h2") for p in P)}</div><p class="empty" id="khong-co" hidden>Không tìm thấy sản phẩm phù hợp. Thử từ khóa ngắn hơn hoặc <a href="{SPM}">xem tất cả sản phẩm</a>.</p>
+<div class="text rong"><h2>Bảng giá và công dụng</h2>{bang(P)}{faq(f)}
+{f"""<h2 id="sap-co">Danh mục sắp có</h2><p>Các nhóm hàng dưới đây chưa có sản phẩm trên trang. Bạn ghé <a href="{SHOPEE}" {EXT}>gian hàng Shopee</a> để xem hàng mới nhất.</p><ul class="cot">{"".join(f"<li>{c['ten'].capitalize().replace(' diy', ' DIY')}</li>" for c in SAP)}</ul>""" if SAP else ""}</div>''',
+  [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + SPM, "mainEntity": ds_ld(P)}, faqld(f)], crumb=[("Sản phẩm", SPM)])
+
+# ---------- Danh mục có từ 2 sản phẩm ----------
+for c in CO:
+    ds = trong(c)
+    if len(ds) < 2: continue
+    k = DANH_MUC.get(c["id"]) or dict(ten=txt(c["ten"]).capitalize(), h1=txt(c["ten"]).capitalize(), desc=f"{txt(c['ten']).capitalize()} của Buổi Trưa Hè: {len(ds)} sản phẩm kèm giá, đặt qua Shopee.", lead=f"Buổi Trưa Hè có {len(ds)} sản phẩm trong nhóm này, đặt hàng qua Shopee.", than="", faq=[])
+    f = dienf(k["faq"]); u = cat_url(c)
+    page(u, k["h1"] + TEN, k["desc"], ds[0]["img"], f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{dien(k["lead"])}</p></div>
+<div class="grid flat">{"".join(card(p, "h2") for p in ds)}</div>
+<div class="text rong"><h2>So sánh giá và dịp phù hợp</h2>{bang(ds)}{dien(k["than"])}{faq(f) if f else ""}<!--phu-->{bai_lq(MOI_NHAT[:4])}</div>''',
+      [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + u, "mainEntity": ds_ld(ds)}] + ([faqld(f)] if f else []), crumb=[("Sản phẩm", SPM), (esc(k["ten"]), u)])
+
+# ---------- Từng sản phẩm ----------
 for p in P:
-    s = SP[p["id"]]; gia = f"{vnd(p['price'])}, ghi nhận ngày {NGAY}. Giá và khuyến mại mới nhất xem trên Shopee."
-    f = [(q, a.replace("{gia}", gia)) for q, a in s["faq"] + THEM[p["id"]]["faq"]] + [(f"Mua {p['short'][0].lower() + p['short'][1:]} ở đâu?", "Bạn đặt tại gian hàng Buổi Trưa Hè trên Shopee. Chọn mẫu, số lượng rồi thanh toán trên Shopee.")]
-    others = [o for o in P if o is not p and o["cat"] == p["cat"]] + [o for o in P if o["cat"] != p["cat"] and o is not p]
+    s, m, u = SP[p["id"]], THEM[p["id"]], url(p); ten = m.get("ten"); c = next(c for c in CAT if c["id"] == p["cat"])
+    gia = f"{vnd(p['price'])}, ghi nhận ngày {NGAY}. Giá và khuyến mại mới nhất xem trên Shopee."
+    f = [(q, a.replace("{gia}", gia)) for q, a in s["faq"] + m["faq"]] + [(f"Mua {p['short'][0].lower() + p['short'][1:]} ở đâu?", f'Bạn đặt tại gian hàng Buổi Trưa Hè trên Shopee. Chọn mẫu, số lượng rồi thanh toán trên Shopee. Xem <a href="{HD}">hướng dẫn mua hàng</a>.')]
+    others = [o for o in P if o is not p and o["cat"] == p["cat"]] + [o for o in P if o["cat"] != p["cat"]]
     wish = "<h2>Gợi ý lời chúc để viết</h2><ul>" + "".join(f"<li>{w}</li>" for w in s["wish"]) + '</ul><p>Xem thêm <a href="/bai-viet/viet-gi-trong-thiep/">cách viết thiệp và lời chúc theo từng dịp</a>.</p>' if s["wish"] else ""
-    br = "<p>Trên sản phẩm có in tên Meow trenmay.</p>" if s["brand"] else ""
-    m = THEM[p["id"]]; ten = m.get("ten")
-    nhanh = "<h2>Thông tin nhanh</h2><table><tbody>" + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in [("Loại", m["loai"]), ("Giá", f"{vnd(p['price'])} (ngày {NGAY})"), ("Dịp phù hợp", m["dip"]), ("Nơi bán", "Shopee Buổi Trưa Hè")]) + "</tbody></table>"
+    nhanh = "<h2>Thông tin nhanh</h2><table><tbody>" + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in [("Loại", m["loai"]), ("Giá", f"{vnd(p['price'])} (ngày {NGAY})"), ("Dịp phù hợp", m["dip"])] + ([("Tên in trên sản phẩm", "Meow trenmay")] if s["brand"] else []) + [("Nơi bán", f'<a href="{buy(p)}" {EXT}>Shopee Buổi Trưa Hè</a>')]) + "</tbody></table>"
     chon = f"<h2>{'Đựng được giấy gì?' if ten else 'Nên chọn mẫu nào?'}</h2><table><thead><tr><th>{ten or 'Bạn tặng cho'}</th><th>{m.get('goi', 'Mẫu gợi ý')}</th></tr></thead><tbody>" + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in m["chon"]) + "</tbody></table>" + ("" if ten else "<p>Mẫu còn hàng xem ở phần phân loại trên Shopee.</p>")
-    body = f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/#dm-{p['cat']}">{ {"thiep":"Thiệp &amp; postcard","phong-bi":"Bìa thư, phong bì","bookmark":"Bookmark"}[p["cat"]] }</a></nav>
-<div class="art-top"><img src="/{p['img']}" alt="{esc(s['h1'])}: {esc(txt(s['items'][0]).rstrip('.'))}" width="1024" height="1024">
+    lq = [k for k in BAI_KHAC if f"[[sp:{p['id']}|" in k["than"] + k["lead"]]
+    body = f'''<div class="art-top"><img src="/{p['img']}" alt="{esc(s['h1'])}: {esc(txt(s['items'][0]).rstrip('.'))}" width="1024" height="1024" fetchpriority="high">
 <div><h1>{s['h1']}</h1><p class="lead">{s['lead']}</p>
 <p class="pd-price">{vnd(p['price'])}{f' <i class="off">-{p["off"]}%</i>' if p['off'] else ''}</p>
 <a class="btn" href="{buy(p)}" {EXT}>Mua trên Shopee</a><p class="sub">Giá ghi nhận ngày {NGAY}. Mẫu, số lượng và khuyến mại mới nhất xem trên Shopee.</p></div></div>
-<div class="text">{nhanh}<h2>{s['h2']}</h2><ul>{"".join(f"<li>{i}</li>" for i in s['items'])}</ul>{br}
+<div class="text">{nhanh}<h2>{s['h2']}</h2><ul>{"".join(f"<li>{x}</li>" for x in s['items'])}</ul>
 {chon}<h2>Hợp với ai</h2><p>{s['who']}</p>
 {wish}
-{faq(f)}</div>
-<div class="sec-h"><h2>SẢN PHẨM KHÁC</h2><a href="/#tat-ca">Xem thêm</a></div><div class="grid flat five">{"".join(map(card, others[:5]))}</div>'''
-    prod = {"@type": "Product", "name": s["h1"], "description": s["desc"], "image": U + "/" + p["img"], "sku": p["id"], "url": U + url(p), "offers": {"@type": "Offer", "price": p["price"], "priceCurrency": "VND", "url": buy(p), "seller": {"@id": U + "/#shop"}}}
+{faq(f)}<!--phu-->{bai_lq(lq)}</div>
+{dau("SẢN PHẨM KHÁC", SPM)}{luoi(others[:5], "flat five")}'''
+    prod = {"@type": "Product", "@id": U + u + "#san-pham", "name": s["h1"], "alternateName": p["name"], "description": s["desc"], "image": U + "/" + p["img"], "sku": p["id"], "category": txt(c["ten"]).capitalize(), "url": U + u, "offers": {"@type": "Offer", "price": p["price"], "priceCurrency": "VND", "itemCondition": "https://schema.org/NewCondition", "url": buy(p), "seller": SHOP_ID}}
     if s["brand"]: prod["brand"] = {"@type": "Brand", "name": "Meow trenmay"}
-    page(url(p), s["h1"] + " | Buổi Trưa Hè", s["desc"], p["img"], body, ld(prod, ORG, crumb(("Trang chủ", "/"), (s["h1"], url(p))), faqld(f)), "product")
-    urls.append(url(p))
+    giua = [(esc(DANH_MUC[c["id"]]["ten"]) if c["id"] in DANH_MUC else c["ten"].capitalize(), cat_url(c))] if len(trong(c)) > 1 else []
+    page(u, s["h1"] + TEN, s["desc"], p["img"], body, [prod, faqld(f)], "product", crumb=[("Sản phẩm", SPM), *giua, (p["short"], u)])
 
-b = f"/bai-viet/{BAI['slug']}/"
-dip = "".join(f'<h2>{t}</h2><ul>{"".join(f"<li>{w}</li>" for w in SP[i]["wish"])}</ul><p>Thiệp hợp dịp này: <a href="{url(BY[i])}">{SP[i]["h1"]}</a>.</p>' for t, i in BAI["dip"])
-body = f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a></nav>
-<div class="text"><h1>{BAI['title']}</h1><p class="lead">{BAI['lead']}</p>
-<h2>Cách viết thiệp trong bốn bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BAI['steps'])}</ol>
-{dip}
-{faq(BAI['faq'])}</div>
-<div class="sec-h"><h2>THIỆP CỦA SHOP</h2><a href="/#dm-thiep">Xem thêm</a></div><div class="grid flat five">{"".join(card(p) for p in P[:5])}</div>'''
-art = {"@type": "Article", "headline": BAI["title"], "description": BAI["desc"], "image": f"{U}/{P[0]['img']}", "datePublished": "2026-12-25", "inLanguage": "vi", "author": {"@id": U + "/#shop"}, "publisher": {"@id": U + "/#shop"}, "mainEntityOfPage": U + b}
-page(b, BAI["title"] + " | Buổi Trưa Hè", BAI["desc"], P[0]["img"], body, ld(art, ORG, crumb(("Trang chủ", "/"), (BAI["title"], b)), faqld(BAI["faq"])), "article"); urls.append(b)
-
-def dien(s):
-    s = re.sub(r"\[\[gia:(\d+)\]\]", lambda m: vnd(BY[m[1]]["price"]), s)
-    s = re.sub(r"\[\[sp:(\d+)\|([^\]]+)\]\]", lambda m: f'<a href="{url(BY[m[1]])}">{m[2]}</a>', s)
-    return s.replace("[[ngay]]", NGAY)
+# ---------- Bài viết ----------
+def bai(k, than, f, ds):
+    u = f"/bai-viet/{k['slug']}/"; im = BY[k["img"]]["img"]; tt = k.get("tt", k["title"])
+    dong = f'<p class="ngay">Buổi Trưa Hè · Đăng <time datetime="{k["ngay"]}">{vn(k["ngay"])}</time> · Cập nhật <time datetime="{{{{SUA}}}}">{{{{SUA_VN}}}}</time></p>'
+    khac = [o for o in MOI_NHAT if o["slug"] != k["slug"]][:4]
+    page(u, tt + TEN, k["desc"], im, f'''<article class="text"><h1>{k["title"]}</h1><!--ngay--><p class="lead">{k["lead"]}</p>
+{than}
+{faq(f)}<!--phu-->{bai_lq(khac)}</article>
+{dau("SẢN PHẨM CỦA SHOP", SPM)}{luoi(ds, "flat five")}'''.replace("<!--ngay-->", dong),
+      [{"@type": "Article", "headline": k["title"], "description": k["desc"], "image": f"{U}/{im}", "datePublished": k["ngay"], "dateModified": "{{SUA}}", "inLanguage": "vi", "author": SHOP_ID, "publisher": SHOP_ID, "mainEntityOfPage": U + u}, faqld(f)], "article", crumb=[("Bài viết", BV), (k["nut"], u)], dang=k["ngay"])
+dip = "".join(f'<h2>{t}</h2><ul>{"".join(f"<li>{w}</li>" for w in SP[n]["wish"])}</ul><p>Thiệp hợp dịp này: <a href="{url(BY[n])}">{SP[n]["h1"]}</a>.</p>' for t, n in BAI["dip"])
+bai({**BAI_VIET[0], "lead": BAI["lead"]}, f'<h2>Cách viết thiệp trong bốn bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BAI["steps"])}</ol>{dip}', BAI["faq"], P[:5])
 for k in BAI_KHAC:
-    b2 = f"/bai-viet/{k['slug']}/"; f = [(q, dien(a)) for q, a in k["faq"]]; im = BY[k["img"]]["img"]
-    body = f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a></nav>
-<div class="text"><h1>{k['title']}</h1><p class="lead">{dien(k['lead'])}</p>
-<img class="art-img" src="/{im}" alt="{esc(SP[k['img']]['h1'])} của Buổi Trưa Hè" width="1024" height="1024">
-{dien(k['than'])}
-{faq(f)}</div>
-<div class="sec-h"><h2>SẢN PHẨM CỦA SHOP</h2><a href="/#tat-ca">Xem thêm</a></div><div class="grid flat five">{"".join(card(p) for p in P[-5:])}</div>'''
-    ar = {**art, "headline": k["title"], "description": k["desc"], "image": f"{U}/{im}", "datePublished": k["ngay"], "mainEntityOfPage": U + b2}
-    page(b2, k.get("tt", k["nut"] + ": gợi ý quà nhỏ") + " | Buổi Trưa Hè", k["desc"], im, body, ld(ar, ORG, crumb(("Trang chủ", "/"), (k["title"], b2)), faqld(f)), "article"); urls.append(b2)
+    anh = f'<img class="art-img" src="/{BY[k["img"]]["img"]}" alt="{esc(SP[k["img"]]["h1"])} của Buổi Trưa Hè" width="1024" height="1024" loading="lazy">'
+    bai({**k, "lead": dien(k["lead"])}, anh + dien(k["than"]), dienf(k["faq"]), P[-5:])
+td, md = "Bài viết: lời chúc, quà tặng, thư tay", "Các bài hướng dẫn của Buổi Trưa Hè: mẫu lời chúc theo dịp, gợi ý quà tặng nhỏ, cách viết thiệp và chọn bao thư."
+page(BV, td + TEN, md, P[0]["img"], f'<div class="text"><h1>{td}</h1><p class="lead">{md}</p></div><div class="ds-bai">{"".join(map(the_bai, MOI_NHAT))}</div>',
+  [{"@type": "CollectionPage", "name": td, "url": U + BV, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f"{U}/bai-viet/{k['slug']}/", "name": k["title"]} for n, k in enumerate(MOI_NHAT)]}}], crumb=[("Bài viết", BV)])
 
-# Trang tự thiết kế thiệp (mẫu lấy từ thiet-ke-thiep/js/du-lieu.js)
-TK = "/thiet-ke-thiep/"; dl = (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")
+# ---------- Hướng dẫn mua hàng, giới thiệu ----------
+k = MUA_HANG; f = dienf(k["faq"])
+page(HD, k["title"] + TEN, k["desc"], P[0]["img"], f'<div class="text"><h1>{k["h1"]}</h1><p class="lead">{k["lead"]}</p><p><a class="btn" href="{SHOPEE}" {EXT}>Mở gian hàng Shopee</a></p>{dien(k["than"])}{faq(f)}</div>', [{"@type": "WebPage", "name": k["h1"], "url": U + HD, "about": SHOP_ID}, faqld(f)], crumb=[("Hướng dẫn mua hàng", HD)])
+k = GIOI_THIEU_TRANG; f = dienf(k["faq"])
+page(GT, k["title"] + TEN, k["desc"], P[0]["img"], f'<div class="text"><h1>{k["h1"]}</h1><p class="lead">{GIOI_THIEU}</p>{dien(k["than"])}{faq(f)}</div>', [{"@type": "AboutPage", "name": k["h1"], "url": U + GT, "mainEntity": SHOP_ID}, faqld(f)], crumb=[("Giới thiệu", GT)])
+
+# ---------- Tự thiết kế thiệp (mẫu lấy từ thiet-ke-thiep/js/du-lieu.js) ----------
+dl = (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")
 DS_MAU = re.findall(r"\bm\('([\w-]+)', '([^']+)', '(\w+)'", dl); DS_DIP = dict(re.findall(r"^\s+(\w+): \{ ten: '([^']+)'", dl, re.M))
 assert len(DS_MAU) == len(set(DS_MAU)) and all(d in DS_DIP for _, _, d in DS_MAU)
 phong = "\n".join(re.findall(r'<link rel="(?:preconnect|stylesheet)" href="https://fonts[^>]*>', (R/"thiet-ke-thiep/xem.html").read_text("utf-8")))
 t3 = "Tự thiết kế thiệp chúc mừng online miễn phí"
 d3 = f"Tự làm thiệp online miễn phí với {len(DS_MAU)} mẫu Tết, sinh nhật, Valentine, 8/3. Thêm tên, lời chúc, nhạc rồi gửi link hoặc tải ảnh."
-f3 = [(q, a) for q, a in HOI_THIET_KE]
 kich = "".join(f'<script defer src="js/{x}.js"></script>' for x in ("tranh", "tranh-them", "du-lieu", "ve", "chung", "lam-thiep", "trang"))
-luoi = "".join(f'<button type="button" class="tk-mau" data-id="{i}" data-dip="{d}"><canvas width="360" height="640" data-mau="{i}" aria-hidden="true"></canvas><span class="an">Thiết kế thiệp {DS_DIP[d]}: </span>{n}</button>' for i, n, d in DS_MAU)
-page(TK, t3 + " | Buổi Trưa Hè", d3, "thiet-ke-thiep/anh-bia.jpg", f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Tự thiết kế thiệp</nav>
-<section class="tk-dau"><div><h1>Tự thiết kế thiệp, gửi người thương</h1><p class="lead">Chọn một trong {len(DS_MAU)} mẫu, viết tên và lời chúc, thêm sticker, hiệu ứng, nhạc. Gửi bằng link, ảnh hoặc clip. Miễn phí, không cần đăng nhập.</p><button type="button" class="btn" id="bat-dau">Bắt đầu thiết kế</button></div><img src="anh-bia.jpg" alt="Ba mẫu thiệp Tết, sinh nhật và Valentine làm trên trang Buổi Trưa Hè" width="1200" height="630"></section>
+o_mau = "".join(f'<button type="button" class="tk-mau" data-id="{a}" data-dip="{d}"><canvas width="360" height="640" data-mau="{a}" aria-hidden="true"></canvas><span class="an">Thiết kế thiệp {DS_DIP[d]}: </span>{n}</button>' for a, n, d in DS_MAU)
+theo_dip = "".join(f"<tr><td>{DS_DIP[d]}</td><td>{', '.join(n for _, n, x in DS_MAU if x == d)}</td></tr>" for d in dict.fromkeys(d for _, _, d in DS_MAU))
+page(TK, t3 + TEN, d3, "thiet-ke-thiep/anh-bia.jpg", f'''<section class="tk-dau"><div><h1>Tự thiết kế thiệp, gửi người thương</h1><p class="lead">Chọn một trong {len(DS_MAU)} mẫu, viết tên và lời chúc, thêm sticker, hiệu ứng, nhạc. Gửi bằng link, ảnh hoặc clip. Miễn phí, không cần đăng nhập.</p><button type="button" class="btn" id="bat-dau">Bắt đầu thiết kế</button></div><img src="anh-bia.jpg" alt="Ba mẫu thiệp Tết, sinh nhật và Valentine làm trên trang Buổi Trưa Hè" width="1200" height="630"></section>
 <div class="sec-h"><h2>CHỌN MẪU THIỆP</h2></div><div id="loc" role="group" aria-label="Lọc mẫu theo dịp"></div>
-<div class="tk-luoi">{luoi}</div>
-<div class="text"><h2>Cách làm thiệp online trong 4 bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BUOC_THIET_KE)}</ol>{faq(f3)}</div>
-<div class="sec-h"><h2>THIỆP GIẤY ĐỂ VIẾT TAY</h2><a href="/#dm-thiep">Xem thêm</a></div><div class="grid flat five">{"".join(card(p) for p in P[:5])}</div>
+<div class="tk-luoi">{o_mau}</div>
+<div class="text"><h2>Cách làm thiệp online trong 4 bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BUOC_THIET_KE)}</ol>
+<h2>Các mẫu thiệp theo dịp</h2><table><thead><tr><th>Dịp</th><th>Tên mẫu</th></tr></thead><tbody>{theo_dip}</tbody></table>{faq(HOI_THIET_KE)}</div>
+{dau("THIỆP GIẤY ĐỂ VIẾT TAY", u_thiep)}{luoi(P[:5], "flat five")}
 <dialog class="hop" id="hop" aria-labelledby="hop-ten"><header><h2 id="hop-ten"></h2><button class="x" type="button" aria-label="Đóng">✕</button></header><div class="than" id="hop-than"></div></dialog>
 <dialog class="lam" id="lam" aria-label="Thiết kế thiệp"></dialog><div id="bao" popover="manual" role="status"></div>''',
-  phong + '\n<link rel="stylesheet" href="tk.css">\n' + ld({"@type": "WebApplication", "name": t3, "url": U + TK, "applicationCategory": "DesignApplication", "operatingSystem": "Web", "inLanguage": "vi", "description": d3, "image": U + TK + "anh-bia.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "VND"}, "publisher": {"@id": U + "/#shop"}}, ORG, crumb(("Trang chủ", "/"), (t3, TK)), faqld(f3)) + kich, "website"); urls.append(TK)
+  [{"@type": "WebApplication", "name": t3, "url": U + TK, "applicationCategory": "DesignApplication", "operatingSystem": "Web", "inLanguage": "vi", "description": d3, "image": U + TK + "anh-bia.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "VND"}, "publisher": SHOP_ID}, faqld(HOI_THIET_KE)],
+  them=phong + '\n<link rel="stylesheet" href="tk.css">\n', crumb=[("Tự thiết kế thiệp", TK)], script=kich)
 
-# Trang tổng hợp bài viết
-ds = [(k["slug"], k["title"], k["desc"]) for k in reversed(BAI_KHAC)] + [(BAI["slug"], BAI["title"], BAI["desc"])]
-td = "Bài viết: lời chúc, quà tặng, thư tay"; md = "Các bài hướng dẫn của Buổi Trưa Hè: mẫu lời chúc theo dịp, gợi ý quà tặng nhỏ, cách viết thiệp và chọn bao thư."
-page("/bai-viet/", td + " | Buổi Trưa Hè", md, P[0]["img"], f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Bài viết</nav>
-<div class="text"><h1>{td}</h1><p class="lead">{md}</p>{"".join(f'<h2><a href="/bai-viet/{a}/">{x}</a></h2><p>{y}</p>' for a, x, y in ds)}</div>''', ld(ORG, {"@type": "CollectionPage", "name": td, "url": U + "/bai-viet/"}, crumb(("Trang chủ", "/"), ("Bài viết", "/bai-viet/"))), "website"); urls.append("/bai-viet/")
+# ---------- Trang báo lỗi ----------
+page("/404.html", "Không tìm thấy trang" + TEN, "Địa chỉ này không tồn tại trên buoitruahe.shop.", P[0]["img"], f'<div class="text"><h1>Không tìm thấy trang</h1><p class="lead">Địa chỉ này không tồn tại hoặc đã đổi. Bạn thử <a href="{SPM}">xem tất cả sản phẩm</a>, <a href="{TK}">tự thiết kế thiệp</a> hoặc <a href="/">về trang chủ</a>.</p></div>{dau("SẢN PHẨM CỦA SHOP", SPM)}{luoi(P[:5], "flat five")}')
 
-# Trang chủ: chèn vào giữa các dấu <!--x--> ... <!--/x-->
-hd = [(q, a.replace("{ngay}", NGAY)) for q, a in HOI_DAP]
-def put(k, v):
-    global idx
-    idx, n = re.subn(rf"<!--{k}-->.*?<!--/{k}-->", lambda m: f"<!--{k}-->{v}<!--/{k}-->", idx, flags=re.S); assert n == 1, k
-put("ld", ld(ORG, {"@type": "WebSite", "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "inLanguage": "vi", "publisher": {"@id": U + "/#shop"}}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": U + url(p), "name": SP[p["id"]]["h1"]} for i, p in enumerate(P)]}, faqld(hd)))
-put("sp", f'<div class="wrap"><h1>Buổi Trưa Hè – Thiệp và văn phòng phẩm</h1><h2>Sản phẩm của shop</h2><div class="grid flat">{"".join(map(card, P))}</div></div>')
-put("gt", f'<section class="wrap about"><div class="sec-h"><h2>VỀ BUỔI TRƯA HÈ</h2></div><div class="text"><p>{GIOI_THIEU}</p>{faq(hd)}<h2>Tự thiết kế thiệp</h2><p><a href="{TK}">Làm thiệp chúc mừng online miễn phí</a> với {len(DS_MAU)} mẫu, gửi bằng link, ảnh hoặc clip.</p><h2>Bài viết</h2><ul><li><a href="{b}">{BAI["title"]}</a></li>{"".join(f'<li><a href="/bai-viet/{k["slug"]}/">{k["title"]}</a></li>' for k in BAI_KHAC)}</ul></div></section>')
-(R/"index.html").write_text(idx, "utf-8", newline="\n")
-# Gắn số phiên bản theo nội dung tệp, để trình duyệt không dùng bản cũ sau khi cập nhật
-import hashlib
+# ---------- Số phiên bản cho css, js để trình duyệt không dùng bản cũ ----------
 def pb(m, thu):
     tep = (R if m[2][0] == "/" else thu)/m[2].lstrip("/")
     return f'{m[1]}="{m[2]}?v={hashlib.sha1(tep.read_bytes().replace(bytes([13]), b"")).hexdigest()[:8]}"'
 for h in R.rglob("*.html"):
     s = h.read_text("utf-8"); n = re.sub(r'(href|src)="((?!https?:|data:)[^"?#]+\.(?:css|js))(?:\?v=\w+)?"', lambda m: pb(m, h.parent), s)
     if n != s: h.write_text(n, "utf-8", newline="\n")
-d = datetime.date.today().isoformat()
-(R/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{U}{u}</loc><lastmod>{d}</lastmod></url>\n" for u in urls) + "</urlset>\n", "utf-8")
-(R/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n", "utf-8")
-for p in P:
-    s = SP[p["id"]]; print(len(s["h1"] + " | Buổi Trưa Hè"), len(s["desc"]), p["slug"])
-print(len(urls), "trang")
+
+# ---------- sitemap.xml, robots.txt, llms.txt ----------
+SO.write_text(json.dumps({u: so[u] for u, *_ in urls}, indent=0), "utf-8", newline="\n")
+ngay = lambda u: max([so[u][1]] + [k["ngay"] for k in BAI_VIET if u == f"/bai-viet/{k['slug']}/"])
+(R/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(f"<url><loc>{U}{u}</loc><lastmod>{ngay(u)}</lastmod><image:image><image:loc>{U}/{im}</image:loc></image:image></url>\n" for u, im, *_ in urls) + "</urlset>\n", "utf-8", newline="\n")
+(R/"robots.txt").write_text(f"# Mọi máy tìm kiếm, kể cả máy tìm kiếm AI, đều được đọc trang này.\nUser-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n", "utf-8", newline="\n")
+muc = lambda dk: "".join(f"- [{t}]({U}{u}): {d}\n" for u, _, t, d in urls if dk(u))
+(R/"llms.txt").write_text(f"# Buổi Trưa Hè (buoitruahe)\n\n> {txt(GIOI_THIEU)}\n\nĐặt hàng và thanh toán đều trên Shopee: {SHOPEE}. Giá ghi nhận ngày {NGAY}, giá mới nhất xem trên Shopee.\n\n## Sản phẩm\n\n"
+  + "".join(f"- [{h1sp(p)}]({U}{url(p)}): {vnd(p['price'])}. {txt(BANG[p['id']][1])}. Hợp dịp: {BANG[p['id']][0]}.\n" for p in P) + "\n## Danh mục và công cụ\n\n" + muc(lambda u: u.startswith("/danh-muc/") or u in (SPM, TK))
+  + "\n## Bài hướng dẫn\n\n" + muc(lambda u: u.startswith(BV) and u != BV) + "\n## Về shop\n\n" + muc(lambda u: u in (GT, HD)), "utf-8", newline="\n")
+
+for u, _, t, d in urls:
+    if len(t) > 62 or len(d) > 158: print("dài:", len(t), len(d), u)
+print(len(urls), "trang. Sau khi đẩy lên GitHub và trang đã cập nhật, chạy: python cong-cu/bao_bing.py")

@@ -1,3 +1,4 @@
+# Mọi máy tìm kiếm, kể cả máy tìm kiếm AI, đều được đọc trang này.
 User-agent: *
 Allow: /
 

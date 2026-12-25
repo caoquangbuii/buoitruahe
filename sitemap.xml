@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://buoitruahe.shop/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/san-pham/thiep-sinh-nhat/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/san-pham/thiep-giang-sinh/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/san-pham/thiep-tinh-yeu/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/san-pham/thiep-dong-luc/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/san-pham/thiep-giay-khen/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/san-pham/the-loi-chuc-may-man/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/san-pham/bao-thu-trang-a6/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/san-pham/bookmark-nhua/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/bai-viet/viet-gi-trong-thiep/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/bai-viet/qua-tang-duoi-30k/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/bai-viet/loi-chuc-nam-moi-2027/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/bai-viet/bao-thu-a6-dung-giay-gi/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/thiet-ke-thiep/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://buoitruahe.shop/bai-viet/</loc><lastmod>2026-12-25</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://buoitruahe.shop/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-sinh-nhat.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/san-pham/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-sinh-nhat.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/danh-muc/thiep/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-sinh-nhat.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/san-pham/thiep-sinh-nhat/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-sinh-nhat.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/san-pham/thiep-giang-sinh/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-giang-sinh.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/san-pham/thiep-tinh-yeu/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-tinh-yeu.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/san-pham/thiep-dong-luc/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-dong-luc.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/san-pham/thiep-giay-khen/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-giay-khen.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/san-pham/the-loi-chuc-may-man/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/the-loi-chuc-may-man.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/san-pham/bao-thu-trang-a6/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/bao-thu-trang-a6.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/san-pham/bookmark-nhua/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/bookmark-nhua.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/bai-viet/viet-gi-trong-thiep/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-sinh-nhat.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/bai-viet/qua-tang-duoi-30k/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/the-loi-chuc-may-man.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/bai-viet/loi-chuc-nam-moi-2027/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/the-loi-chuc-may-man.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/bai-viet/bao-thu-a6-dung-giay-gi/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/bao-thu-trang-a6.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/bai-viet/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-sinh-nhat.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/huong-dan-mua-hang/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-sinh-nhat.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/gioi-thieu/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/images/thiep-sinh-nhat.jpg</image:loc></image:image></url>
+<url><loc>https://buoitruahe.shop/thiet-ke-thiep/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://buoitruahe.shop/thiet-ke-thiep/anh-bia.jpg</image:loc></image:image></url>
 </urlset>
