@@ -104,6 +104,21 @@ body = f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang ch�
 art = {"@type": "Article", "headline": BAI["title"], "description": BAI["desc"], "image": f"{U}/{P[0]['img']}", "datePublished": "2026-12-25", "inLanguage": "vi", "author": {"@id": U + "/#shop"}, "publisher": {"@id": U + "/#shop"}, "mainEntityOfPage": U + b}
 page(b, BAI["title"] + " | Buổi Trưa Hè", BAI["desc"], P[0]["img"], body, ld(art, ORG, crumb(("Trang chủ", "/"), (BAI["title"], b)), faqld(BAI["faq"])), "article"); urls.append(b)
 
+def dien(s):
+    s = re.sub(r"\[\[gia:(\d+)\]\]", lambda m: vnd(BY[m[1]]["price"]), s)
+    s = re.sub(r"\[\[sp:(\d+)\|([^\]]+)\]\]", lambda m: f'<a href="{url(BY[m[1]])}">{m[2]}</a>', s)
+    return s.replace("[[ngay]]", NGAY)
+for k in BAI_KHAC:
+    b2 = f"/bai-viet/{k['slug']}/"; f = [(q, dien(a)) for q, a in k["faq"]]; im = BY[k["img"]]["img"]
+    body = f'''<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Bài viết</nav>
+<div class="text"><h1>{k['title']}</h1><p class="lead">{dien(k['lead'])}</p>
+<img class="art-img" src="/{im}" alt="{esc(SP[k['img']]['h1'])} của Buổi Trưa Hè" width="1024" height="1024">
+{dien(k['than'])}
+{faq(f)}</div>
+<div class="sec-h"><h2>SẢN PHẨM CỦA SHOP</h2><a href="/#tat-ca">Xem thêm</a></div><div class="grid flat five">{"".join(card(p) for p in P[-5:])}</div>'''
+    ar = {**art, "headline": k["title"], "description": k["desc"], "image": f"{U}/{im}", "datePublished": k["ngay"], "mainEntityOfPage": U + b2}
+    page(b2, k["nut"] + ": gợi ý quà nhỏ | Buổi Trưa Hè", k["desc"], im, body, ld(ar, ORG, crumb(("Trang chủ", "/"), (k["title"], b2)), faqld(f)), "article"); urls.append(b2)
+
 # Trang chủ: chèn vào giữa các dấu <!--x--> ... <!--/x-->
 hd = [(q, a.replace("{ngay}", NGAY)) for q, a in HOI_DAP]
 def put(k, v):
@@ -111,7 +126,7 @@ def put(k, v):
     idx, n = re.subn(rf"<!--{k}-->.*?<!--/{k}-->", lambda m: f"<!--{k}-->{v}<!--/{k}-->", idx, flags=re.S); assert n == 1, k
 put("ld", ld(ORG, {"@type": "WebSite", "name": "Buổi Trưa Hè", "url": U + "/", "inLanguage": "vi", "publisher": {"@id": U + "/#shop"}}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": U + url(p), "name": SP[p["id"]]["h1"]} for i, p in enumerate(P)]}, faqld(hd)))
 put("sp", f'<div class="wrap"><h1>Buổi Trưa Hè – Thiệp và văn phòng phẩm</h1><h2>Sản phẩm của shop</h2><div class="grid flat">{"".join(map(card, P))}</div></div>')
-put("gt", f'<section class="wrap about"><div class="sec-h"><h2>VỀ BUỔI TRƯA HÈ</h2></div><div class="text"><p>{GIOI_THIEU}</p>{faq(hd)}</div></section>')
+put("gt", f'<section class="wrap about"><div class="sec-h"><h2>VỀ BUỔI TRƯA HÈ</h2></div><div class="text"><p>{GIOI_THIEU}</p>{faq(hd)}<h2>Bài viết</h2><ul><li><a href="{b}">{BAI["title"]}</a></li>{"".join(f'<li><a href="/bai-viet/{k["slug"]}/">{k["title"]}</a></li>' for k in BAI_KHAC)}</ul></div></section>')
 (R/"index.html").write_text(idx, "utf-8", newline="\n")
 d = datetime.date.today().isoformat()
 (R/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{U}{u}</loc><lastmod>{d}</lastmod></url>\n" for u in urls) + "</urlset>\n", "utf-8")

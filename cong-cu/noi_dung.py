@@ -82,3 +82,33 @@ BAI = dict(slug="viet-gi-trong-thiep", title="Viết gì trong thiệp? Gợi ý
   steps=["<b>Gọi tên:</b> dùng cách gọi hằng ngày, như “Gửi Lan” hoặc “Bạn yêu của tui”.", "<b>Nhắc một điều riêng:</b> một chuyến đi, một lần được giúp đỡ, một câu đùa chỉ hai người hiểu.", "<b>Chúc cụ thể:</b> “chúc bạn thi đậu trường mình thích” dễ nhớ hơn “chúc mọi điều tốt đẹp”.", "<b>Ký tên và ghi ngày:</b> để vài năm sau đọc lại vẫn nhớ."],
   dip=[("Sinh nhật","43437497763"),("Giáng sinh","55223216814"),("Tình yêu, kỷ niệm","40137522044"),("Động viên, chia tay đồng nghiệp","49973297873"),("Tốt nghiệp, khen tặng","51923217267")],
   faq=[("Viết thiệp bao nhiêu câu là đủ?", "Ba đến năm câu là đủ cho một tấm postcard. Viết dài hơn thì nên dùng thêm giấy thư."), ("Nên dùng bút gì để viết thiệp?", "Thử bút lên một góc nhỏ trước. Để mực khô hẳn rồi mới cho thiệp vào bao, tránh lem.")])
+
+# Bài viết thêm. Trong "than": [[gia:ID]] = giá, [[sp:ID|chữ]] = đường dẫn tới sản phẩm. Giá tự lấy từ js/data.js.
+BAI_KHAC = [dict(slug="qua-tang-duoi-30k", ngay="2026-12-25", img="58023336755", nut="Quà tặng dưới 30.000₫",
+  title="Quà tặng dưới 30.000₫: 8 món nhỏ dễ thương cho bạn bè, đồng nghiệp",
+  desc="8 món quà nhỏ dưới 30.000₫ kèm giá: thiệp viết tay, thẻ lời chúc, bookmark, bao thư A6. Gợi ý chọn theo người nhận, theo dịp và cách tặng cho có tâm.",
+  lead="Với dưới 30.000₫, bạn có thể tặng một tấm thiệp viết tay ([[gia:43437497763]]), một thẻ lời chúc may mắn ([[gia:58023336755]]), một chiếc bookmark ([[gia:51173408055]]) hoặc một lá thư tay đặt trong bao thư A6 ([[gia:52423270379]]). Món quà nhỏ đáng nhớ là nhờ lời bạn viết kèm, không phải nhờ giá tiền.",
+  than="""<h2>Bảng so sánh 8 món quà dưới 30.000₫</h2>
+<table><thead><tr><th>Món quà</th><th>Giá</th><th>Hợp nhất khi</th></tr></thead><tbody>
+<tr><td>[[sp:43437497763|Thiệp sinh nhật]]</td><td>[[gia:43437497763]]</td><td>Sinh nhật bạn thân, em nhỏ</td></tr>
+<tr><td>[[sp:55223216814|Thiệp Giáng sinh]]</td><td>[[gia:55223216814]]</td><td>Mùa Noel, kẹp vào hộp quà</td></tr>
+<tr><td>[[sp:40137522044|Thiệp tình yêu]]</td><td>[[gia:40137522044]]</td><td>Valentine, kỷ niệm, tỏ tình</td></tr>
+<tr><td>[[sp:49973297873|Thiệp động lực]]</td><td>[[gia:49973297873]]</td><td>Động viên, chia tay đồng nghiệp</td></tr>
+<tr><td>[[sp:51923217267|Thiệp giấy khen]]</td><td>[[gia:51923217267]]</td><td>Tốt nghiệp, khen vui một người bạn</td></tr>
+<tr><td>[[sp:58023336755|Thẻ lời chúc may mắn]]</td><td>[[gia:58023336755]]</td><td>Trước kỳ thi, ngày đầu đi làm</td></tr>
+<tr><td>[[sp:51173408055|Bookmark nhựa cứng]]</td><td>[[gia:51173408055]]</td><td>Tặng học sinh, người thích đọc sách</td></tr>
+<tr><td>[[sp:52423270379|Bao thư trắng A6]]</td><td>[[gia:52423270379]]</td><td>Gửi thư tay do bạn tự viết</td></tr>
+</tbody></table>
+<p>Giá ghi nhận trên Shopee ngày [[ngay]], chưa gồm phí giao hàng. Giá mới nhất xem trên Shopee.</p>
+<h2>Chọn quà theo người nhận</h2>
+<h3>Tặng bạn thân</h3><p>Chọn món có câu chữ đùa vui. Thiệp sinh nhật có mẫu “Háp bi new tuổi”, còn [[sp:51923217267|thiệp giấy khen]] có mẫu “Giấy chứng nhận Bạn giỏi” để bạn điền tên người nhận.</p>
+<h3>Tặng đồng nghiệp</h3><p>Chọn lời nhắn trung tính, dễ nhận. [[sp:49973297873|Thiệp động lực]] hợp khi đồng nghiệp chuyển việc hoặc vừa xong một dự án vất vả. Nếu tặng cả nhóm, thẻ lời chúc may mắn gọn và tiết kiệm hơn.</p>
+<h3>Tặng học sinh, sinh viên</h3><p>[[sp:51173408055|Bookmark]] “Học đi đôi với hành” và “Bạn ơi cố lên” dùng được cả năm học. Trước ngày thi, chọn thẻ “Học đâu nhớ đó, thi tới đâu đậu tới đó”.</p>
+<h3>Tặng người yêu hoặc crush</h3><p>[[sp:40137522044|Thiệp tình yêu]] có mẫu nhẹ nhàng “Đưa tay đây nào, mãi bên nhau bạn nhớ” cho người mới quen, và giấy chứng nhận tình yêu cho người đã là một đôi.</p>
+<h2>Ba cách tặng để món quà nhỏ có tâm hơn</h2>
+<ol><li><b>Viết tay ít nhất hai câu.</b> Một câu nhắc kỷ niệm chung, một câu chúc cụ thể. Bạn có thể tham khảo <a href="/bai-viet/viet-gi-trong-thiep/">mẫu lời chúc theo từng dịp</a>.</li>
+<li><b>Kẹp vào thứ người đó đang dùng.</b> Bookmark để sẵn trong cuốn sách, tấm thẻ đặt trên bàn làm việc sẽ bất ngờ hơn đưa tận tay.</li>
+<li><b>Tặng đúng lúc.</b> Tấm thẻ trao vào tối trước ngày thi có ý nghĩa hơn món quà đắt tiền đến muộn.</li></ol>""",
+  faq=[("Dưới 20.000₫ thì tặng được gì?", "Bạn có thể chọn thẻ lời chúc may mắn ([[gia:58023336755]]), bookmark nhựa cứng ([[gia:51173408055]]) hoặc bao thư A6 ([[gia:52423270379]]) để gửi kèm thư tay."),
+   ("Quà nhỏ nào hợp tặng cả lớp hoặc cả nhóm?", "Thẻ lời chúc may mắn và bookmark, vì mỗi món [[gia:58023336755]] và có nhiều mẫu khác nhau. Số lượng trong từng lựa chọn được ghi trên Shopee, bạn xem trước khi đặt."),
+   ("Mua những món này ở đâu?", "Tất cả đều có tại gian hàng <a href=\"https://shopee.vn/buoitruahe\" target=\"_blank\" rel=\"noopener\">Buổi Trưa Hè trên Shopee</a>. Đặt hàng, thanh toán và giao hàng đều qua Shopee.")])]
