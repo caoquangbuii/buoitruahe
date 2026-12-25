@@ -91,7 +91,9 @@ def page(path, title, desc, img, body, data=(), typ="website", them="", home=Fal
 <meta property="og:url" content="{U}{path}">
 <meta property="og:image" content="{U}/{img}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 {them}{ld(*data)}
 </head>
