@@ -13,6 +13,23 @@
   };
   doiDuongCu(); addEventListener("hashchange", doiDuongCu);
 
+  /* Ảnh tải hụt vì mạng yếu: tự tải lại 3 lần, và tải lại khi có mạng trở lại hoặc khách quay lại trang */
+  const hut = new Set(), taiLai = a => {
+    if (!hut.has(a) || !a.isConnected) return;
+    const u = new URL(a.src); u.searchParams.set("lai", Date.now()); a.removeAttribute("srcset"); a.src = u.href;
+  };
+  const anhHut = a => {
+    if (!a.src || new URL(a.src).origin !== location.origin) return;
+    hut.add(a); const n = a.dataset.lan = +(a.dataset.lan || 0) + 1;
+    if (n <= 3) setTimeout(taiLai, [1000, 3000, 8000][n - 1], a);
+  };
+  document.addEventListener("error", e => { if (e.target instanceof HTMLImageElement) anhHut(e.target); }, true);
+  document.addEventListener("load", e => hut.delete(e.target), true);
+  $$("img").forEach(a => { if (a.complete && !a.naturalWidth) anhHut(a); });
+  const thuHet = () => hut.forEach(a => { if (a.dataset.lan > 3) { a.dataset.lan = 0; taiLai(a); } });
+  addEventListener("online", thuHet); addEventListener("pageshow", thuHet);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) thuHet(); });
+
   /* Hình trang trí vẽ bằng js/art.js */
   if (typeof cut === "function") {
     $$("[data-cut]").forEach(g => { const [ten, ...so] = g.dataset.cut.split(","); g.innerHTML = cut(ten, ...so.map(Number)); });
