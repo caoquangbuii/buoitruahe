@@ -117,7 +117,8 @@ def tin_anh(b):
     if b["so"] == 2:
         v = next(k for k in BAI_KHAC if k["slug"] == "loi-chuc-nam-moi-2027")["video"]
         return f'<a class="mo-video" href="https://www.youtube.com/shorts/{v["id"]}" {EXT} data-video="{v["id"]}" aria-label="Xem video: {esc(v["ten"])}"><img src="/images/video/nam-moi.webp" alt="" width="405" height="720" loading="lazy"><i aria-hidden="true">▶</i></a>'
-    return f'<img src="/images/bang-tin/{b["anh"]}.jpg" alt="{esc(b["ten"])}" width="1200" height="1200" loading="lazy">'
+    im = f'<img src="/images/bang-tin/{b["anh"]}.jpg" alt="{esc(b["ten"])}" width="1200" height="1200" loading="lazy">'
+    return f'<a href="{b["link"]}" {EXT} aria-label="Xem video trên Facebook">{im}</a>' if b.get("link") else im
 def tin(b):
     ng, gi = b["gio"].split("T")
     return f'<article class="tin" id="bai-{b["so"]}"><div class="tin-hinh">{tin_anh(b)}</div><div class="text"><h2>{b["ten"]}</h2><p class="ngay"><time datetime="{b["gio"]}+07:00">{"/".join(reversed(ng.split("-")))}</time></p>{tin_chu(b["chu"])}<a class="btn fb" href="{FACEBOOK}" {EXT}>Bình luận trên fanpage</a></div></article>'

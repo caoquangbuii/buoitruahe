@@ -167,4 +167,20 @@ Giá 22.000₫ một thiệp. Chọn mẫu tại https://buoitruahe.shop/danh-mu
 Bạn sẽ nộp đơn cho ai? Gắn thẻ người đó vào đây 👇
 
 #donxinlamnguoiyeu #hopdongbanthan #phieubengoan #buoitruahe"""),
+dict(so=17, gio="2026-12-26T20:57", ten="Video Chú Trưa chỉ cúng giao thừa", anh="bai-17-cung-giao-thua", link="https://www.facebook.com/reel/1675556754319598/", da_hen=True, chu="""Cúng giao thừa Tết Đinh Mùi 2027: làm gì trước, làm gì sau? Chú Trưa mặc áo dài khăn đóng chỉ bạn từng bước 🙏
+
+🗓 Đêm thứ Sáu 5/2/2027, từ 23 giờ đến trước 1 giờ sáng. Tức 29 tháng Chạp, năm nay không có ngày 30 Tết.
+
+1. 22 giờ 30: bày lễ xong cả hai nơi
+2. Sau 23 giờ: thắp hương ngoài trời trước
+3. Hương cháy hai phần ba: vái tạ, hóa vàng nếu có
+4. Vào trong nhà: thắp hương bàn thờ gia tiên
+5. Chúc nhau câu đầu năm, trao lì xì
+
+Văn khấn đầy đủ, đọc miễn phí: https://buoitruahe.shop/bai-viet/bai-cung-giao-thua-2027/
+
+Mỗi nhà có nếp riêng, nhà bạn có bài ông bà truyền lại thì nên dùng bài đó.
+Nhà bạn cúng ngoài trời hay trong nhà trước? 👇
+
+#cunggiaothua #vankhangiaothua #tetdinhmui2027 #buoitruahe"""),
 ]
