@@ -75,6 +75,7 @@ BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Ph
   desc="8 phiếu quà vui: miễn giận, ngủ nướng, chở đi ăn, rửa chén, ôm thật lâu. Ghi tên, ký vào rồi đem tặng. Giá {gia}/phiếu, bộ 8 phiếu 75.000₫.",
   lead="Phiếu quà là tấm thẻ nhỏ ghi một điều bạn hứa làm cho người nhận. Bạn ghi tên, ký vào rồi đem tặng, khi nào cần người ấy đưa phiếu ra để “đòi”. Buổi Trưa Hè tự vẽ tám mẫu. Giá <b>{gia} mỗi phiếu</b>, <b>bộ 4 phiếu 40.000₫</b>, <b>bộ 8 phiếu 75.000₫</b>, được chọn mẫu tuỳ ý, trùng mẫu cũng được. Bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
   tk=["phiếu quà tặng người yêu", "coupon tình yêu", "phiếu miễn giận", "phiếu yêu thương", "quà Valentine tự ghi tên", "quà nhỏ cho bạn thân"],
+  video=dict(id="eC7ip0_xiLs", dau="Xem video 8 phiếu quà", ten="8 phiếu quà tặng người yêu, bạn thân", mo="Video 25 giây giới thiệu 8 phiếu quà của Buổi Trưa Hè, từ phiếu miễn giận tới phiếu cầm remote, kèm giá lẻ và giá theo bộ.", ngay="2026-12-26T18:54:00+07:00", dai="PT25S"),
   xem=("/bai-viet/thiep-valentine-viet-gi/", "40 lời chúc Valentine theo người nhận", "để viết thêm mặt sau hoặc kẹp cùng thiệp"),
   mau=[
    ("mien-gian", "Miễn giận một lần", "Hạt đậu đội nón lá cầm cờ trắng có trái tim. Đưa ra là phải hết giận liền.", "Hợp với cặp đôi hay giận vu vơ."),

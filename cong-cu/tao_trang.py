@@ -201,10 +201,10 @@ from bo_bookmark import HOI_TET
 hd = dienf([*HOI_DAP, HOI_TET])
 def o_dip(tru=""):
     return '<div class="o-dip">' + "".join(f'<a href="{TK}{k["slug"]}/"><img src="/images/dip/{k["slug"]}.webp" alt="" width="600" height="315" loading="lazy"><b>{k["nut"]}</b></a>' for k in DIP_TRANG if k["slug"] != tru) + "</div>"
-PHIM = [(next(k for k in BAI_KHAC if k["slug"] == s), a) for s, a in (("lam-thiep-online-gui-zalo", "tet"), ("loi-chuc-nam-moi-2027", "nam-moi"))]
+PHIM = [(BO_DS[0], "phieu-qua")] + [(next(k for k in BAI_KHAC if k["slug"] == s), a) for s, a in (("lam-thiep-online-gui-zalo", "tet"), ("loi-chuc-nam-moi-2027", "nam-moi"))]
 def o_video(x):
     v = x[0]["video"]
-    return f'<div><a class="mo-video" href="https://www.youtube.com/shorts/{v["id"]}" {EXT} data-video="{v["id"]}" aria-label="Xem video: {esc(v["ten"])}"><img src="/images/video/{x[1]}.webp" alt="" width="405" height="720" loading="lazy"><i aria-hidden="true">▶</i></a><p><b>{v["ten"]}</b><span>{v["mo"]}</span><a class="more" href="/bai-viet/{x[0]["slug"]}/">Đọc bài hướng dẫn</a></p></div>'
+    return f'<div><a class="mo-video" href="https://www.youtube.com/shorts/{v["id"]}" {EXT} data-video="{v["id"]}" aria-label="Xem video: {esc(v["ten"])}"><img src="/images/video/{x[1]}.webp" alt="" width="405" height="720" loading="lazy"><i aria-hidden="true">▶</i></a><p><b>{v["ten"]}</b><span>{v["mo"]}</span><a class="more" href="{x[0].get("u") or "/bai-viet/" + x[0]["slug"] + "/"}">{"Chọn mẫu và đặt trước" if "u" in x[0] else "Đọc bài hướng dẫn"}</a></p></div>'
 page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", "Buổi Trưa Hè bán thiệp sinh nhật, Giáng sinh, tình yêu, thẻ lời chúc, bao thư A6 và bookmark hình hoạt hình, giá 6.000₫ đến 26.000₫, đặt qua Shopee.", P[0]["img"], f'''<div class="wrap"><div class="hero"><div class="slider" role="region" aria-label="Nổi bật"><div class="track">{"".join(slide(n, s) for n, s in enumerate(SLIDES))}</div>
 <button class="arr prev" aria-label="Banner trước">‹</button><button class="arr next" aria-label="Banner sau">›</button><button class="pause" aria-label="Dừng băng chuyền">❚❚</button></div>
 <div class="side">{ben(0, "GHÉ SHOP", "TRÊN SHOPEE", f'href="{SHOPEE}" {EXT}', cut("tote", 3, 104, 78, .6))}{ben(1, "BAO THƯ A6", "ĐANG GIẢM GIÁ", f'href="{u_bt}"', cut("envelope", 1, 104, 78, .6))}</div></div>
@@ -251,6 +251,15 @@ for c in SAP:
 <h2>Muốn mua thì hỏi ở đâu?</h2><p>Các món này chưa đăng bán trên Shopee. Bạn cần món nào thì nhắn tên món cho fanpage, shop báo lại có hàng hay chưa và giá bao nhiêu.</p><p><a class="btn fb" href="{NHAN_TIN}" {EXT}>Nhắn fanpage hỏi hàng</a></p><p>Chưa biết bắt đầu từ đâu, bạn xem <a href="/bai-viet/do-handmade-de-lam/">8 món đồ handmade dễ làm cho người mới</a>. Món nào có hàng sẽ được đăng kèm giá và ảnh. Bạn xem hàng đang bán tại <a href="{SPM}">trang sản phẩm</a> hoặc <a href="{SHOPEE}" {EXT}>gian hàng Shopee của shop</a>.</p></div>
 <!--phu-->{dau("SẢN PHẨM ĐANG BÁN", SPM)}{luoi(P[:5], "flat five")}'''), [{"@type": "WebPage", "name": k["h1"], "description": d(k["desc"]), "url": U + u, "about": SHOP_ID}], crumb=[("Sản phẩm", SPM), (k["ten"], u)])
 
+# Bài có video: khoá video = dict(id, ten, mo, ngay, dai), chỗ đặt trong bài ghi [[video]]
+def video(k):
+    v = k.get("video")
+    return f'''<h2 id="video">{v.get("dau", "Xem video hướng dẫn")}</h2><iframe class="video-doc" src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["ten"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p>{v["mo"]} <a href="https://www.youtube.com/shorts/{v["id"]}" {EXT}>Xem trên YouTube</a>.</p>''' if v else ""
+def video_ld(k):
+    v = k.get("video")
+    return [{"@type": "VideoObject", "name": v["ten"], "description": v["mo"], "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v["ngay"], "duration": v["dai"], "embedUrl": f"https://www.youtube.com/embed/{v['id']}", "inLanguage": "vi", "publisher": SHOP_ID}] if v else []
+
 # ---------- Các bộ shop tự thiết kế, nhận đặt trước ----------
 XEM = lambda k: k.get("xem", ("/bai-viet/the-loi-chuc-de-thuong/", "cách chọn câu chúc theo người nhận", "có lời nhắn viết kèm cho từng mẫu"))
 for k in BO_DS:
@@ -259,8 +268,8 @@ for k in BO_DS:
     page(k["u"], k["title"] + TEN, k["desc"], ab + "bia.jpg", f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{k["lead"]}</p></div>
 <div class="bo-bm to{" ngang" if k.get("ngang") else " bon" if len(k["mau"]) in (4, 8) else ""}">{"".join(f'<section id="{m}"><img src="/{ab}{m}.jpg" alt="{k["loai"]} {esc(t)}: {esc(mt)}" width="{w}" height="{h}"{" loading=lazy" if n else ""}><h2>{t}</h2><p>{mt}</p><p>{hop}</p><p class="pd-price">{vnd(GB)}</p><div class="so-luong" data-ten="{esc(t)}"><button type="button" data-buoc="-1" aria-label="Bớt một {dv} mẫu {esc(t)}">−</button><input type="number" min="0" max="99" value="0" inputmode="numeric" autocomplete="off" aria-label="Số lượng mẫu {esc(t)}"><button type="button" data-buoc="1" aria-label="Thêm một {dv} mẫu {esc(t)}">+</button></div></section>' for n, (m, t, mt, hop) in enumerate(k["mau"]))}</div>
 <div class="dat-truoc" id="dat-truoc" data-gia="{GB}" data-bo="{",".join(f"{n}:{g}" for n, g in k.get("goi_gia", {}).items())}" data-dv="{dv}" data-goi="{k["goi"]}"><b aria-live="polite">Bạn chưa chọn mẫu nào</b><textarea rows="9" readonly hidden aria-label="Lời nhắn gửi shop"></textarea><a class="btn fb" href="{NHAN_TIN}" {EXT}>Nhắn fanpage để đặt mẫu</a><p role="status"></p></div>
-<div class="text"><h2>Đặt trước như thế nào?</h2><ol>{"".join(f"<li>{x}</li>" for x in k["buoc"])}</ol>{faq(k["faq"])}<h2>Chưa biết chọn mẫu nào?</h2><p>Bạn xem bài <a href="{XEM(k)[0]}">{XEM(k)[1]}</a>, {XEM(k)[2]}.</p><h2>Cần {k["loai"].lower()} ngay?</h2><p>Bạn xem <a href="{url(bm)}">{h1sp(bm)[0].lower() + h1sp(bm)[1:]}</a> có sẵn, giá {vnd(bm["price"])}, ghi nhận trên Shopee ngày {NGAY}.</p>{tu_khoa(k)}</div>''',
-  [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + k["u"], "publisher": SHOP_ID, "image": [f"{U}/{ab}{m}.jpg" for m, *_ in k["mau"]]}, faqld(k["faq"])], crumb=[("Sản phẩm", SPM), (k["ten"], k["u"])], script='<script defer src="/js/dat-truoc.js"></script>', tk=k.get("tk", ()))
+<div class="text">{video(k)}<h2>Đặt trước như thế nào?</h2><ol>{"".join(f"<li>{x}</li>" for x in k["buoc"])}</ol>{faq(k["faq"])}<h2>Chưa biết chọn mẫu nào?</h2><p>Bạn xem bài <a href="{XEM(k)[0]}">{XEM(k)[1]}</a>, {XEM(k)[2]}.</p><h2>Cần {k["loai"].lower()} ngay?</h2><p>Bạn xem <a href="{url(bm)}">{h1sp(bm)[0].lower() + h1sp(bm)[1:]}</a> có sẵn, giá {vnd(bm["price"])}, ghi nhận trên Shopee ngày {NGAY}.</p>{tu_khoa(k)}</div>''',
+  [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + k["u"], "publisher": SHOP_ID, "image": [f"{U}/{ab}{m}.jpg" for m, *_ in k["mau"]]}, faqld(k["faq"])] + video_ld(k), crumb=[("Sản phẩm", SPM), (k["ten"], k["u"])], script='<script defer src="/js/dat-truoc.js"></script>', tk=k.get("tk", ()))
 
 # ---------- Từng sản phẩm ----------
 for p in P:
@@ -288,14 +297,6 @@ for p in P:
     page(u, s["h1"] + TEN, s["desc"], p["img"], body, [prod, faqld(f)], "product", crumb=[("Sản phẩm", SPM), *giua, (p["short"], u)])
 
 # ---------- Bài viết ----------
-# Bài có video: khoá video = dict(id, ten, mo, ngay, dai), chỗ đặt trong bài ghi [[video]]
-def video(k):
-    v = k.get("video")
-    return f'''<h2 id="video">{v.get("dau", "Xem video hướng dẫn")}</h2><iframe class="video-doc" src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["ten"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<p>{v["mo"]} <a href="https://www.youtube.com/shorts/{v["id"]}" {EXT}>Xem trên YouTube</a>.</p>''' if v else ""
-def video_ld(k):
-    v = k.get("video")
-    return [{"@type": "VideoObject", "name": v["ten"], "description": v["mo"], "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v["ngay"], "duration": v["dai"], "embedUrl": f"https://www.youtube.com/embed/{v['id']}", "inLanguage": "vi", "publisher": SHOP_ID}] if v else []
 def bai(k, than, f, ds):
     u = f"/bai-viet/{k['slug']}/"; im = k["anh"][0] if "anh" in k else BY[k["img"]]["img"]; tt = k.get("tt", k["title"])
     dong = f'<p class="ngay">Buổi Trưa Hè · Đăng <time datetime="{k["ngay"]}">{vn(k["ngay"])}</time> · Cập nhật <time datetime="{{{{SUA}}}}">{{{{SUA_VN}}}}</time></p>'
