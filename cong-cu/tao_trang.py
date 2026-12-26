@@ -202,10 +202,11 @@ from bo_bookmark import HOI_TET
 hd = dienf([*HOI_DAP, HOI_TET])
 def o_dip(tru=""):
     return '<div class="o-dip">' + "".join(f'<a href="{TK}{k["slug"]}/"><img src="/images/dip/{k["slug"]}.webp" alt="" width="600" height="315" loading="lazy"><b>{k["nut"]}</b></a>' for k in DIP_TRANG if k["slug"] != tru) + "</div>"
-PHIM = [({**DIP_TRANG[[k["slug"] for k in DIP_TRANG].index("tet")], "u": f"{TK}tet/", "di": "Chọn mẫu làm thiệp"}, "thiep-tet"), (BAI_TET[0], "cung-giao-thua"), (BO_DS[0], "phieu-qua")] + [(next(k for k in BAI_KHAC if k["slug"] == s), a) for s, a in (("lam-thiep-online-gui-zalo", "tet"), ("loi-chuc-nam-moi-2027", "nam-moi"))]
+PHIM = [({**DIP_TRANG[[k["slug"] for k in DIP_TRANG].index("tet")], "u": f"{TK}tet/", "di": "Chọn mẫu làm thiệp"}, "thiep-tet"), (BAI_TET[0], "cung-giao-thua-ngang"), (BO_DS[0], "phieu-qua")] + [(next(k for k in BAI_KHAC if k["slug"] == s), a) for s, a in (("lam-thiep-online-gui-zalo", "tet"), ("loi-chuc-nam-moi-2027", "nam-moi"))]
+def yt(v): return "https://www.youtube.com/" + ("watch?v=" if v.get("ngang") else "shorts/") + v["id"]
 def o_video(x):
     v = x[0]["video"]
-    return f'<div><a class="mo-video" href="https://www.youtube.com/shorts/{v["id"]}" {EXT} data-video="{v["id"]}" aria-label="Xem video: {esc(v["ten"])}"><img src="/images/video/{x[1]}.webp" alt="" width="405" height="720" loading="lazy"><i aria-hidden="true">▶</i></a><p><b>{v["ten"]}</b><span>{v["mo"]}</span><a class="more" href="{x[0].get("u") or "/bai-viet/" + x[0]["slug"] + "/"}">{x[0].get("di") or ("Chọn mẫu và đặt trước" if "u" in x[0] else "Đọc bài hướng dẫn")}</a></p></div>'
+    ng = v.get("ngang"); return f'<div><a class="mo-video{" ngang" if ng else ""}" href="{yt(v)}" {EXT} data-video="{v["id"]}" aria-label="Xem video: {esc(v["ten"])}"><img src="/images/video/{x[1]}.webp" alt="" width="{720 if ng else 405}" height="{405 if ng else 720}" loading="lazy"><i aria-hidden="true">▶</i></a><p><b>{v["ten"]}</b><span>{v["mo"]}</span><a class="more" href="{x[0].get("u") or "/bai-viet/" + x[0]["slug"] + "/"}">{x[0].get("di") or ("Chọn mẫu và đặt trước" if "u" in x[0] else "Đọc bài hướng dẫn")}</a></p></div>'
 page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", "Buổi Trưa Hè bán thiệp sinh nhật, Giáng sinh, tình yêu, thẻ lời chúc, bao thư A6 và bookmark hình hoạt hình, giá 6.000₫ đến 26.000₫, đặt qua Shopee.", P[0]["img"], f'''<div class="wrap"><div class="hero"><div class="slider" role="region" aria-label="Nổi bật"><div class="track">{"".join(slide(n, s) for n, s in enumerate(SLIDES))}</div>
 <button class="arr prev" aria-label="Banner trước">‹</button><button class="arr next" aria-label="Banner sau">›</button><button class="pause" aria-label="Dừng băng chuyền">❚❚</button></div>
 <div class="side">{ben(0, "GHÉ SHOP", "TRÊN SHOPEE", f'href="{SHOPEE}" {EXT}', cut("tote", 3, 104, 78, .6))}{ben(1, "BAO THƯ A6", "ĐANG GIẢM GIÁ", f'href="{u_bt}"', cut("envelope", 1, 104, 78, .6))}</div></div>
@@ -255,8 +256,8 @@ for c in SAP:
 # Bài có video: khoá video = dict(id, ten, mo, ngay, dai), chỗ đặt trong bài ghi [[video]]
 def video(k):
     v = k.get("video")
-    return f'''<h2 id="video">{v.get("dau", "Xem video hướng dẫn")}</h2><iframe class="video-doc" src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["ten"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<p>{v["mo"]} <a href="https://www.youtube.com/shorts/{v["id"]}" {EXT}>Xem trên YouTube</a>.</p>''' if v else ""
+    return f'''<h2 id="video">{v.get("dau", "Xem video hướng dẫn")}</h2><iframe class="video-doc{" ngang" if v.get("ngang") else ""}" src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["ten"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p>{v["mo"]} <a href="{yt(v)}" {EXT}>Xem trên YouTube</a>.</p>''' if v else ""
 def video_ld(k):
     v = k.get("video")
     return [{"@type": "VideoObject", "name": v["ten"], "description": v["mo"], "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v["ngay"], "duration": v["dai"], "embedUrl": f"https://www.youtube.com/embed/{v['id']}", "inLanguage": "vi", "publisher": SHOP_ID}] if v else []

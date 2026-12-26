@@ -443,4 +443,4 @@ TK_TET = {
  "phong-tuc-ngay-tet-viet-nam": ["phong tục ngày Tết", "ngày Tết Việt Nam", "phong tục ngày Tết cổ truyền", "phong tục ngày Tết ở các vùng miền", "Tết Nguyên đán Việt Nam"],
 }
 for k in BAI_TET: k["tk"] = TK_TET[k["slug"]]
-BAI_TET[0]["video"] = dict(id="VdS6zpS8Wy8", dau="Xem video hướng dẫn cúng giao thừa 2027", ten="Cúng giao thừa Tết Đinh Mùi 2027: làm gì trước, làm gì sau?", mo="Video 84 giây hướng dẫn cúng giao thừa 2027: ngày giờ, mâm ngoài trời, mâm trong nhà, năm bước làm lễ và văn khấn ngắn.", ngay="2026-12-26T20:20:00+07:00", dai="PT1M24S")
+BAI_TET[0]["video"] = dict(id="l8Ja7HJwqVc", ngang=True, dau="Xem video hướng dẫn cúng giao thừa 2027", ten="Hướng dẫn cúng giao thừa 2027 từng bước: giờ cúng, mâm cúng, văn khấn", mo="Chú Trưa mặc áo dài khăn đóng hướng dẫn cúng giao thừa 2027 trong 84 giây: ngày giờ, mâm ngoài trời, mâm trong nhà, năm bước làm lễ và văn khấn ngắn.", ngay="2026-12-26T21:38:00+07:00", dai="PT1M24S")
