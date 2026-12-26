@@ -66,6 +66,7 @@ b("bai-cung-giao-thua-2027", "Bài cúng giao thừa 2027", "Bài cúng giao th�
 <h2>Cách cúng giao thừa theo từng bước</h2>
 <ol><li><b>22 giờ 30:</b> bày bàn ngoài trời, bày bàn thờ trong nhà.</li><li><b>Sau 23 giờ:</b> người đại diện mặc đồ kín đáo, thắp đèn, thắp hương ngoài trời rồi đọc văn khấn.</li><li><b>Chờ hương cháy khoảng hai phần ba:</b> vái tạ, hóa vàng mã nếu có, rải gạo muối theo nếp nhà.</li><li><b>Vào nhà:</b> thắp hương bàn thờ, đọc văn khấn gia tiên.</li><li><b>Sau lễ:</b> cả nhà chúc nhau câu đầu năm, trao <a href="/bai-viet/li-xi-ngay-tet/">lì xì</a>.</li></ol>
 <p>Đứng cạnh trông lửa tới khi hương và vàng mã tắt hẳn, để sẵn xô nước.</p>
+[[video]]
 <h2>Vì sao văn khấn năm 2027 nhắc Tống Vương Hành khiển?</h2>
 <p>Dân gian tin mỗi năm có một vị Hành khiển coi việc nhân gian, mười hai vị luân phiên theo mười hai con giáp. Năm Mùi là Tống Vương Hành khiển, Ngũ Đạo hành binh chi thần và Lâm Tào phán quan, theo bảng vương hiệu đăng trên <a href="https://baocaobang.vn/Vuong-hieu-cua-12-vi-Hanh-Khien-va-cac-Phan-Quan-theo-tung-nam-36865.html" target="_blank" rel="noopener">báo Cao Bằng</a>. Cách ghi có thể khác đôi chút giữa các sách. Không nhớ tên, bạn khấn “ngài Đương niên Hành khiển” là được.</p>
 <h2>Bookmark vẽ tay: Giao thừa, lật sang trang mới</h2>
@@ -442,3 +443,4 @@ TK_TET = {
  "phong-tuc-ngay-tet-viet-nam": ["phong tục ngày Tết", "ngày Tết Việt Nam", "phong tục ngày Tết cổ truyền", "phong tục ngày Tết ở các vùng miền", "Tết Nguyên đán Việt Nam"],
 }
 for k in BAI_TET: k["tk"] = TK_TET[k["slug"]]
+BAI_TET[0]["video"] = dict(id="VdS6zpS8Wy8", dau="Xem video hướng dẫn cúng giao thừa 2027", ten="Cúng giao thừa Tết Đinh Mùi 2027: làm gì trước, làm gì sau?", mo="Video 84 giây hướng dẫn cúng giao thừa 2027: ngày giờ, mâm ngoài trời, mâm trong nhà, năm bước làm lễ và văn khấn ngắn.", ngay="2026-12-26T20:20:00+07:00", dai="PT1M24S")

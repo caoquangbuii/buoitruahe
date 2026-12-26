@@ -201,10 +201,10 @@ from bo_bookmark import HOI_TET
 hd = dienf([*HOI_DAP, HOI_TET])
 def o_dip(tru=""):
     return '<div class="o-dip">' + "".join(f'<a href="{TK}{k["slug"]}/"><img src="/images/dip/{k["slug"]}.webp" alt="" width="600" height="315" loading="lazy"><b>{k["nut"]}</b></a>' for k in DIP_TRANG if k["slug"] != tru) + "</div>"
-PHIM = [(BO_DS[0], "phieu-qua")] + [(next(k for k in BAI_KHAC if k["slug"] == s), a) for s, a in (("lam-thiep-online-gui-zalo", "tet"), ("loi-chuc-nam-moi-2027", "nam-moi"))]
+PHIM = [({**DIP_TRANG[[k["slug"] for k in DIP_TRANG].index("tet")], "u": f"{TK}tet/", "di": "Chọn mẫu làm thiệp"}, "thiep-tet"), (BAI_TET[0], "cung-giao-thua"), (BO_DS[0], "phieu-qua")] + [(next(k for k in BAI_KHAC if k["slug"] == s), a) for s, a in (("lam-thiep-online-gui-zalo", "tet"), ("loi-chuc-nam-moi-2027", "nam-moi"))]
 def o_video(x):
     v = x[0]["video"]
-    return f'<div><a class="mo-video" href="https://www.youtube.com/shorts/{v["id"]}" {EXT} data-video="{v["id"]}" aria-label="Xem video: {esc(v["ten"])}"><img src="/images/video/{x[1]}.webp" alt="" width="405" height="720" loading="lazy"><i aria-hidden="true">▶</i></a><p><b>{v["ten"]}</b><span>{v["mo"]}</span><a class="more" href="{x[0].get("u") or "/bai-viet/" + x[0]["slug"] + "/"}">{"Chọn mẫu và đặt trước" if "u" in x[0] else "Đọc bài hướng dẫn"}</a></p></div>'
+    return f'<div><a class="mo-video" href="https://www.youtube.com/shorts/{v["id"]}" {EXT} data-video="{v["id"]}" aria-label="Xem video: {esc(v["ten"])}"><img src="/images/video/{x[1]}.webp" alt="" width="405" height="720" loading="lazy"><i aria-hidden="true">▶</i></a><p><b>{v["ten"]}</b><span>{v["mo"]}</span><a class="more" href="{x[0].get("u") or "/bai-viet/" + x[0]["slug"] + "/"}">{x[0].get("di") or ("Chọn mẫu và đặt trước" if "u" in x[0] else "Đọc bài hướng dẫn")}</a></p></div>'
 page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", "Buổi Trưa Hè bán thiệp sinh nhật, Giáng sinh, tình yêu, thẻ lời chúc, bao thư A6 và bookmark hình hoạt hình, giá 6.000₫ đến 26.000₫, đặt qua Shopee.", P[0]["img"], f'''<div class="wrap"><div class="hero"><div class="slider" role="region" aria-label="Nổi bật"><div class="track">{"".join(slide(n, s) for n, s in enumerate(SLIDES))}</div>
 <button class="arr prev" aria-label="Banner trước">‹</button><button class="arr next" aria-label="Banner sau">›</button><button class="pause" aria-label="Dừng băng chuyền">❚❚</button></div>
 <div class="side">{ben(0, "GHÉ SHOP", "TRÊN SHOPEE", f'href="{SHOPEE}" {EXT}', cut("tote", 3, 104, 78, .6))}{ben(1, "BAO THƯ A6", "ĐANG GIẢM GIÁ", f'href="{u_bt}"', cut("envelope", 1, 104, 78, .6))}</div></div>
@@ -363,12 +363,12 @@ for k in DIP_TRANG:
     page(u, tt + TEN, mt, f"images/dip/{k['slug']}.jpg", f'''<section class="tk-dau"><div><h1>{k["h1"]}</h1><p class="lead">{so_hoa(k["lead"])}</p><button type="button" class="btn" id="bat-dau">Bắt đầu thiết kế</button></div><img src="/images/dip/{k["slug"]}.webp" alt="Ba mẫu {k["nut"][0].lower() + k["nut"][1:]} online của Buổi Trưa Hè" width="600" height="315" fetchpriority="high"></section>
 <div class="sec-h"><h2>CHỌN MẪU {k["nut"].upper()}</h2><a href="{TK}">Mẫu dịp khác</a></div>
 <div class="tk-luoi">{o_mau(k["ma"])}</div>
-<div class="text"><h2>Nên chọn mẫu nào?</h2>{k["chon"]}
+<div class="text">{video(k)}<h2>Nên chọn mẫu nào?</h2>{k["chon"]}
 <h2>Lời chúc ngắn để ghi vào thiệp</h2><p>Bấm “Làm thiệp” cạnh câu bạn thích để đưa thẳng câu đó vào thiệp, rồi sửa lại theo ý mình.</p>{loi}
 <h2>Cách làm và gửi thiệp</h2><ol>{"".join(f"<li>{x}</li>" for x in (["<b>Chọn mẫu:</b> bấm vào một mẫu ở trên."] + BUOC_THIET_KE[1:]))}</ol>
 {faq(f)}<!--phu-->{bai_lq([b for b in MOI_NHAT if b["slug"] in k["bai"]] + (BAI_TET if k["slug"] == "tet" else []))}</div>
 {dau("THIỆP CHO DỊP KHÁC", TK, "Tất cả mẫu")}{o_dip(k["slug"])}
-{HOP_TK}''', [{"@type": "CollectionPage", "name": k["h1"], "description": mt, "url": U + u, "image": f"{U}/images/dip/{k['slug']}.jpg", "isPartOf": {"@id": U + "/#website"}, "publisher": SHOP_ID}, faqld(f)],
+{HOP_TK}''', [{"@type": "CollectionPage", "name": k["h1"], "description": mt, "url": U + u, "image": f"{U}/images/dip/{k['slug']}.jpg", "isPartOf": {"@id": U + "/#website"}, "publisher": SHOP_ID}, faqld(f)] + video_ld(k),
       them=phong + '\n<link rel="stylesheet" href="/thiet-ke-thiep/tk.css">\n', crumb=[("Tự thiết kế thiệp", TK), (k["nut"], u)], script=kich)
 
 # ---------- Quyền riêng tư ----------
