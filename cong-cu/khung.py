@@ -5,6 +5,7 @@ EXT = 'target="_blank" rel="noopener"'
 SHOPEE = "https://shopee.vn/buoitruahe"
 YOUTUBE = "https://www.youtube.com/@buoitruahe"
 FACEBOOK = "https://www.facebook.com/buoitruahe.shop"
+NHAN_TIN = "https://m.me/buoitruahe.shop"
 LOGO = '<svg viewBox="355 375 1590 1255" aria-hidden="true"><image href="/images/logo-nho.webp" width="2000" height="2000"/></svg><small>Thiệp &amp; văn phòng phẩm</small>'
 i = lambda ten: f'<svg class="i" aria-hidden="true"><use href="#i-{ten}"/></svg>'
 HD, SPM, TK, BV, GT, RT = "/huong-dan-mua-hang/", "/san-pham/", "/thiet-ke-thiep/", "/bai-viet/", "/gioi-thieu/", "/quyen-rieng-tu/"

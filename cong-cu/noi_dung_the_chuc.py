@@ -42,10 +42,10 @@ BAI_THE_CHUC = [dict(slug="the-loi-chuc-de-thuong", ngay="2026-12-25", img="5802
 <ol><li><b>Chọn theo chuyện của người nhận</b>, đừng chọn theo hình mình thích.</li><li><b>Viết thêm một câu riêng</b> trên mẩu giấy nhỏ, có tên người nhận và một chi tiết chỉ hai người biết.</li><li><b>Đặt ở chỗ họ dễ thấy:</b> kẹp vào sổ, để trên bàn làm việc hoặc bỏ chung hộp quà.</li></ol>
 <p>Cần câu dài hơn để viết tay, bạn xem <a href="/bai-viet/viet-gi-trong-thiep/">gợi ý lời chúc theo từng dịp</a>.</p>
 <h2 id="dat-truoc">Đặt trước thẻ như thế nào, giá bao nhiêu?</h2>
-<p>Sáu mẫu này bán theo hình thức đặt trước, giá <b>[[gia:58023336755]] một thẻ</b>, chưa gồm phí giao hàng. Bạn chọn mẫu và số lượng ở <a href="{T}">trang thẻ lời chúc Trưa Hè</a>, gửi lời nhắn cho shop qua chat Shopee, rồi đặt hàng khi shop xác nhận. Shop in trong vòng 12 giờ sau khi bạn thanh toán, sau đó giao cho đơn vị vận chuyển.</p>
+<p>Sáu mẫu này bán theo hình thức đặt trước, giá <b>[[gia:58023336755]] một thẻ</b>, chưa gồm phí giao hàng. Bạn chọn mẫu và số lượng ở <a href="{T}">trang thẻ lời chúc Trưa Hè</a>, bấm nút nhắn tin fanpage, rồi chốt đơn khi shop xác nhận. Shop in trong vòng 12 giờ sau khi bạn thanh toán, sau đó giao cho đơn vị vận chuyển.</p>
 <p>Hình trong bài là bản thiết kế, màu in thật có thể hơi khác.</p>""",
   faq=[("Câu chúc ngắn nào dễ thương để ghi lên thẻ?", "Bạn có thể dùng: “Đi đâu cũng gặp đèn xanh”, “Ăn no, ngủ kỹ, việc khó tự xuôi”, “Mưa nào rồi cũng tạnh” hoặc “Sạc đầy pin, mai chiến tiếp”. Câu ngắn, nói về chuyện hằng ngày thì dễ nhớ."),
    ("Thẻ lời chúc khác thiệp ở chỗ nào?", "Thẻ lời chúc nhỏ và in sẵn câu chúc, hợp để tặng nhanh hoặc bỏ kèm quà. Thiệp có chỗ trống để bạn tự viết lời dài hơn."),
    ("Nên tặng thẻ lời chúc cho bạn đang buồn không?", "Nên, nếu lời ngắn và không khuyên bảo. Mẫu “Mưa nào rồi cũng tạnh” hợp trường hợp này, kèm một câu như “có mình ở đây”."),
-   ("Mua thẻ lời chúc Trưa Hè ở đâu?", f'Bạn chọn mẫu tại <a href="{T}">trang đặt trước</a> của Buổi Trưa Hè, sau đó đặt hàng và thanh toán trên Shopee khi shop xác nhận.'),
+   ("Mua thẻ lời chúc Trưa Hè ở đâu?", f'Bạn chọn mẫu tại <a href="{T}">trang đặt trước</a> của Buổi Trưa Hè, sau đó nhắn tin fanpage để đặt. Shop xác nhận mẫu, giá và cách thanh toán trong tin nhắn.'),
    ("Hình trên thẻ có phải shop tự thiết kế không?", "Có. Sáu mẫu thẻ và ba mẫu bookmark đều là thiết kế riêng của Buổi Trưa Hè. Hạt đậu đội nón lá là nhân vật của shop.")])]

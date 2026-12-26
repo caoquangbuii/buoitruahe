@@ -46,18 +46,19 @@ TAT_CA = dict(h1="Tất cả sản phẩm và bảng giá", title="Sản phẩm 
 
 MUA_HANG = dict(h1="Hướng dẫn mua hàng, vận chuyển và đổi trả", title="Cách mua hàng, vận chuyển, đổi trả",
   desc="Cách đặt thiệp và văn phòng phẩm của Buổi Trưa Hè qua Shopee trong 3 bước, cách xem phí giao hàng và gửi yêu cầu đổi trả, hoàn tiền.",
-  lead="Buổi Trưa Hè bán hàng qua gian hàng Shopee shopee.vn/buoitruahe. Bạn chọn sản phẩm trên trang này, bấm “Mua trên Shopee”, rồi đặt hàng và thanh toán trên Shopee. Trang web không nhận tiền trực tiếp.",
+  lead="Buổi Trưa Hè bán hàng qua gian hàng Shopee shopee.vn/buoitruahe. Bạn chọn sản phẩm trên trang này, bấm “Mua trên Shopee”, rồi đặt hàng và thanh toán trên Shopee. Mẫu shop tự thiết kế chưa đăng trên Shopee thì bạn đặt bằng cách nhắn tin fanpage. Trang web không nhận tiền trực tiếp.",
   than="""<h2>Đặt hàng trong 3 bước</h2><ol>
 <li><b>Chọn sản phẩm:</b> xem <a href="/san-pham/">tất cả sản phẩm và bảng giá</a>, bấm vào món bạn thích.</li>
 <li><b>Mở Shopee:</b> bấm “Mua trên Shopee” để tới đúng sản phẩm đó trong gian hàng Buổi Trưa Hè.</li>
 <li><b>Đặt hàng:</b> chọn mẫu, số lượng, địa chỉ rồi thanh toán trên Shopee.</li></ol>
+<h2 id="dat-qua-fanpage">Mẫu chưa có trên Shopee thì đặt thế nào?</h2><p>Các mẫu <a href="/danh-muc/bookmark-tet/">bookmark Tết</a>, <a href="/danh-muc/bookmark-trua-he/">bookmark Trưa Hè</a> và <a href="/danh-muc/the-loi-chuc-trua-he/">thẻ lời chúc Trưa Hè</a> do shop tự thiết kế, in theo đơn. Bạn chọn mẫu, số lượng trên trang rồi bấm “Nhắn fanpage để đặt mẫu”. Lời nhắn được soạn sẵn, bạn gửi đi là shop trả lời giá, phí giao và cách thanh toán.</p>
 <h2 id="van-chuyen">Vận chuyển</h2><p>Đơn hàng được giao qua Shopee. Phí và ngày giao dự kiến hiện ra khi bạn nhập địa chỉ lúc đặt hàng. Nếu mua cho một dịp cụ thể, bạn xem ngày giao dự kiến trước khi thanh toán.</p>
 <p><a href="https://help.shopee.vn/portal/article/77250" target="_blank" rel="noopener">Xem chính sách vận chuyển của Shopee</a></p>
 <h2 id="doi-tra">Đổi trả và hoàn tiền</h2><p>Yêu cầu trả hàng hoặc hoàn tiền được gửi ngay trong đơn hàng trên Shopee, theo điều kiện và thời hạn của Shopee. Bạn nên chụp ảnh sản phẩm khi mở gói hàng để tiện đối chiếu.</p>
 <p><a href="https://help.shopee.vn/portal/article/77251" target="_blank" rel="noopener">Xem chính sách trả hàng của Shopee</a></p>""",
-  faq=[("Mua trực tiếp trên trang này được không?", "Không. Trang này giới thiệu sản phẩm, còn đặt hàng và thanh toán đều ở Shopee."),
+  faq=[("Mua trực tiếp trên trang này được không?", "Không. Trang này giới thiệu sản phẩm, còn không thu tiền. Hàng có sẵn đặt trên Shopee, mẫu shop tự thiết kế thì nhắn tin fanpage Buổi Trưa Hè."),
    ("Có giao hàng toàn quốc không?", "Đơn hàng giao qua Shopee. Bạn nhập địa chỉ khi đặt hàng để biết Shopee có giao tới nơi và phí bao nhiêu."),
-   ("Muốn hỏi shop về mẫu còn hàng thì nhắn ở đâu?", "Bạn nhắn trong mục Chat ngay tại <a href=\"https://shopee.vn/buoitruahe\" target=\"_blank\" rel=\"noopener\">gian hàng Buổi Trưa Hè trên Shopee</a>.")])
+   ("Muốn hỏi shop về mẫu còn hàng thì nhắn ở đâu?", "Bạn nhắn trong mục Chat ngay tại <a href=\"https://shopee.vn/buoitruahe\" target=\"_blank\" rel=\"noopener\">gian hàng Buổi Trưa Hè trên Shopee</a>, hoặc <a href=\"https://m.me/buoitruahe.shop\" target=\"_blank\" rel=\"noopener\">nhắn tin fanpage</a>.")])
 
 GIOI_THIEU_TRANG = dict(h1="Giới thiệu shop Buổi Trưa Hè", title="Giới thiệu shop thiệp và văn phòng phẩm",
   desc="Buổi Trưa Hè (buoitruahe) là shop thiệp và văn phòng phẩm ở TP. Hồ Chí Minh, bán qua Shopee. Shop bán gì, mua ở đâu, trang web có gì.",
