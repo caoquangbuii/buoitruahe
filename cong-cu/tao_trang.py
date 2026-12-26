@@ -12,8 +12,9 @@ from bo_bookmark import BO_DS
 import time
 from noi_dung_tet import BAI_TET
 from noi_dung_nha_cua import BAI_NHA_CUA
+from noi_dung_sinh_nhat import BAI_SINH_NHAT
 from bang_tin import BANG_TIN
-BAI_KHAC = BAI_KHAC + BAI_NHA_CUA + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET
+BAI_KHAC = BAI_KHAC + BAI_NHA_CUA + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET + BAI_SINH_NHAT
 # Windows đôi khi khoá tệp vừa ghi (quét virus, lập chỉ mục) và báo lỗi: chờ rồi ghi lại, tối đa khoảng 6 giây
 def ghi(tep, chu):
     for lan in range(12):
@@ -264,7 +265,7 @@ for p in P:
     gia = f"{vnd(p['price'])}, ghi nhận ngày {NGAY}. Giá và khuyến mại mới nhất xem trên Shopee."
     f = [(q, a.replace("{gia}", gia)) for q, a in s["faq"] + m["faq"]] + [(f"Mua {p['short'][0].lower() + p['short'][1:]} ở đâu?", f'Bạn đặt tại gian hàng Buổi Trưa Hè trên Shopee. Chọn mẫu, số lượng rồi thanh toán trên Shopee. Xem <a href="{HD}">hướng dẫn mua hàng</a>.')]
     others = [o for o in P if o is not p and o["cat"] == p["cat"]] + [o for o in P if o["cat"] != p["cat"]]
-    wish = "<h2>Gợi ý lời chúc để viết</h2><ul>" + "".join(f"<li>{w}</li>" for w in s["wish"]) + '</ul><p>Xem thêm <a href="/bai-viet/viet-gi-trong-thiep/">cách viết thiệp và lời chúc theo từng dịp</a>.</p>' if s["wish"] else ""
+    wish = "<h2>Gợi ý lời chúc để viết</h2><ul>" + "".join(f"<li>{w}</li>" for w in s["wish"]) + '</ul><p>Xem thêm <a href="/bai-viet/%s/">%s</a>.</p>' % s.get("bai_chuc", ("viet-gi-trong-thiep", "cách viết thiệp và lời chúc theo từng dịp")) if s["wish"] else ""
     nhanh = "<h2>Thông tin nhanh</h2><table><tbody>" + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in [("Loại", m["loai"]), ("Giá", f"{vnd(p['price'])} (ngày {NGAY})"), ("Dịp phù hợp", m["dip"])] + ([("Tên in trên sản phẩm", "Meow trenmay")] if s["brand"] else []) + [("Nơi bán", f'<a href="{buy(p)}" {EXT}>Shopee Buổi Trưa Hè</a>')]) + "</tbody></table>"
     chon = f"<h2>{'Đựng được giấy gì?' if ten else 'Nên chọn mẫu nào?'}</h2><table><thead><tr><th>{ten or 'Bạn tặng cho'}</th><th>{m.get('goi', 'Mẫu gợi ý')}</th></tr></thead><tbody>" + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in m["chon"]) + "</tbody></table>" + ("" if ten else "<p>Mẫu còn hàng xem ở phần phân loại trên Shopee.</p>")
     lq = [k for k in BAI_KHAC if f"[[sp:{p['id']}|" in k["than"] + k["lead"]]
@@ -303,7 +304,8 @@ def bai(k, than, f, ds):
 {faq(f)}{tu_khoa(k)}<!--phu-->{bai_lq(khac)}</article>
 {dau("SẢN PHẨM CỦA SHOP", SPM)}{luoi(ds, "flat five")}''').replace("<!--ngay-->", dong),
       [{"@type": "Article", "headline": k["title"], "description": k["desc"], "image": f"{U}/{im}", "datePublished": k["ngay"], "dateModified": "{{SUA}}", "inLanguage": "vi", "author": SHOP_ID, "publisher": SHOP_ID, "mainEntityOfPage": U + u, **({"keywords": k["tk"]} if k.get("tk") else {})}, faqld(f)] + video_ld(k), "article", crumb=[("Bài viết", BV), (k["nut"], u)], dang=k["ngay"], tk=k.get("tk", ()))
-dip = "".join(f'<h2>{t}</h2><ul>{"".join(f"<li>{w}</li>" for w in SP[n]["wish"])}</ul><p>Thiệp hợp dịp này: <a href="{url(BY[n])}">{SP[n]["h1"]}</a>.</p>' for t, n in BAI["dip"])
+chuc_them = lambda n: ' Xem thêm <a href="/bai-viet/%s/">%s</a>.' % SP[n]["bai_chuc"] if "bai_chuc" in SP[n] else ""
+dip = "".join(f'<h2>{t}</h2><ul>{"".join(f"<li>{w}</li>" for w in SP[n]["wish"])}</ul><p>Thiệp hợp dịp này: <a href="{url(BY[n])}">{SP[n]["h1"]}</a>.{chuc_them(n)}</p>' for t, n in BAI["dip"])
 bai({**BAI_VIET[0], "lead": BAI["lead"]}, f'<h2>Cách viết thiệp trong bốn bước</h2><ol>{"".join(f"<li>{x}</li>" for x in BAI["steps"])}</ol>{dip}', BAI["faq"], P[:5])
 for k in BAI_KHAC:
     a = k.get("anh")

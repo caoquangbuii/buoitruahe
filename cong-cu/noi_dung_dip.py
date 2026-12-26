@@ -53,7 +53,7 @@ dict(slug="sinh-nhat", ma="sn", nut="Thiệp sinh nhật", h1="Làm thiệp chú
     ("Gửi em nhỏ", 4, ["Chúc em tuổi mới hay ăn chóng lớn, học giỏi và cười thật nhiều.", "Em thổi nến thật mạnh nhé, điều ước sẽ bay cao như tên lửa."])],
   faq=[("Có thiệp sinh nhật ghi tên người nhận không?", "Có. Bấm nút “Gửi bạn” phía trên thiệp, nhập tên tối đa 24 ký tự. Tên hiện trên phong bì và trên thiệp."),
     ("Có ghép ảnh người nhận vào thiệp được không?", "Hiện chưa. Bạn có thể thêm sticker bánh kem, bóng bay, hộp quà và đổi màu thiệp."),
-    ("Có thiệp sinh nhật giấy để viết tay không?", "Có. [[sp:43437497763|Thiệp sinh nhật dễ thương]] của shop giá [[gia:43437497763]], đặt trên Shopee.")], bai=["viet-gi-trong-thiep", "qua-tang-duoi-30k"]),
+    ("Có thiệp sinh nhật giấy để viết tay không?", "Có. [[sp:43437497763|Thiệp sinh nhật dễ thương]] của shop giá [[gia:43437497763]], đặt trên Shopee.")], bai=["thiep-sinh-nhat-de-thuong", "qua-tang-duoi-30k"]),
 dict(slug="giang-sinh", ma="gs", nut="Thiệp Giáng sinh", h1="Làm thiệp Giáng sinh online", title="Thiệp Giáng sinh online miễn phí, [[so]] mẫu Noel",
   desc="[[so]] mẫu thiệp Giáng sinh, Noel online miễn phí: nhà thờ Sài Gòn, Hà Nội, Đà Lạt, phố tuyết. Thêm tên, tuyết rơi, nhạc rồi gửi link.",
   lead="Đây là bộ thiệp nhiều mẫu nhất của trang: [[so]] mẫu Giáng sinh, có cả Noel Sài Gòn, Hà Nội và Đà Lạt. Chọn mẫu, viết tên và lời chúc, bật tuyết rơi rồi gửi link. Miễn phí.",
