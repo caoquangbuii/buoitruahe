@@ -30,6 +30,12 @@
   addEventListener("online", thuHet); addEventListener("pageshow", thuHet);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) thuHet(); });
 
+  /* Đếm lượt xem bằng Cloudflare Web Analytics, không cookie. Không chạy khi đường dẫn có nội dung thiệp; trang xem.html không dùng tệp này. */
+  if (location.hostname === "buoitruahe.shop" && !location.hash.includes("thiep")) {
+    const d = document.createElement("script"); d.type = "module"; d.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    d.dataset.cfBeacon = '{"token": "632bf2f7284e44cda29dbab94ef4dbf5", "spa": false}'; document.body.append(d);
+  }
+
   /* Hình trang trí vẽ bằng js/art.js */
   if (typeof cut === "function") {
     $$("[data-cut]").forEach(g => { const [ten, ...so] = g.dataset.cut.split(","); g.innerHTML = cut(ten, ...so.map(Number)); });

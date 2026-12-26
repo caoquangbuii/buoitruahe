@@ -66,15 +66,20 @@ dict(slug="giang-sinh", ma="gs", nut="Thiệp Giáng sinh", h1="Làm thiệp Gi�
     ("Có thiệp Giáng sinh giấy không?", "Có. [[sp:55223216814|Thiệp Giáng sinh hình mèo để viết tay]] giá [[gia:55223216814]], đặt trên Shopee.")], bai=["viet-gi-trong-thiep", "lam-thiep-online-gui-zalo"]),
 ]
 
-RIENG_TU = dict(h1="Quyền riêng tư", title="Quyền riêng tư trên buoitruahe.shop", desc="Trang buoitruahe.shop không yêu cầu tài khoản, không thu thập lời chúc trong thiệp, không gắn công cụ theo dõi riêng. Xem chi tiết từng phần.",
-  lead="Trang buoitruahe.shop không có tài khoản, không nhận thanh toán và không gắn công cụ đếm hay theo dõi khách của riêng shop. Dưới đây là những gì xảy ra khi bạn dùng trang.",
+RIENG_TU = dict(h1="Quyền riêng tư", title="Quyền riêng tư trên buoitruahe.shop", desc="Trang buoitruahe.shop không yêu cầu tài khoản, không thu thập lời chúc trong thiệp, chỉ đếm lượt xem và không dùng cookie để đếm.",
+  lead="Trang buoitruahe.shop không có tài khoản, không nhận thanh toán. Shop có đếm lượt xem trang bằng một công cụ không dùng cookie, để biết trang nào được nhiều người đọc. Dưới đây là những gì xảy ra khi bạn dùng trang.",
   than="""<h2>Khi bạn làm thiệp online</h2><ul>
 <li>Tên và lời chúc nằm trong chính đường link, ở phần sau dấu #. Trình duyệt không gửi phần này tới máy chủ, nên shop không đọc được.</li>
 <li>Ai có link thì đọc được thiệp. Bạn đừng ghi mật khẩu, số tài khoản hay thông tin nhạy cảm vào lời chúc.</li>
 <li>Bản đang làm dở được lưu trong trình duyệt trên máy bạn. Xoá dữ liệu trang trong trình duyệt là bản này mất.</li></ul>
 <h2>Khi bạn mua hàng</h2><p>Đặt hàng, thanh toán và địa chỉ giao hàng đều nằm trên Shopee, theo chính sách riêng của Shopee. Trang này không nhận các thông tin đó.</p>
+<h2>Khi shop đếm lượt xem</h2><p>Từ ngày 26/12/2026, trang dùng Cloudflare Web Analytics để đếm lượt xem.</p><ul>
+<li>Shop xem được số liệu gộp: số lượt xem, trang được xem, trang giới thiệu khách tới, quốc gia, loại thiết bị, trình duyệt và tốc độ tải trang.</li>
+<li>Công cụ này không đặt cookie. Shop không biết bạn là ai.</li>
+<li>Trang mở thiệp không gắn công cụ đếm. Tên và lời chúc trong thiệp không được gửi đi.</li></ul>
 <h2>Dịch vụ bên ngoài mà trang dùng</h2><table><thead><tr><th>Dịch vụ</th><th>Dùng để làm gì</th></tr></thead><tbody>
 <tr><td>GitHub Pages</td><td>Nơi đặt trang web. GitHub có thể ghi lại địa chỉ IP của người truy cập vì lý do an ninh.</td></tr>
+<tr><td>Cloudflare Web Analytics</td><td>Đếm lượt xem trang, không dùng cookie. Cloudflare nhận địa chỉ IP khi trình duyệt tải công cụ và gửi số liệu.</td></tr>
 <tr><td>Google Fonts</td><td>Tải kiểu chữ cho các trang làm thiệp và mở thiệp. Google nhận địa chỉ IP khi tải.</td></tr>
 <tr><td>YouTube</td><td>Phát video, dùng địa chỉ youtube-nocookie.com. Ở trang chủ, video chỉ tải khi bạn bấm xem.</td></tr></tbody></table>
 <h2>Liên hệ</h2><p>Có câu hỏi về quyền riêng tư, bạn nhắn shop trong mục Chat tại <a href="https://shopee.vn/buoitruahe" target="_blank" rel="noopener">gian hàng Shopee</a>.</p>""")
