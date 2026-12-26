@@ -22,6 +22,7 @@ SP = {
   h1="Thiệp tình yêu tặng người yêu, tặng crush",
   desc="Thiệp tình yêu dạng postcard với các mẫu “Mãi đẹt tini”, “Mãi bên nhau bạn nhớ”, giấy chứng nhận tình yêu. Giá 26.000₫, mua qua Shopee.",
   lead="Thiệp tình yêu của Buổi Trưa Hè là postcard hình hoạt hình với câu chữ nửa thật nửa đùa, dành cho người muốn tỏ tình hoặc nói lời thương mà không quá sến.",
+  bai_chuc=("thiep-valentine-viet-gi", "40 lời chúc Valentine 2027 theo người nhận"),
   h2="Bốn mẫu trong ảnh", items=["<b>Đưa tay đây nào, mãi bên nhau bạn nhớ:</b> cô bé ôm mèo giữa những trái tim.", "<b>Chúc mừng bạn đã có được tôi:</b> chú chó lái xe hồng chở mèo thắt nơ vàng.", "<b>Mãi đẹt tini:</b> chó và mèo cầm hoa trên nền trắng.", "<b>Giấy chứng nhận tình yêu:</b> có dòng trống để điền tên người nhận."],
   who="Hợp tặng người yêu dịp kỷ niệm, Valentine, sinh nhật, hoặc tặng crush khi muốn mở lời nhẹ nhàng.",
   wish=["Cảm ơn vì đã chọn ở cạnh nhau, cả những ngày bình thường nhất.", "Mình không giỏi nói, nên viết ra đây: mình thích bạn.", "Mong mình còn cùng nhau đón thật nhiều ngày này nữa."],

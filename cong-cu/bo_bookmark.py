@@ -47,4 +47,26 @@ BO_TET = dict(ab="images/bookmark-tet/", nhan="BOOKMARK TẾT VẼ TAY", loai="B
    ("giao-thua", "Giao thừa, lật sang trang mới", "Khói hương từ bàn cúng bay lên thành cuốn sách ghi 2027, trên trời có pháo hoa. Hạt đậu đội nón lá chắp tay cạnh chú dê con quàng khăn đỏ.", "Hợp tặng ông bà, ba mẹ, hoặc kẹp vào sổ tay mở đầu năm mới."),
   ],
   buoc=BO_BM["buoc"], faq=[*BO_BM["faq"], ("Bookmark Tết có kịp nhận trước Tết không?", "Mùng Một Tết là thứ Bảy 6/2/2027. Cuối tháng Chạp đơn vị vận chuyển thường chậm hơn, nên bạn nhắn đặt sớm và hỏi shop ngày giao dự kiến.")])
-BO_DS = [BO_TET, BO_BM, BO_THE]
+BO_TY = dict(ab="images/thiep-valentine/", nhan="THIỆP VALENTINE ĐẶT TRƯỚC", loai="Thiệp Valentine", dv="thiệp", goi="thiệp Valentine shop tự thiết kế", sp="40137522044", kt=(1000, 709), ngang=True,
+  u="/danh-muc/thiep-valentine/", ten="Thiệp Valentine tự thiết kế", h1="Thiệp Valentine 2027: 8 mẫu dễ thương shop tự thiết kế",
+  title="Thiệp Valentine 2027 dễ thương, 8 mẫu",
+  desc="8 thiệp Valentine 2027 Buổi Trưa Hè tự thiết kế: cơm với cá kho, đôi dép, chung áo mưa, đang soạn tin. Giá {gia}/thiệp, nhắn fanpage để đặt.",
+  lead="Buổi Trưa Hè tự vẽ tám mẫu thiệp Valentine từ những chuyện yêu nhau rất đời thường: ly trà sữa hai ống hút, chiếc áo mưa hai đầu, tin nhắn gõ rồi lại xoá. Mẫu bán theo hình thức <b>đặt trước</b>: bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Giá <b>{gia} mỗi thiệp</b>, bằng giá thiệp tình yêu đang bán của shop. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
+  tk=["thiệp Valentine 2027", "thiệp Valentine dễ thương", "thiệp tặng người yêu", "thiệp tỏ tình crush", "thiệp tình yêu", "thiệp Valentine cho vợ chồng", "thiệp yêu xa"],
+  xem=("/bai-viet/thiep-valentine-viet-gi/", "40 lời chúc Valentine ngắn gọn theo người nhận", "để chép vào thiệp"),
+  mau=[
+   ("soan-tin", "Mình thích bạn", "Màn hình điện thoại có ba tin nhắn bị gạch bỏ, rồi một tin được gửi thật. Hạt đậu đội nón lá đứng chỉ vào.", "Hợp để tỏ tình với crush, nhất là người hay gõ rồi xoá."),
+   ("tra-sua", "Một ly thôi, hai ống hút", "Ly trà sữa cắm hai ống hút, dưới đáy có hai viên trân châu nép vào nhau.", "Hợp với cặp đôi mới quen, hay hẹn nhau đi trà sữa."),
+   ("com-ca-kho", "Mình hợp nhau như cơm với cá kho", "Chén cơm trắng nắm tay nồi cá kho còn bốc khói.", "Hợp với người yêu mê ăn cơm nhà."),
+   ("chung-ao-mua", "Chật một chút, mà ấm", "Hai hạt đậu ngồi chung xe máy, trùm chung chiếc áo mưa hai đầu.", "Hợp tặng người vẫn chở bạn đi dưới mưa."),
+   ("doi-dep", "Thiếu một chiếc là hết đi", "Đôi dép kẹp vàng và hồng đứng sát nhau trên nền gạch bông.", "Hợp với cặp đôi yêu lâu, đi đâu cũng có nhau."),
+   ("quat-may", "Quay qua quay lại, vẫn về phía bạn", "Chiếc quạt máy thổi ra những trái tim, hạt đậu đứng hứng gió bay cả tóc.", "Hợp làm hoà sau khi giận, hoặc thả thính nhẹ."),
+   ("chung-mot-trang", "Xa mấy cũng chung một trăng", "Hai căn nhà cách xa nhau, hai hạt đậu bên cửa sổ cùng nhìn một vầng trăng.", "Hợp gửi người yêu ở xa."),
+   ("hai-con-rua", "Đi chậm thôi, mình còn cả đời", "Ông rùa đội nón và bà rùa đeo kính thong thả đi dạo trên đồi hoa.", "Hợp tặng vợ, chồng, hoặc ba mẹ nhân ngày kỷ niệm."),
+  ],
+  buoc=BO_BM["buoc"],
+  faq=[BO_BM["faq"][0], ("Giá đặt trước là bao nhiêu?", "{gia} mỗi thiệp, bằng giá thiệp tình yêu của shop ghi nhận trên Shopee ngày {ngay}. Phí giao hàng shop báo trong tin nhắn."),
+   ("Thiệp có kịp nhận trước Valentine không?", "Valentine 2027 là Chủ nhật 14/2, sau mùng Một Tết 8 ngày. Quanh Tết đơn vị vận chuyển thường chậm hơn, nên bạn nhắn đặt sớm, tốt nhất là trước Tết, và hỏi shop ngày giao dự kiến."),
+   ("Mẫu nào hợp để tỏ tình với crush?", "“Mình thích bạn” nói thẳng nhưng vẫn vui. Muốn nhẹ hơn thì chọn “Quay qua quay lại, vẫn về phía bạn”."),
+   BO_BM["faq"][2], ("Bao lâu thì nhận được thiệp?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
+BO_DS = [BO_TET, BO_TY, BO_BM, BO_THE]

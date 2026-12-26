@@ -31,7 +31,7 @@ dict(slug="valentine", ma="tn", nut="Thiệp Valentine", h1="Làm thiệp Valent
     ("Gửi vợ, chồng", 0, ["Bao nhiêu mùa Valentine rồi, mình vẫn muốn hẹn hò với bạn thêm lần nữa.", "Cảm ơn bạn vì bữa cơm, ngọn đèn và mọi điều nhỏ xíu làm nên nhà mình.", "Hôm nay để mình rửa chén. Còn bạn chỉ việc cười thôi."])],
   faq=[("Làm sao để crush không biết ai gửi?", "Bạn để trống ô tên người gửi. Trên thiệp sẽ hiện chữ “mình” thay cho tên bạn."),
     ("Thiệp Valentine có nhạc không?", "Có. Mở ngăn Nhạc và chọn hộp nhạc, đàn tranh, sáo trúc hoặc ghi-ta. Giai điệu được tạo từ chính lời chúc bạn viết."),
-    ("Muốn tặng thiệp giấy dịp Valentine thì mua ở đâu?", "Shop có [[sp:40137522044|thiệp tình yêu để viết tay]] giá [[gia:40137522044]], đặt trên Shopee.")], bai=["viet-gi-trong-thiep", "lam-thiep-online-gui-zalo"]),
+    ("Muốn tặng thiệp giấy dịp Valentine thì mua ở đâu?", "Shop có [[sp:40137522044|thiệp tình yêu để viết tay]] giá [[gia:40137522044]], đặt trên Shopee.")], bai=["thiep-valentine-viet-gi", "lam-thiep-online-gui-zalo"]),
 dict(slug="8-3", ma="pn", nut="Thiệp 8/3", h1="Làm thiệp 8/3 online tặng mẹ, cô giáo, bạn gái", title="Thiệp 8/3 online miễn phí tặng mẹ, cô giáo",
   desc="[[so]] mẫu thiệp Quốc tế Phụ nữ 8/3 online miễn phí: áo dài, xe hoa, cửa sổ nắng. Ghi tên mẹ, cô giáo, đồng nghiệp nữ rồi gửi qua Zalo.",
   lead="Chọn một trong [[so]] mẫu thiệp 8/3 có hoa, áo dài và nắng, ghi tên người nhận và lời chúc của bạn. Gửi bằng link, ảnh hoặc clip, miễn phí và không cần đăng nhập.",
