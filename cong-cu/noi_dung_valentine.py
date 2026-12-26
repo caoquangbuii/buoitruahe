@@ -7,7 +7,7 @@ HINH = lambda t, alt, w, h: f'<img class="anh-rong" src="/images/valentine/{t}.j
 MAU = [
  ("mai-ben-nhau", 370, "“Đưa tay đây nào, mãi bên nhau bạn nhớ”: hợp tặng crush", "Cô bé quàng khăn ôm chú mèo, phía sau là những trái tim biết cười. Câu chữ gọi “bạn” nên nhẹ nhàng, chưa chính thức quen nhau vẫn tặng được.", "Mình không giỏi nói, nên viết ra đây: mình thích bạn."),
  ("da-co-duoc-toi", 395, "“Chúc mừng bạn đã có được tôi”: hợp người yêu thích đùa", "Chú chó lái chiếc xe hồng, chở một chú mèo trắng được gói quà, thắt nơ vàng. Đây là câu đùa, nên dành cho hai người đã là một đôi.", "Quà này không đổi trả, bảo hành trọn đời nha."),
- ("mai-det-tini", 388, "“Mãi đẹt tini”: hợp kỷ niệm ngày yêu nhau", "Chó và mèo mặc đồ đẹp, cầm hoa, đứng cạnh bó hoa lớn. “Mãi đẹt tini” là cách đọc vui của “my destiny”, nghĩa là định mệnh của tôi.", "Đi một vòng rồi vẫn là em. Cảm ơn vì đã ở lại."),
+ ("mai-det-tini", 388, "“Mai đẹt tini”: hợp kỷ niệm ngày yêu nhau", "Chó và mèo mặc đồ đẹp, cầm hoa, đứng cạnh bó hoa lớn. “Mai đẹt tini” là cách đọc vui của “my destiny”, nghĩa là định mệnh của tôi.", "Đi một vòng rồi vẫn là em. Cảm ơn vì đã ở lại."),
  ("giay-chung-nhan-tinh-yeu", 394, "“Giấy chứng nhận tình yêu”: có chỗ điền tên", "Thiệp in như một tấm giấy khen, có dòng trống để viết tên người nhận. Lời in sẵn xưng “em”, gọi “anh”, nên hợp nhất khi bạn nữ tặng bạn trai.", "Giấy này có giá trị từ hôm nay, gia hạn mỗi năm vào 14/2."),
 ]
 LOI = [
@@ -62,7 +62,7 @@ LOI = [
 ]
 assert sum(len(x[2]) for x in LOI) == 40 and len({c for x in LOI for c in x[2]}) == 40
 BAI_VALENTINE = [dict(slug="thiep-valentine-viet-gi", ngay="2026-12-26", img=TY, nut="Thiệp Valentine viết gì", nho="images/valentine/thiep-valentine-2027-nho.jpg",
-  anh=("images/valentine/thiep-valentine-2027.jpg", "Hai mẫu thiệp Valentine hình hoạt hình: cô bé ôm mèo “Mãi bên nhau bạn nhớ” và chó mèo cầm hoa “Mãi đẹt tini”", 1200, 630),
+  anh=("images/valentine/thiep-valentine-2027.jpg", "Hai mẫu thiệp Valentine hình hoạt hình: cô bé ôm mèo “Mãi bên nhau bạn nhớ” và chó mèo cầm hoa “Mai đẹt tini”", 1200, 630),
   tt="Thiệp Valentine viết gì? 40 lời chúc 14/2/2027",
   title="Thiệp Valentine viết gì? 40 lời chúc Valentine 2027 ngắn gọn cho người yêu, crush, vợ chồng",
   desc="40 lời chúc Valentine 2027 ngắn gọn để viết thiệp cho người yêu, crush, vợ chồng, người ở xa. Valentine 2027 là Chủ nhật 14/2, mùng 9 Tết. Kèm 12 mẫu thiệp.",
@@ -72,7 +72,7 @@ BAI_VALENTINE = [dict(slug="thiep-valentine-viet-gi", ngay="2026-12-26", img=TY,
 <table class="xuong"><thead><tr><th>Tặng ai</th><th>Mẫu thiệp</th><th>Câu ngắn để viết</th></tr></thead><tbody>
 <tr><td>Crush, chưa chính thức</td><td>Mãi bên nhau bạn nhớ</td><td>Mình thích bạn, nên viết ra đây.</td></tr>
 <tr><td>Người yêu thích đùa</td><td>Chúc mừng bạn đã có được tôi</td><td>Hàng hiếm, xin giữ gìn cẩn thận.</td></tr>
-<tr><td>Yêu lâu, vợ chồng</td><td>Mãi đẹt tini</td><td>Cảm ơn vì đã ở lại.</td></tr>
+<tr><td>Yêu lâu, vợ chồng</td><td>Mai đẹt tini</td><td>Cảm ơn vì đã ở lại.</td></tr>
 <tr><td>Bạn trai</td><td>Giấy chứng nhận tình yêu</td><td>Gia hạn mỗi năm vào 14/2.</td></tr></tbody></table>
 <h2>Valentine 2027 là ngày nào, thứ mấy, mùng mấy Tết?</h2>
 {HINH("lich-valentine-2027", "Lịch tháng 2 năm 2027: Valentine là Chủ nhật 14/2, nhằm mùng 9 tháng Giêng năm Đinh Mùi", 1200, 800)}
@@ -83,7 +83,7 @@ BAI_VALENTINE = [dict(slug="thiep-valentine-viet-gi", ngay="2026-12-26", img=TY,
 <tr><td>Valentine đen</td><td>Thứ Tư 14/4</td><td>Ngày vui của người độc thân</td></tr></tbody></table>
 <p>Vì sát Tết, giao hàng những ngày này dễ chậm hơn thường lệ. Bạn nên đặt thiệp giấy <b>trước Tết</b> và xem ngày giao dự kiến trên Shopee trước khi thanh toán.</p>
 <h2>Bốn mẫu thiệp Valentine viết tay dễ thương</h2>
-{HINH("bon-mau-thiep-tinh-yeu", "Bốn mẫu thiệp tình yêu viết tay: Mãi bên nhau bạn nhớ, Chúc mừng bạn đã có được tôi, Mãi đẹt tini và Giấy chứng nhận tình yêu", 1000, 684)}
+{HINH("bon-mau-thiep-tinh-yeu", "Bốn mẫu thiệp tình yêu viết tay: Mãi bên nhau bạn nhớ, Chúc mừng bạn đã có được tôi, Mai đẹt tini và Giấy chứng nhận tình yêu", 1000, 684)}
 <p>Đây là postcard hình hoạt hình để viết tay, trên thiệp in tên Meow trenmay, giá <b>[[gia:{TY}]]</b> ghi nhận trên Shopee ngày [[ngay]].</p>
 {"".join(f'<h3>{t}</h3><div class="the-bai"><img src="/images/valentine/{m}.jpg" alt="Thiệp Valentine {t.split(":")[0]}" width="600" height="{h}" loading="lazy"><div><p>{mo}</p><p><b>Viết kèm:</b> {v}</p></div></div>' for m, h, t, mo, v in MAU)}
 <p><a class="btn" href="{MUA}" target="_blank" rel="noopener">Xem thiệp tình yêu trên Shopee</a></p>
@@ -106,7 +106,7 @@ BAI_VALENTINE = [dict(slug="thiep-valentine-viet-gi", ngay="2026-12-26", img=TY,
   faq=[("Valentine 2027 là ngày nào, thứ mấy?", "Valentine 2027 là Chủ nhật, ngày 14/2/2027, nhằm mùng 9 tháng Giêng năm Đinh Mùi, sau mùng Một Tết 8 ngày."),
    ("Thiệp Valentine viết gì cho ngắn gọn?", "Viết ba câu: gọi tên, nhắc một chuyện nhỏ của hai người và một lời nói thẳng. Ví dụ: “Cảm ơn vì đã chọn ở cạnh nhau, cả những ngày bình thường nhất.”"),
    ("Viết thiệp Valentine cho crush thế nào để không bị ngại?", "Viết nhẹ và không ép trả lời. Ví dụ: “Mình không giỏi nói, nên viết ra đây: mình thích bạn.” Bạn có thể kèm một lời mời đi cà phê."),
-   ("“Mãi đẹt tini” nghĩa là gì?", "Đây là cách đọc vui của cụm tiếng Anh “my destiny”, nghĩa là định mệnh của tôi. Câu này hợp với hai người đã yêu nhau."),
+   ("“Mai đẹt tini” nghĩa là gì?", "Đây là cách đọc vui của cụm tiếng Anh “my destiny”, nghĩa là định mệnh của tôi. Câu này hợp với hai người đã yêu nhau."),
    ("Thiệp Valentine giá bao nhiêu, mua ở đâu?", f"Thiệp tình yêu viết tay của Buổi Trưa Hè giá [[gia:{TY}]], ghi nhận ngày [[ngay]], đặt trên Shopee. Xem mẫu tại trang [[sp:{TY}|thiệp tình yêu]]."),
    ("Có thiệp Valentine online miễn phí không?", 'Có. Bạn <a href="/thiet-ke-thiep/valentine/">làm thiệp Valentine online</a> trên trang, ghi tên người nhận rồi gửi bằng link hoặc ảnh, không cần đăng nhập.'),
   ])]
