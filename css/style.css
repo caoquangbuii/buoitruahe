@@ -219,3 +219,9 @@ body:not(.is-home) .cats{height:auto;max-height:420px}
 @media(max-width:600px){.the-bai{grid-template-columns:120px 1fr;gap:16px}}
 .btn.fb{background:#1662c4;color:#fff}.btn.fb:hover{background:#0f4c9b}.foot .theo-doi{margin-top:22px}.dai-fb{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#eaf2fc;border-radius:8px;padding:24px 28px}.dai-fb h2{margin:0 0 6px;font-size:20px;line-height:1.35}.dai-fb p{margin:0}.dai-fb .btn{flex:none}
 @media(max-width:600px){.dai-fb{flex-direction:column;align-items:flex-start;padding:20px}}
+
+/* Bảng tin */
+.tin{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px;align-items:start;max-width:1040px;padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:16px}.tin .text{margin:0}.tin h2{margin:0 0 4px}.tin .btn{margin-top:8px}.tin-hinh>img{display:block;width:100%;height:auto;border-radius:8px}.tin-hinh .mo-video{max-width:260px;margin:0 auto}.tin-6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tin-6 img{display:block;width:100%;height:auto;border-radius:6px}
+.tin-ds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.tin-ds a{border-radius:6px;overflow:hidden;background:#eef6e2}.tin-ds img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.tin-ds b{display:block;padding:11px 14px;font-size:16px;line-height:1.35;color:#264d33}.tin-ds a:hover{box-shadow:0 0 0 3px var(--brand)}
+@media(max-width:800px){.tin{grid-template-columns:1fr;gap:16px}.tin-ds{grid-template-columns:1fr 1fr;gap:10px}.tin-ds b{padding:9px 10px;font-size:15px}}
+@media(min-width:801px) and (max-width:1180px){.bar-nav{gap:11px;font-size:14px}}

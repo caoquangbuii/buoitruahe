@@ -9,6 +9,7 @@ from danh_muc_sap_co import DS_SAP_CO
 from noi_dung_handmade import BAI_HANDMADE
 from noi_dung_the_chuc import BAI_THE_CHUC
 from bo_bookmark import BO_DS
+from bang_tin import BANG_TIN
 BAI_KHAC = BAI_KHAC + BAI_HANDMADE + BAI_THE_CHUC
 R = GOC; U = "https://buoitruahe.shop"; HOM_NAY = datetime.date.today().isoformat()
 js = (R/"js/data.js").read_text("utf-8")
@@ -89,6 +90,28 @@ def muc_luc(s):
 def o_bo(b):
     w, h = b["kt"]
     return f'{dau(b["nhan"], b["u"], "Chọn mẫu")}<div class="bo-bm">' + "".join(f'<a href="{b["u"]}#{m}"><img src="/{b["ab"]}{m}.jpg" alt="{b["loai"]} {esc(t)}" width="{w}" height="{h}" loading="lazy"><b>{t}</b></a>' for m, t, *_ in b["mau"]) + "</div>"
+
+# ---------- Bảng tin, giống bài trên fanpage ----------
+GIO = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime("%Y-%m-%dT%H:%M")
+TIN = sorted((b for b in BANG_TIN if b["da_hen"]), key=lambda b: b["gio"], reverse=True)
+THE6 = [(m, t) for b in BO_DS if b["u"].endswith("the-loi-chuc-trua-he/") for m, t, *_ in b["mau"]]
+def tin_chu(s):
+    s = re.sub(r"https://buoitruahe\.shop(/[^\s<]*)", r'<a href="\1">buoitruahe.shop\1</a>', esc(s, quote=False))
+    return "".join(f"<p>{d.strip().replace(chr(10), '<br>')}</p>" for d in s.split("\n\n"))
+def tin_anh(b):
+    if b["so"] == 0: return '<div class="tin-6">' + "".join(f'<img src="/images/the-loi-chuc-moi/{m}.jpg" alt="Thẻ lời chúc {esc(t)}" loading="lazy">' for m, t in THE6) + "</div>"
+    if b["so"] == 2:
+        v = next(k for k in BAI_KHAC if k["slug"] == "loi-chuc-nam-moi-2027")["video"]
+        return f'<a class="mo-video" href="https://www.youtube.com/shorts/{v["id"]}" {EXT} data-video="{v["id"]}" aria-label="Xem video: {esc(v["ten"])}"><img src="/images/video/nam-moi.webp" alt="" width="405" height="720" loading="lazy"><i aria-hidden="true">▶</i></a>'
+    return f'<img src="/images/bang-tin/{b["anh"]}.jpg" alt="{esc(b["ten"])}" width="1200" height="1200" loading="lazy">'
+def tin(b):
+    ng, gi = b["gio"].split("T")
+    return f'<article class="tin" id="bai-{b["so"]}"><div class="tin-hinh">{tin_anh(b)}</div><div class="text"><h2>{b["ten"]}</h2><p class="ngay"><time datetime="{b["gio"]}+07:00">{"/".join(reversed(ng.split("-")))}</time></p>{tin_chu(b["chu"])}<a class="btn fb" href="{FACEBOOK}" {EXT}>Bình luận trên fanpage</a></div></article>'
+def tin_nho(b):
+    im = "/images/the-loi-chuc-moi/bia.jpg" if b["so"] == 0 else "/images/video/nam-moi.webp" if b["so"] == 2 else f'/images/bang-tin/nho/{b["anh"]}.jpg'
+    return f'<a href="{BT_U}#bai-{b["so"]}"><img src="{im}" alt="" loading="lazy"><b>{b["ten"]}</b></a>'
+TIN_RA, TIN_CHO = [b for b in TIN if b["gio"] <= GIO], [b for b in reversed(TIN) if b["gio"] > GIO]
+JS_TIN = '<script defer src="/js/bang-tin.js"></script>'
 
 # ---------- Ghi trang ----------
 SO = R/"cong-cu/ngay-sua.json"; so = json.loads(SO.read_text("utf-8")) if SO.exists() else {}
@@ -178,9 +201,9 @@ page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", 
 {"".join(f'<section class="wrap">{o_bo(b)}</section>' for b in BO_DS)}
 <section class="wrap">{dau("DANH MỤC")}<div class="tiles">{"".join(o_dm(n, c) for n, c in enumerate(CO))}</div>{f"""<div class="tiles more-cats">{"".join(o_dm(n + len(CO), c) for n, c in enumerate(SAP))}</div>""" if SAP else ""}</section>
 <section class="wrap">{dau("VIDEO CỦA SHOP", YOUTUBE, "Kênh YouTube")}<div class="phim">{"".join(map(o_video, PHIM))}</div></section>
-<section class="wrap"><div class="dai-fb"><div><h2>Theo dõi Buổi Trưa Hè trên Facebook</h2><p>Xem mẫu mới và nhắn tin cho shop tại fanpage chính thức facebook.com/buoitruahe.shop.</p></div><a class="btn fb" href="{FACEBOOK}" {EXT}>Mở fanpage</a></div></section>
+<section class="wrap">{dau("BẢNG TIN TỪ FANPAGE", BT_U, "Xem tất cả")}<div class="tin-ds" data-tin="nho">{"".join(map(tin_nho, TIN_RA[:4]))}</div><div class="dai-fb"><div><h2>Theo dõi Buổi Trưa Hè trên Facebook</h2><p>Xem mẫu mới và nhắn tin cho shop tại fanpage chính thức facebook.com/buoitruahe.shop.</p></div><a class="btn fb" href="{FACEBOOK}" {EXT}>Mở fanpage</a></div></section>
 <section class="wrap">{dau("BÀI VIẾT", BV)}<div class="ds-bai">{"".join(map(the_bai, MOI_NHAT[:4]))}</div></section>
-<section class="wrap">{dau("HỎI ĐÁP VỀ SHOP", HD, "Cách mua hàng")}<div class="text hoi">{"".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in hd)}</div></section>''', [ds_ld(P), faqld(hd)], home=True)
+<section class="wrap">{dau("HỎI ĐÁP VỀ SHOP", HD, "Cách mua hàng")}<div class="text hoi">{"".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in hd)}</div></section>''', [ds_ld(P), faqld(hd)], home=True, script=JS_TIN)
 
 # ---------- Tất cả sản phẩm ----------
 k = TAT_CA; f = dienf(k["faq"])
@@ -276,6 +299,12 @@ td, md = "Bài viết: lời chúc, quà tặng, thư tay", "Các bài hướng 
 page(BV, td + TEN, md, P[0]["img"], f'<div class="text"><h1>{td}</h1><p class="lead">{md}</p></div><div class="ds-bai">{"".join(map(the_bai, MOI_NHAT))}</div>',
   [{"@type": "CollectionPage", "name": td, "url": U + BV, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f"{U}/bai-viet/{k['slug']}/", "name": k["title"]} for n, k in enumerate(MOI_NHAT)]}}], crumb=[("Bài viết", BV)])
 
+# ---------- Trang bảng tin ----------
+td, md = "Bảng tin Buổi Trưa Hè", "Bài mới của Buổi Trưa Hè, đăng cùng lúc trên web và fanpage Facebook: mẫu thiệp, thẻ lời chúc, bookmark và gợi ý viết thư tay."
+page(BT_U, td + TEN, md, "images/the-loi-chuc-moi/bia.jpg", f'<div class="text"><h1>{td}</h1><p class="lead">{md}</p></div><div data-tin="bai">{"".join(map(tin, TIN_RA))}</div>',
+  [{"@type": "CollectionPage", "name": td, "description": md, "url": U + BT_U, "publisher": SHOP_ID, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f"{U}{BT_U}#bai-{b['so']}", "name": b["ten"]} for n, b in enumerate(TIN_RA)]}}], crumb=[("Bảng tin", BT_U)], script=JS_TIN)
+(R/"bang-tin/sap-dang.json").write_text(json.dumps([dict(gio=b["gio"] + ":00+07:00", so=b["so"], bai=tin(b), nho=tin_nho(b)) for b in TIN_CHO], ensure_ascii=False, indent=0), "utf-8", newline="\n")
+
 # ---------- Hướng dẫn mua hàng, giới thiệu ----------
 k = MUA_HANG; f = dienf(k["faq"])
 page(HD, k["title"] + TEN, k["desc"], P[0]["img"], f'<div class="text"><h1>{k["h1"]}</h1><p class="lead">{k["lead"]}</p><p><a class="btn" href="{SHOPEE}" {EXT}>Mở gian hàng Shopee</a></p>{dien(k["than"])}{faq(f)}</div>', [{"@type": "WebPage", "name": k["h1"], "url": U + HD, "about": SHOP_ID}, faqld(f)], crumb=[("Hướng dẫn mua hàng", HD)])
@@ -345,7 +374,7 @@ ngay = lambda u: max([so[u][1]] + [k["ngay"] for k in BAI_VIET if u == f"/bai-vi
 muc = lambda dk: "".join(f"- [{t}]({U}{u}): {d}\n" for u, _, t, d in urls if dk(u))
 (R/"llms.txt").write_text(f"# Buổi Trưa Hè (buoitruahe)\n\n> {txt(GIOI_THIEU)}\n\nĐặt hàng và thanh toán đều trên Shopee: {SHOPEE}. Giá ghi nhận ngày {NGAY}, giá mới nhất xem trên Shopee.\n\nKênh YouTube chính thức: {YOUTUBE}\n\nFanpage Facebook chính thức: {FACEBOOK}\n\n## Sản phẩm\n\n"
   + "".join(f"- [{h1sp(p)}]({U}{url(p)}): {vnd(p['price'])}. {txt(BANG[p['id']][1])}. Hợp dịp: {BANG[p['id']][0]}.\n" for p in P) + "\n## Danh mục và công cụ\n\n" + muc(lambda u: u.startswith("/danh-muc/") or u == SPM or u.startswith(TK))
-  + "\n## Bài hướng dẫn\n\n" + muc(lambda u: u.startswith(BV) and u != BV) + "\n## Về shop\n\n" + muc(lambda u: u in (GT, HD, RT)), "utf-8", newline="\n")
+  + "\n## Bài hướng dẫn\n\n" + muc(lambda u: u.startswith(BV) and u != BV) + "\n## Về shop\n\n" + muc(lambda u: u in (GT, HD, BT_U, RT)), "utf-8", newline="\n")
 
 for u, _, t, d in urls:
     if len(t) > 62 or len(d) > 158: print("dài:", len(t), len(d), u)
