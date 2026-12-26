@@ -197,7 +197,8 @@ def o_dm(n, c):
 dv = lambda ic, t, d: f"<li>{i(ic)}<div><b>{t}</b><p>{d}</p></div></li>"
 bia = f'<a class="cat-ban" href="{SPM}" aria-label="Tất cả sản phẩm"><svg viewBox="0 0 234 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{grad("sbn", "#fff3cc", "#f7cf70")}<rect width="234" height="580" fill="url(#sbn)"/><g fill="#fff" opacity=".35"><circle cx="30" cy="60" r="34"/><circle cx="190" cy="30" r="46"/><circle cx="205" cy="250" r="30"/><circle cx="22" cy="400" r="22"/></g><text x="117" y="104" class="ban-t">GỬI LỜI</text><text x="117" y="150" class="ban-t">THƯƠNG</text>{cut("envelope", 1, 17, 180, 1)}{cut("card", 3, 17, 360, 1)}</svg></a>'
 the_bai = lambda k: f'<a class="bai" href="/bai-viet/{k["slug"]}/"><img src="{"/" + k["nho"] if "nho" in k else nho(BY[k["img"]])}" alt="" width="440" height="440" loading="lazy"><span><b>{k["title"]}</b><i>{k["desc"]}</i></span></a>'
-hd = dienf(HOI_DAP)
+from bo_bookmark import HOI_TET
+hd = dienf([*HOI_DAP, HOI_TET])
 def o_dip(tru=""):
     return '<div class="o-dip">' + "".join(f'<a href="{TK}{k["slug"]}/"><img src="/images/dip/{k["slug"]}.webp" alt="" width="600" height="315" loading="lazy"><b>{k["nut"]}</b></a>' for k in DIP_TRANG if k["slug"] != tru) + "</div>"
 PHIM = [(next(k for k in BAI_KHAC if k["slug"] == s), a) for s, a in (("lam-thiep-online-gui-zalo", "tet"), ("loi-chuc-nam-moi-2027", "nam-moi"))]
@@ -207,7 +208,7 @@ def o_video(x):
 page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", "Buổi Trưa Hè bán thiệp sinh nhật, Giáng sinh, tình yêu, thẻ lời chúc, bao thư A6 và bookmark hình hoạt hình, giá 6.000₫ đến 26.000₫, đặt qua Shopee.", P[0]["img"], f'''<div class="wrap"><div class="hero"><div class="slider" role="region" aria-label="Nổi bật"><div class="track">{"".join(slide(n, s) for n, s in enumerate(SLIDES))}</div>
 <button class="arr prev" aria-label="Banner trước">‹</button><button class="arr next" aria-label="Banner sau">›</button><button class="pause" aria-label="Dừng băng chuyền">❚❚</button></div>
 <div class="side">{ben(0, "GHÉ SHOP", "TRÊN SHOPEE", f'href="{SHOPEE}" {EXT}', cut("tote", 3, 104, 78, .6))}{ben(1, "BAO THƯ A6", "ĐANG GIẢM GIÁ", f'href="{u_bt}"', cut("envelope", 1, 104, 78, .6))}</div></div>
-<div class="mo-dau"><h1>Buổi Trưa Hè – Thiệp và văn phòng phẩm</h1><p>{GIOI_THIEU}</p></div>
+<div class="mo-dau"><h1>Buổi Trưa Hè – Thiệp và văn phòng phẩm</h1><p>{GIOI_THIEU}</p><p class="bao-tet" data-het="2027-02-15"><b>Shop phục vụ xuyên Tết Đinh Mùi 2027.</b> <a href="{HD}#tet">Mua hàng dịp Tết</a></p></div>
 <ul class="services">{dv("badge", "4,9/5 trên Shopee", f"Từ 21 lượt đánh giá của khách mua, ghi nhận ngày {NGAY}")}{dv("chat", "Lời chúc cho mọi dịp", "Sinh nhật, Giáng sinh, tốt nghiệp, tình yêu và bạn bè")}{dv("box", "Đặt hàng qua Shopee", "Thanh toán và giao hàng ngay trong ứng dụng quen thuộc")}</ul></div>
 <section class="wrap"><a class="tk-moi" href="{TK}"><span><b>Tự thiết kế thiệp online</b><i>Chọn một trong {DS_MAU_SO} mẫu, viết lời chúc rồi gửi bằng link hoặc ảnh. Miễn phí.</i><em class="btn">Làm thiệp ngay</em></span><img src="/thiet-ke-thiep/anh-bia.jpg" alt="" width="1200" height="630"></a></section>
 <section class="wrap">{dau("THIỆP ONLINE THEO DỊP", TK, "Xem tất cả mẫu")}{o_dip()}</section>

@@ -230,3 +230,4 @@ body:not(.is-home) .cats{height:auto;max-height:420px}
 .van-khan{background:#fdf3e1;border-left:4px solid #c9402f;border-radius:0 8px 8px 0;padding:18px 22px;margin:16px 0 24px;font-size:18px;line-height:1.7}.van-khan p{margin:0 0 10px}.van-khan p:last-child{margin:0}
 
 .bo-bm.ngang{grid-template-columns:repeat(4,1fr);gap:22px 18px}.text .bo-bm.ngang{grid-template-columns:1fr 1fr}.bo-bm.to.ngang{grid-template-columns:1fr 1fr;gap:34px 28px}@media(max-width:800px){.bo-bm.ngang{grid-template-columns:1fr 1fr;gap:16px 12px}}@media(max-width:560px){.bo-bm.to.ngang{grid-template-columns:1fr}.bo-bm.to.ngang img{max-width:none}}
+.bao-tet{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:8px;background:#fff0d2;color:#8f2f16}.bao-tet a{color:inherit;text-decoration:underline}

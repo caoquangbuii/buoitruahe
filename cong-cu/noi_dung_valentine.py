@@ -81,7 +81,7 @@ BAI_VALENTINE = [dict(slug="thiep-valentine-viet-gi", ngay="2026-12-26", img=TY,
 <tr><td>Valentine đỏ</td><td>Chủ nhật 14/2</td><td>Tặng quà, thiệp cho người thương</td></tr>
 <tr><td>Valentine trắng</td><td>Chủ nhật 14/3</td><td>Người được tặng ngày 14/2 tặng lại</td></tr>
 <tr><td>Valentine đen</td><td>Thứ Tư 14/4</td><td>Ngày vui của người độc thân</td></tr></tbody></table>
-<p>Vì sát Tết, giao hàng những ngày này dễ chậm hơn thường lệ. Bạn nên đặt thiệp giấy <b>trước Tết</b> và xem ngày giao dự kiến trên Shopee trước khi thanh toán.</p>
+<p>Vì sát Tết, giao hàng những ngày này dễ chậm hơn thường lệ. Buổi Trưa Hè <b>phục vụ xuyên Tết</b> nên ngày Tết bạn vẫn đặt được, nhưng đặt càng sớm càng chắc kịp. Nhớ xem ngày giao dự kiến trên Shopee trước khi thanh toán.</p>
 <h2>Bốn mẫu thiệp Valentine viết tay dễ thương</h2>
 {HINH("bon-mau-thiep-tinh-yeu", "Bốn mẫu thiệp tình yêu viết tay: Mãi bên nhau bạn nhớ, Chúc mừng bạn đã có được tôi, Mai đẹt tini và Giấy chứng nhận tình yêu", 1000, 684)}
 <p>Đây là postcard hình hoạt hình để viết tay, trên thiệp in tên Meow trenmay, giá <b>[[gia:{TY}]]</b> ghi nhận trên Shopee ngày [[ngay]].</p>

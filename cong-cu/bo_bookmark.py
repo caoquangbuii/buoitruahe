@@ -46,7 +46,7 @@ BO_TET = dict(ab="images/bookmark-tet/", nhan="BOOKMARK TẾT VẼ TAY", loai="B
    ("cay-neu", "Tết này đọc từ từ", "Cây nêu treo cá chép và ba tấm hẹn: mùng Một 1 trang, mùng Hai 2 trang, mùng Ba ngủ bù. Hạt đậu đội nón lá ngồi đọc bên dưới.", "Hợp với người năm nào cũng đặt mục tiêu đọc sách rồi quên."),
    ("giao-thua", "Giao thừa, lật sang trang mới", "Khói hương từ bàn cúng bay lên thành cuốn sách ghi 2027, trên trời có pháo hoa. Hạt đậu đội nón lá chắp tay cạnh chú dê con quàng khăn đỏ.", "Hợp tặng ông bà, ba mẹ, hoặc kẹp vào sổ tay mở đầu năm mới."),
   ],
-  buoc=BO_BM["buoc"], faq=[*BO_BM["faq"], ("Bookmark Tết có kịp nhận trước Tết không?", "Mùng Một Tết là thứ Bảy 6/2/2027. Cuối tháng Chạp đơn vị vận chuyển thường chậm hơn, nên bạn nhắn đặt sớm và hỏi shop ngày giao dự kiến.")])
+  buoc=BO_BM["buoc"], faq=[*BO_BM["faq"], ("Bookmark Tết có kịp nhận trước Tết không?", "Mùng Một Tết là thứ Bảy 6/2/2027. Cuối tháng Chạp đơn vị vận chuyển thường chậm hơn, nên bạn nhắn đặt sớm và hỏi shop ngày giao dự kiến. Shop phục vụ xuyên Tết.")])
 BO_TY = dict(ab="images/thiep-valentine/", nhan="THIỆP VALENTINE ĐẶT TRƯỚC", loai="Thiệp Valentine", dv="thiệp", goi="thiệp Valentine shop tự thiết kế", sp="40137522044", kt=(1000, 709), ngang=True,
   u="/danh-muc/thiep-valentine/", ten="Thiệp Valentine tự thiết kế", h1="Thiệp Valentine 2027: 8 mẫu dễ thương shop tự thiết kế",
   title="Thiệp Valentine 2027 dễ thương, 8 mẫu",
@@ -66,7 +66,9 @@ BO_TY = dict(ab="images/thiep-valentine/", nhan="THIỆP VALENTINE ĐẶT TRƯ�
   ],
   buoc=BO_BM["buoc"],
   faq=[BO_BM["faq"][0], ("Giá đặt trước là bao nhiêu?", "{gia} mỗi thiệp, bằng giá thiệp tình yêu của shop ghi nhận trên Shopee ngày {ngay}. Phí giao hàng shop báo trong tin nhắn."),
-   ("Thiệp có kịp nhận trước Valentine không?", "Valentine 2027 là Chủ nhật 14/2, sau mùng Một Tết 8 ngày. Quanh Tết đơn vị vận chuyển thường chậm hơn, nên bạn nhắn đặt sớm, tốt nhất là trước Tết, và hỏi shop ngày giao dự kiến."),
+   ("Thiệp có kịp nhận trước Valentine không?", "Valentine 2027 là Chủ nhật 14/2, sau mùng Một Tết 8 ngày. Quanh Tết đơn vị vận chuyển thường chậm hơn, nên bạn nhắn đặt sớm và hỏi shop ngày giao dự kiến. Shop phục vụ xuyên Tết, bạn đặt trong những ngày Tết vẫn được."),
    ("Mẫu nào hợp để tỏ tình với crush?", "“Mình thích bạn” nói thẳng nhưng vẫn vui. Muốn nhẹ hơn thì chọn “Quay qua quay lại, vẫn về phía bạn”."),
    BO_BM["faq"][2], ("Bao lâu thì nhận được thiệp?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
+HOI_TET = ("Tết 2027 shop có nghỉ không?", "Không, Buổi Trưa Hè phục vụ xuyên Tết Đinh Mùi 2027. Bạn vẫn đặt hàng trên Shopee và nhắn tin fanpage như thường. Riêng thời gian giao tới nhà là do đơn vị vận chuyển, dịp Tết có thể chậm hơn ngày thường.")
+for b in (BO_TET, BO_TY, BO_BM, BO_THE): b["faq"] = [*b["faq"], HOI_TET]
 BO_DS = [BO_TET, BO_TY, BO_BM, BO_THE]
