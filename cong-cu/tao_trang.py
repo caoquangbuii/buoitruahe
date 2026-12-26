@@ -9,9 +9,18 @@ from danh_muc_sap_co import DS_SAP_CO
 from noi_dung_handmade import BAI_HANDMADE
 from noi_dung_the_chuc import BAI_THE_CHUC
 from bo_bookmark import BO_DS
+import time
 from noi_dung_tet import BAI_TET
+from noi_dung_nha_cua import BAI_NHA_CUA
 from bang_tin import BANG_TIN
-BAI_KHAC = BAI_KHAC + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET
+BAI_KHAC = BAI_KHAC + BAI_NHA_CUA + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET
+# Windows đôi khi khoá tệp vừa ghi (quét virus, lập chỉ mục) và báo lỗi: chờ rồi ghi lại, tối đa khoảng 6 giây
+def ghi(tep, chu):
+    for lan in range(12):
+        try: return tep.write_text(chu, "utf-8", newline="\n")
+        except OSError:
+            if lan == 11: raise
+            time.sleep(.5)
 R = GOC; U = "https://buoitruahe.shop"; HOM_NAY = datetime.date.today().isoformat()
 js = (R/"js/data.js").read_text("utf-8")
 g = lambda k, s: (re.search(r"\b" + k + r': "([^"]*)"', s) or [0, ""])[1]
@@ -162,7 +171,7 @@ def page(path, title, desc, img, body, data=(), typ="website", them="", home=Fal
 '''.replace("{{SUA}}", sua).replace("{{SUA_VN}}", vn(sua))
     assert "[[" not in out and "{{" not in out, path
     f = R/path.strip("/"); f = f if path.endswith(".html") else f/"index.html"
-    f.parent.mkdir(parents=True, exist_ok=True); f.write_text(out, "utf-8", newline="\n")
+    f.parent.mkdir(parents=True, exist_ok=True); ghi(f, out)
     if path != "/404.html": urls.append((path, img, txt(title).replace(" | Buổi Trưa Hè", ""), desc))
 TEN = " | Buổi Trưa Hè"
 
@@ -308,7 +317,7 @@ page(BV, td + TEN, md, P[0]["img"], f'<div class="text"><h1>{td}</h1><p class="l
 td, md = "Bảng tin Buổi Trưa Hè", "Bài mới của Buổi Trưa Hè, đăng cùng lúc trên web và fanpage Facebook: mẫu thiệp, thẻ lời chúc, bookmark và gợi ý viết thư tay."
 page(BT_U, td + TEN, md, "images/the-loi-chuc-moi/bia.jpg", f'<div class="text"><h1>{td}</h1><p class="lead">{md}</p></div><div data-tin="bai">{"".join(map(tin, TIN_RA))}</div>',
   [{"@type": "CollectionPage", "name": td, "description": md, "url": U + BT_U, "publisher": SHOP_ID, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f"{U}{BT_U}#bai-{b['so']}", "name": b["ten"]} for n, b in enumerate(TIN_RA)]}}], crumb=[("Bảng tin", BT_U)], script=JS_TIN)
-(R/"bang-tin/sap-dang.json").write_text(json.dumps([dict(gio=b["gio"] + ":00+07:00", so=b["so"], bai=tin(b), nho=tin_nho(b)) for b in TIN_CHO], ensure_ascii=False, indent=0), "utf-8", newline="\n")
+ghi((R/"bang-tin/sap-dang.json"), json.dumps([dict(gio=b["gio"] + ":00+07:00", so=b["so"], bai=tin(b), nho=tin_nho(b)) for b in TIN_CHO], ensure_ascii=False, indent=0))
 
 # ---------- Hướng dẫn mua hàng, giới thiệu ----------
 k = MUA_HANG; f = dienf(k["faq"])
@@ -369,13 +378,13 @@ def pb(m, thu):
     return f'{m[1]}="{m[2]}?v={hashlib.sha1(tep.read_bytes().replace(bytes([13]), b"")).hexdigest()[:8]}"'
 for h in R.rglob("*.html"):
     s = h.read_text("utf-8"); n = re.sub(r'(href|src)="((?!https?:|data:)[^"?#]+\.(?:css|js))(?:\?v=\w+)?"', lambda m: pb(m, h.parent), s)
-    if n != s: h.write_text(n, "utf-8", newline="\n")
+    if n != s: ghi(h, n)
 
 # ---------- sitemap.xml, robots.txt, llms.txt ----------
-SO.write_text(json.dumps({u: so[u] for u, *_ in urls}, indent=0), "utf-8", newline="\n")
+ghi(SO, json.dumps({u: so[u] for u, *_ in urls}, indent=0))
 ngay = lambda u: max([so[u][1]] + [k["ngay"] for k in BAI_VIET if u == f"/bai-viet/{k['slug']}/"])
-(R/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(f"<url><loc>{U}{u}</loc><lastmod>{ngay(u)}</lastmod><image:image><image:loc>{U}/{im}</image:loc></image:image></url>\n" for u, im, *_ in urls) + "</urlset>\n", "utf-8", newline="\n")
-(R/"robots.txt").write_text(f"# Mọi máy tìm kiếm, kể cả máy tìm kiếm AI, đều được đọc trang này.\nUser-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n", "utf-8", newline="\n")
+ghi((R/"sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(f"<url><loc>{U}{u}</loc><lastmod>{ngay(u)}</lastmod><image:image><image:loc>{U}/{im}</image:loc></image:image></url>\n" for u, im, *_ in urls) + "</urlset>\n")
+ghi((R/"robots.txt"), f"# Mọi máy tìm kiếm, kể cả máy tìm kiếm AI, đều được đọc trang này.\nUser-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n")
 muc = lambda dk: "".join(f"- [{t}]({U}{u}): {d}\n" for u, _, t, d in urls if dk(u))
 (R/"llms.txt").write_text(f"# Buổi Trưa Hè (buoitruahe)\n\n> {txt(GIOI_THIEU)}\n\nSản phẩm có sẵn: đặt hàng và thanh toán trên Shopee: {SHOPEE}. Mẫu shop tự thiết kế, chưa đăng bán trên Shopee (bookmark, thẻ lời chúc đặt trước): nhắn tin fanpage {NHAN_TIN}. Giá ghi nhận ngày {NGAY}, giá mới nhất xem trên Shopee.\n\nKênh YouTube chính thức: {YOUTUBE}\n\nFanpage Facebook chính thức: {FACEBOOK}\n\n## Sản phẩm\n\n"
   + "".join(f"- [{h1sp(p)}]({U}{url(p)}): {vnd(p['price'])}. {txt(BANG[p['id']][1])}. Hợp dịp: {BANG[p['id']][0]}.\n" for p in P) + "\n## Danh mục và công cụ\n\n" + muc(lambda u: u.startswith("/danh-muc/") or u == SPM or u.startswith(TK))
