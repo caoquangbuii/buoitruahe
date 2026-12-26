@@ -226,3 +226,5 @@ body:not(.is-home) .cats{height:auto;max-height:420px}
 @media(max-width:800px){.tin{grid-template-columns:1fr;gap:16px}.tin-ds{grid-template-columns:1fr 1fr;gap:10px}.tin-ds b{padding:9px 10px;font-size:15px}}
 @media(min-width:801px) and (max-width:1180px){.bar-nav{gap:11px;font-size:14px}}
 .tu-khoa{margin:28px 0;padding-top:16px;border-top:1px solid var(--line);font-size:15px}.text .tu-khoa ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:10px 0 0}.text .tu-khoa li{background:#f3f8ec;border-radius:6px;padding:5px 11px;margin:0;color:#264d33}
+.bo-bm.bon{grid-template-columns:repeat(4,minmax(0,200px));gap:28px 4%}.bo-bm.to.bon{grid-template-columns:repeat(4,1fr);gap:26px;max-width:1120px}@media(max-width:800px){.bo-bm.bon,.bo-bm.to.bon{grid-template-columns:1fr 1fr;gap:20px 14px}}@media(max-width:560px){.bo-bm.to.bon{grid-template-columns:1fr;gap:34px}}
+.van-khan{background:#fdf3e1;border-left:4px solid #c9402f;border-radius:0 8px 8px 0;padding:18px 22px;margin:16px 0 24px;font-size:18px;line-height:1.7}.van-khan p{margin:0 0 10px}.van-khan p:last-child{margin:0}

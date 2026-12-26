@@ -35,15 +35,16 @@ BO_THE = dict(ab="images/the-loi-chuc-moi/", nhan="THẺ LỜI CHÚC ĐẶT TRƯ
    BO_BM["faq"][2], ("Bao lâu thì nhận được thẻ?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
 
 BO_TET = dict(ab="images/bookmark-tet/", nhan="BOOKMARK TẾT VẼ TAY", loai="Bookmark Tết", dv="chiếc", goi="bookmark Tết vẽ tay", sp="51173408055", kt=(480, 1440),
-  u="/danh-muc/bookmark-tet/", ten="Bookmark Tết vẽ tay", h1="Bookmark Tết 2027 nét vẽ tay: 3 mẫu shop tự thiết kế",
-  title="Bookmark Tết 2027 nét vẽ tay, 3 mẫu",
-  desc="3 mẫu bookmark Tết nét vẽ tay của Buổi Trưa Hè: canh nồi bánh chưng, dê khai sách, cây nêu ngày Tết. Giá {gia}/chiếc, nhắn fanpage để đặt.",
-  lead="Ba mẫu bookmark Tết Nguyên đán 2027 theo nét vẽ tay, do Buổi Trưa Hè tự thiết kế: nồi bánh chưng đêm cuối năm, chú dê mặc áo dài đọc sách và cây nêu trước sân. Mẫu bán theo hình thức <b>đặt trước</b>: bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Giá <b>{gia} mỗi chiếc</b>. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
+  u="/danh-muc/bookmark-tet/", ten="Bookmark Tết vẽ tay", h1="Bookmark Tết 2027 nét vẽ tay: 4 mẫu shop tự thiết kế",
+  title="Bookmark Tết 2027 nét vẽ tay, 4 mẫu",
+  desc="4 bookmark Tết nét vẽ tay của Buổi Trưa Hè: canh nồi bánh, dê khai sách, cây nêu, giao thừa. Giá {gia}/chiếc, nhắn fanpage để đặt.",
+  lead="Bốn mẫu bookmark Tết Nguyên đán 2027 theo nét vẽ tay, do Buổi Trưa Hè tự thiết kế: nồi bánh chưng đêm cuối năm, chú dê mặc áo dài đọc sách, cây nêu trước sân và bàn cúng đêm giao thừa. Mẫu bán theo hình thức <b>đặt trước</b>: bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Giá <b>{gia} mỗi chiếc</b>. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
   tk=["bookmark Tết", "bookmark Tết 2027", "bookmark vẽ tay", "bookmark năm con Dê", "quà Tết nhỏ cho người đọc sách"],
   mau=[
    ("canh-noi-banh", "Canh nồi bánh, đọc thêm vài trang", "Bánh chưng đeo kính ngồi đọc sách bên bếp lửa, hai bạn bánh khác ló đầu dưới nắp nồi, chú mèo ngủ cạnh chiếu.", "Hợp tặng người hay thức khuya đọc sách, hoặc người thân cùng canh nồi bánh năm nay."),
    ("khai-sach", "Khai sách đầu năm", "Chú dê năm Đinh Mùi đội khăn đóng, mặc áo dài đỏ, cầm sách mở, bên cạnh có lời dặn “không được gặm!”.", "Hợp tặng người tuổi Mùi, học sinh hoặc bạn muốn mở đầu năm bằng một cuốn sách mới."),
    ("cay-neu", "Tết này đọc từ từ", "Cây nêu treo cá chép và ba tấm hẹn: mùng Một 1 trang, mùng Hai 2 trang, mùng Ba ngủ bù. Hạt đậu đội nón lá ngồi đọc bên dưới.", "Hợp với người năm nào cũng đặt mục tiêu đọc sách rồi quên."),
+   ("giao-thua", "Giao thừa, lật sang trang mới", "Khói hương từ bàn cúng bay lên thành cuốn sách ghi 2027, trên trời có pháo hoa. Hạt đậu đội nón lá chắp tay cạnh chú dê con quàng khăn đỏ.", "Hợp tặng ông bà, ba mẹ, hoặc kẹp vào sổ tay mở đầu năm mới."),
   ],
   buoc=BO_BM["buoc"], faq=[*BO_BM["faq"], ("Bookmark Tết có kịp nhận trước Tết không?", "Mùng Một Tết là thứ Bảy 6/2/2027. Cuối tháng Chạp đơn vị vận chuyển thường chậm hơn, nên bạn nhắn đặt sớm và hỏi shop ngày giao dự kiến.")])
 BO_DS = [BO_TET, BO_BM, BO_THE]

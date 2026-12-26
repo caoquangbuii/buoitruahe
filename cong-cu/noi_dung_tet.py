@@ -8,6 +8,77 @@ def b(slug, nut, tt, title, desc, lead, alt, than, faq):
 THIEP = '<a href="/thiet-ke-thiep/tet/">làm thiệp Tết online miễn phí</a>'
 
 BAI_TET = [
+b("bai-cung-giao-thua-2027", "Bài cúng giao thừa 2027", "Bài cúng giao thừa 2027 ngoài trời và trong nhà",
+  "Bài cúng giao thừa 2027: văn khấn ngoài trời, trong nhà và mâm cúng",
+  "Bài cúng giao thừa Tết Đinh Mùi 2027 ngoài trời và trong nhà, bản đầy đủ và ngắn gọn. Kèm giờ cúng, mâm cúng gồm những gì, thứ tự làm lễ.",
+  "Cúng giao thừa Tết Đinh Mùi 2027 làm trong đêm thứ Sáu 5/2/2027 (29 tháng Chạp), từ 23 giờ đến trước 1 giờ sáng, nhiều nhà khấn đúng 0 giờ. Cúng ngoài trời trước, trong nhà sau. Dưới đây là văn khấn cho cả hai lễ, bản đầy đủ và bản ngắn gọn, cùng danh sách mâm cúng.",
+  "Bàn cúng giao thừa vẽ tay có lư hương, nến, bình mai và mâm quả dưới trời pháo hoa",
+  '''<h2>Cúng giao thừa 2027 mấy giờ, ngày nào?</h2>
+<table class="xuong"><tbody>
+<tr><th>Ngày cúng</th><td>Đêm thứ Sáu 5/2/2027, tức 29 tháng Chạp năm Bính Ngọ</td></tr>
+<tr><th>Giờ cúng</th><td>Giờ Tý: từ 23 giờ đến trước 1 giờ sáng 6/2</td></tr>
+<tr><th>Thứ tự</th><td>Ngoài trời trước, trong nhà sau</td></tr>
+<tr><th>Bày lễ xong</th><td>Khoảng 22 giờ 30 để không vội</td></tr></tbody></table>
+<p>Năm nay tháng Chạp thiếu nên không có ngày 30. Đừng đợi “ba mươi Tết” mà lỡ lễ, xem thêm <a href="/bai-viet/tet-2027-la-ngay-nao/">lịch Tết 2027</a>.</p>
+<h2>Văn khấn giao thừa ngoài trời năm 2027</h2>
+<p>Lễ ngoài trời để tiễn vị thần coi việc năm cũ và đón vị thần năm mới. Bạn thay phần trong ngoặc bằng tên và địa chỉ nhà mình.</p>
+<div class="van-khan"><p>Nam mô A Di Đà Phật! (3 lần)</p>
+<p>Con kính lạy chín phương Trời, mười phương chư Phật.</p>
+<p>Con kính lạy ngài Cựu niên Đương cai Hành khiển năm Bính Ngọ.</p>
+<p>Con kính lạy ngài Tân niên Đương cai Hành khiển năm Đinh Mùi: Tống Vương Hành khiển, Ngũ Đạo hành binh chi thần, Lâm Tào phán quan.</p>
+<p>Con kính lạy các ngài Thành hoàng, Thổ địa, Táo quân và chư vị Tôn thần cai quản nơi này.</p>
+<p>Nay là phút giao thừa, năm Bính Ngọ sắp qua, năm Đinh Mùi vừa tới.</p>
+<p>Tín chủ con là (họ và tên), cùng cả gia đình, ngụ tại (địa chỉ).</p>
+<p>Chúng con thành tâm sắm hương hoa, trà quả và lễ vật, bày trước án, kính dâng lên các ngài.</p>
+<p>Kính tiễn ngài Cựu niên về trời, chúng con tạ ơn một năm được che chở. Kính đón ngài Tân niên xuống cõi trần, coi sóc việc năm mới.</p>
+<p>Cúi xin các ngài chứng giám lòng thành, phù hộ cho gia đình chúng con người người mạnh khỏe, việc làm thuận lợi, trong nhà hòa thuận, đi lại bình an.</p>
+<p>Chúng con lễ bạc tâm thành, cúi xin được chứng giám.</p>
+<p>Nam mô A Di Đà Phật! (3 lần)</p></div>
+<h2>Văn khấn giao thừa trong nhà năm 2027</h2>
+<p>Khấn trước bàn thờ gia tiên, sau khi xong lễ ngoài trời.</p>
+<div class="van-khan"><p>Nam mô A Di Đà Phật! (3 lần)</p>
+<p>Con kính lạy chín phương Trời, mười phương chư Phật.</p>
+<p>Con kính lạy ngài Bản gia Táo quân, ngài Thổ địa và chư vị Tôn thần trong nhà.</p>
+<p>Con kính lạy tổ tiên nội ngoại họ (họ của gia đình), các cụ, ông bà, cô bác đã khuất.</p>
+<p>Nay là phút giao thừa, bước từ năm Bính Ngọ sang năm Đinh Mùi.</p>
+<p>Con là (họ và tên), cùng vợ chồng, con cháu trong nhà, ngụ tại (địa chỉ).</p>
+<p>Chúng con sửa soạn hương hoa, cơm bánh, trà rượu, thắp nén hương thơm dâng lên trước án.</p>
+<p>Kính mời các cụ, ông bà về chung vui đón năm mới cùng con cháu, hưởng lễ vật và chứng giám lòng thành.</p>
+<p>Cầu xin ông bà phù hộ cho cả nhà sang năm mới khỏe mạnh, bình an, người lớn thuận việc, trẻ nhỏ chăm ngoan, anh em thương nhau.</p>
+<p>Chúng con cúi xin được chứng giám.</p>
+<p>Nam mô A Di Đà Phật! (3 lần)</p></div>
+<h2>Bài cúng giao thừa ngắn gọn, dễ nhớ</h2>
+<p><b>Ngoài trời:</b></p>
+<div class="van-khan"><p>Con kính lạy Trời Phật, kính lạy ngài Đương niên Hành khiển và các vị thần nơi này. Phút giao thừa năm Đinh Mùi, con là (họ và tên), ở (địa chỉ), dâng chút lễ mọn, tạ ơn năm cũ, kính đón năm mới. Xin các ngài phù hộ cho cả nhà con mạnh khỏe, bình an.</p></div>
+<p><b>Trong nhà:</b></p>
+<div class="van-khan"><p>Con kính lạy tổ tiên, ông bà. Giao thừa đã tới, con cháu thắp hương mời ông bà về ăn Tết với cả nhà. Xin ông bà phù hộ cho con cháu một năm mạnh khỏe, hòa thuận, làm ăn thuận lợi.</p></div>
+<p>Nhà không theo đạo Phật thì bỏ câu niệm Phật ở đầu và cuối, phần còn lại giữ nguyên.</p>
+<h2>Mâm cúng giao thừa ngoài trời gồm những gì?</h2>
+<ul><li>Hương, hai cây nến hoặc đèn dầu, một bình hoa</li><li>Gà luộc hoặc khoanh giò, nhà cúng chay thì thay bằng đĩa trái cây</li><li>Xôi hoặc bánh chưng, bánh tét</li><li>Trái cây, bánh mứt, trầu cau</li><li>Ba chén trà hoặc rượu, đĩa gạo và đĩa muối</li></ul>
+<p>Đặt trên chiếc bàn nhỏ ở sân, trước cửa hoặc ban công. Nhà chung cư thì chọn chỗ thoáng, xa rèm cửa, hoặc cúng gọn trong nhà theo quy định của tòa nhà.</p>
+<h2>Mâm cúng giao thừa trong nhà gồm những gì?</h2>
+<table class="xuong"><thead><tr><th>Phần</th><th>Thường có</th></tr></thead><tbody>
+<tr><td>Bàn thờ</td><td><a href="/bai-viet/mam-ngu-qua-ngay-tet/">Mâm ngũ quả</a>, hoa, hương, nến, trà</td></tr>
+<tr><td>Mâm cỗ miền Bắc</td><td>Bánh chưng, gà luộc, giò, xôi gấc, canh măng</td></tr>
+<tr><td>Mâm cúng miền Nam</td><td>Bánh tét, thịt kho trứng, canh khổ qua, dưa giá</td></tr>
+<tr><td>Mâm đơn giản</td><td>Trái cây, bánh mứt, ấm trà nóng</td></tr></tbody></table>
+<p>Nhà ít người chọn mâm đơn giản là đủ. Lễ gọn mà sạch sẽ, chỉn chu vẫn trang trọng.</p>
+<h2>Cách cúng giao thừa theo từng bước</h2>
+<ol><li><b>22 giờ 30:</b> bày bàn ngoài trời, bày bàn thờ trong nhà.</li><li><b>Sau 23 giờ:</b> người đại diện mặc đồ kín đáo, thắp đèn, thắp hương ngoài trời rồi đọc văn khấn.</li><li><b>Chờ hương cháy khoảng hai phần ba:</b> vái tạ, hóa vàng mã nếu có, rải gạo muối theo nếp nhà.</li><li><b>Vào nhà:</b> thắp hương bàn thờ, đọc văn khấn gia tiên.</li><li><b>Sau lễ:</b> cả nhà chúc nhau câu đầu năm, trao <a href="/bai-viet/li-xi-ngay-tet/">lì xì</a>.</li></ol>
+<p>Đứng cạnh trông lửa tới khi hương và vàng mã tắt hẳn, để sẵn xô nước.</p>
+<h2>Vì sao văn khấn năm 2027 nhắc Tống Vương Hành khiển?</h2>
+<p>Dân gian tin mỗi năm có một vị Hành khiển coi việc nhân gian, mười hai vị luân phiên theo mười hai con giáp. Năm Mùi là Tống Vương Hành khiển, Ngũ Đạo hành binh chi thần và Lâm Tào phán quan, theo bảng vương hiệu đăng trên <a href="https://baocaobang.vn/Vuong-hieu-cua-12-vi-Hanh-Khien-va-cac-Phan-Quan-theo-tung-nam-36865.html" target="_blank" rel="noopener">báo Cao Bằng</a>. Cách ghi có thể khác đôi chút giữa các sách. Không nhớ tên, bạn khấn “ngài Đương niên Hành khiển” là được.</p>
+<h2>Bookmark vẽ tay: Giao thừa, lật sang trang mới</h2>
+<div class="the-bai"><a href="/danh-muc/bookmark-tet/#giao-thua"><img src="/images/bookmark-tet/giao-thua.jpg" alt="Bookmark vẽ tay Giao thừa, lật sang trang mới: bàn cúng, pháo hoa, cuốn sách 2027, hạt đậu đội nón lá chắp tay và chú dê con" width="480" height="1440" loading="lazy"></a><div><p>Buổi Trưa Hè vẽ riêng mẫu này cho đêm giao thừa: khói hương bay lên thành cuốn sách, trang bên phải ghi 2027. Bên dưới, hạt đậu đội nón lá chắp tay cạnh chú dê con quàng khăn đỏ.</p><p>Bạn có thể chép bản khấn ngắn vào mẩu giấy, kẹp cùng bookmark trong cuốn sổ gia đình để năm sau lấy ra dùng.</p><p>Mẫu này nhận đặt trước. Bạn chọn ở <a href="/danh-muc/bookmark-tet/#giao-thua">trang bookmark Tết vẽ tay</a> rồi nhắn tin fanpage.</p></div></div>
+<h2>Về bài khấn trong trang này</h2>
+<p>Văn khấn do Buổi Trưa Hè soạn lại theo lối khấn quen thuộc, lời gọn để dễ đọc. Mỗi vùng, mỗi nhà có câu chữ riêng. Nhà bạn có bài ông bà truyền lại thì nên dùng bài đó.</p>''',
+  [("Cúng giao thừa ngoài trời trước hay trong nhà trước?", "Phần lớn cúng ngoài trời trước để tiễn thần năm cũ, đón thần năm mới, rồi mới vào nhà khấn tổ tiên."),
+   ("Cúng giao thừa trước 12 giờ được không?", "Được nếu trong khoảng từ 23 giờ, vì giờ Tý bắt đầu lúc đó. Nhà có trẻ nhỏ hoặc người già có thể làm sớm hơn cho tiện, theo nếp nhà."),
+   ("Gà cúng giao thừa ngoài trời quay hướng nào?", "Nhiều nhà đặt đầu gà quay ra đường để đón thần năm mới. Trên bàn thờ trong nhà thì đầu gà thường hướng về bát hương. Đây là tục lệ, không phải quy định."),
+   ("Cúng giao thừa thắp mấy nén hương?", "Thường là số lẻ, một hoặc ba nén. Thắp ít cho đỡ khói và an toàn, nhất là trong căn hộ."),
+   ("Ai là người đọc văn khấn giao thừa?", "Thường là người lớn trong nhà. Ở một mình thì bạn tự khấn, đọc chậm, rõ tên và địa chỉ."),
+   ("Cầm giấy hay điện thoại đọc văn khấn được không?", "Được. Bạn nên chép ra giấy hoặc tắt chuông điện thoại để không bị ngắt giữa lễ.")]),
+
 b("tet-2027-la-ngay-nao", "Tết 2027 là ngày nào", "Tết 2027 là ngày nào? Lịch nghỉ Tết Đinh Mùi",
   "Tết 2027 là ngày nào? Lịch nghỉ Tết Đinh Mùi và các mốc cần nhớ",
   "Mùng Một Tết Đinh Mùi là thứ Bảy 6/2/2027. Xem ngày cúng ông Táo, giao thừa, lịch nghỉ Tết 2027 và bảng đổi ngày âm sang dương.",
@@ -27,6 +98,7 @@ b("tet-2027-la-ngay-nao", "Tết 2027 là ngày nào", "Tết 2027 là ngày nà
 <tr><td>Mùng 3 tháng Giêng</td><td>Thứ Hai 8/2/2027</td><td>Mùng Ba</td></tr>
 <tr><td>Mùng 5 tháng Giêng</td><td>Thứ Tư 10/2/2027</td><td>Ngày nghỉ cuối của khối nhà nước</td></tr>
 <tr><td>15 tháng Giêng</td><td>Thứ Bảy 20/2/2027</td><td>Rằm tháng Giêng</td></tr></tbody></table>
+<p>Cần chuẩn bị lễ đêm 5/2, bạn xem <a href="/bai-viet/bai-cung-giao-thua-2027/">bài cúng giao thừa 2027 và mâm cúng</a>.</p>
 <h2>Lịch nghỉ Tết 2027 của người đi làm</h2>
 <p><b>Cán bộ, công chức, viên chức:</b> nghỉ 7 ngày liền, từ thứ Năm 4/2 đến hết thứ Tư 10/2/2027. Trong đó có 5 ngày nghỉ Tết và 2 ngày nghỉ bù cho thứ Bảy, Chủ Nhật.</p>
 <p><b>Người làm ở doanh nghiệp:</b> được nghỉ Tết 5 ngày hưởng nguyên lương. Nghỉ trước hay sau Tết mấy ngày là do công ty chọn, nên bạn xem thông báo của nơi mình làm.</p>
@@ -181,7 +253,7 @@ b("chuan-bi-tet-can-lam-gi", "Chuẩn bị Tết cần làm gì", "Chuẩn bị 
 <h2>Đầu tháng Chạp: việc phải đặt trước</h2>''' + ds("Mua vé xe, vé tàu, vé máy bay cả hai chiều.", "Chốt danh sách người cần tặng quà, đặt tổng số tiền trước rồi mới chọn món.", "Đặt quà, <a href=\"/danh-muc/bookmark-tet/\">bookmark Tết</a> và <a href=\"/danh-muc/thiep/\">thiệp giấy</a> cho người ở xa, vì cuối tháng giao hàng hay chậm.", "Gọi thợ sửa vòi nước, bếp, xe máy. Sát Tết khó tìm người.", "May hoặc thử áo dài, chừa thời gian sửa.") +
   '''<h2>Tuần cúng ông Táo: dọn nhà đón Tết từng góc</h2>''' + ds("Mỗi tối dọn một góc: tủ áo, tủ lạnh, kệ sách, kệ bếp.", "Gom đồ còn tốt để cho, đồ hỏng bỏ hẳn.", "Trả đồ mượn, trả nợ nhỏ cho nhẹ đầu.", "Cúng ông Công, ông Táo ngày 30/1 (23 tháng Chạp). Nếu thả cá, thả nhẹ tay sát mặt nước và mang túi ni lông về.", "Gửi thiệp cho thầy cô, khách quen.") +
   '''<h2>Từ 24 đến 27 tháng Chạp: nhà cửa và đồ khô</h2>''' + ds("Lau cửa kính, giặt rèm, giặt chăn ga vào ngày có nắng.", "Mua hoa. Mai, đào nên chọn cành nhiều nụ để nở đúng mùng Một.", "Mua đồ để được lâu: gạo nếp, đậu xanh, mứt, trà, khăn giấy, nước rửa chén.", "Gói bánh chưng, bánh tét hoặc đặt nơi quen.", "Chuẩn bị bao lì xì và tiền mệnh giá phù hợp.", "Trang trí góc nhà, xem <a href=\"/bai-viet/trang-tri-tet-bang-giay/\">8 cách trang trí Tết bằng giấy</a>.") +
-  '''<h2>Ngày 28 và 29 tháng Chạp: việc cuối</h2>''' + ds("Mua thịt, rau, trái cây tươi. Đi chợ sớm cho đỡ chen.", "Bày <a href=\"/bai-viet/mam-ngu-qua-ngay-tet/\">mâm ngũ quả</a>, lau bàn thờ.", "Kho nồi thịt, làm dưa món, nấu canh.", "Sạc đầy điện thoại, rút sẵn tiền mặt, mua thuốc thông dụng.", "Đổ rác, quét nhà trước giao thừa vì nhiều nhà kiêng quét mùng Một.", "Cúng tất niên chiều 5/2, rồi ăn cơm cùng cả nhà.") +
+  '''<h2>Ngày 28 và 29 tháng Chạp: việc cuối</h2>''' + ds("Mua thịt, rau, trái cây tươi. Đi chợ sớm cho đỡ chen.", "Bày <a href=\"/bai-viet/mam-ngu-qua-ngay-tet/\">mâm ngũ quả</a>, lau bàn thờ.", "Kho nồi thịt, làm dưa món, nấu canh.", "Sạc đầy điện thoại, rút sẵn tiền mặt, mua thuốc thông dụng.", "Đổ rác, quét nhà trước giao thừa vì nhiều nhà kiêng quét mùng Một.", "Cúng tất niên chiều 5/2, rồi ăn cơm cùng cả nhà.", "Bày mâm và chép sẵn <a href=\"/bai-viet/bai-cung-giao-thua-2027/\">văn khấn giao thừa</a> trước 22 giờ 30.") +
   '''<h2>Những thứ cần chuẩn bị Tết âm lịch: danh sách mua sắm Tết 2027</h2>
 <table class="xuong"><thead><tr><th>Nhóm</th><th>Cần mua</th></tr></thead><tbody>
 <tr><td>Bàn thờ</td><td>Nhang, nến, hoa, năm loại quả, bánh, trà</td></tr>
@@ -334,7 +406,7 @@ b("phong-tuc-ngay-tet-viet-nam", "Phong tục ngày Tết Việt Nam", "12 phong
 <h2>Cúng tất niên</h2>
 <p>Bữa cơm chiều cuối năm mời tổ tiên về ăn Tết cùng con cháu. Đây là bữa nhiều người cố về cho kịp. Năm nay tất niên rơi vào 29 tháng Chạp, thứ Sáu 5/2/2027.</p>
 <h2>Đón giao thừa</h2>
-<p>Khoảnh khắc nửa đêm chuyển sang năm mới. Nhiều nhà có mâm cúng ngoài trời và trong nhà, rồi mọi người chúc nhau câu đầu tiên. Có nơi đi chùa hoặc hái lộc, ngày nay nhiều người mua cây mía, cành lộc nhỏ thay vì bẻ cành cây công cộng.</p>
+<p>Khoảnh khắc nửa đêm chuyển sang năm mới. Nhiều nhà có mâm cúng ngoài trời và trong nhà, rồi mọi người chúc nhau câu đầu tiên. Bạn xem <a href="/bai-viet/bai-cung-giao-thua-2027/">bài cúng giao thừa 2027</a> cho cả hai lễ. Có nơi đi chùa hoặc hái lộc, ngày nay nhiều người mua cây mía, cành lộc nhỏ thay vì bẻ cành cây công cộng.</p>
 <h2>Xông đất</h2>
 <p>Người đầu tiên bước vào nhà sau giao thừa được xem là mang vận may cả năm. Nhiều nhà nhờ sẵn người vui tính, khỏe mạnh, hợp tuổi. Không được nhờ thì bạn nên hỏi trước khi ghé nhà ai sáng sớm mùng Một.</p>
 <h2>Chúc Tết và lì xì</h2>
@@ -357,6 +429,7 @@ b("phong-tuc-ngay-tet-viet-nam", "Phong tục ngày Tết Việt Nam", "12 phong
 ]
 # Từ khóa người dùng gõ thật (lấy từ gợi ý tìm kiếm của Google 26/12/2026): hiện cuối bài, trong thẻ keywords và dữ liệu Article.
 TK_TET = {
+ "bai-cung-giao-thua-2027": ["bài cúng giao thừa", "bài cúng giao thừa 2027", "văn khấn giao thừa ngoài trời", "văn khấn giao thừa trong nhà", "mâm cúng giao thừa gồm những gì", "cúng giao thừa mấy giờ", "bài cúng giao thừa ngắn gọn"],
  "tet-2027-la-ngay-nao": ["Tết 2027 là ngày nào", "Tết Nguyên đán 2027", "lịch nghỉ Tết 2027", "còn bao nhiêu ngày nữa đến Tết", "Tết 2027 có 30 Tết không", "lịch nghỉ Tết 2027 của học sinh"],
  "loi-chuc-tet-2027": ["lời chúc Tết 2027", "lời chúc Tết ngắn gọn", "chúc Tết ông bà", "chúc Tết sếp", "lời chúc Tết ý nghĩa", "lời chúc Tết bằng tiếng Anh"],
  "cau-doi-tet": ["câu đối Tết", "câu đối Tết 2027", "câu đối Tết năm Đinh Mùi", "câu đối Tết 7 chữ", "câu đối Tết ngắn gọn", "câu đối Tết con Dê"],
