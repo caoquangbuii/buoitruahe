@@ -9,8 +9,9 @@ from danh_muc_sap_co import DS_SAP_CO
 from noi_dung_handmade import BAI_HANDMADE
 from noi_dung_the_chuc import BAI_THE_CHUC
 from bo_bookmark import BO_DS
+from noi_dung_tet import BAI_TET
 from bang_tin import BANG_TIN
-BAI_KHAC = BAI_KHAC + BAI_HANDMADE + BAI_THE_CHUC
+BAI_KHAC = BAI_KHAC + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET
 R = GOC; U = "https://buoitruahe.shop"; HOM_NAY = datetime.date.today().isoformat()
 js = (R/"js/data.js").read_text("utf-8")
 g = lambda k, s: (re.search(r"\b" + k + r': "([^"]*)"', s) or [0, ""])[1]
@@ -284,6 +285,8 @@ def bai(k, than, f, ds):
     u = f"/bai-viet/{k['slug']}/"; im = k["anh"][0] if "anh" in k else BY[k["img"]]["img"]; tt = k.get("tt", k["title"])
     dong = f'<p class="ngay">Buổi Trưa Hè · Đăng <time datetime="{k["ngay"]}">{vn(k["ngay"])}</time> · Cập nhật <time datetime="{{{{SUA}}}}">{{{{SUA_VN}}}}</time></p>'
     khac = [o for o in MOI_NHAT if o["slug"] != k["slug"]][:4]
+    if k.get("chum"):  # bài cùng chùm: lấy 5 bài kế tiếp, xoay vòng để bài nào cũng có đường vào
+        c = [o for o in BAI_KHAC if o.get("chum") == k["chum"]]; n = [o["slug"] for o in c].index(k["slug"]); khac = (c[n+1:] + c[:n])[:5]
     page(u, tt + TEN, k["desc"], im, muc_luc(f'''<article class="text"><h1>{k["title"]}</h1><!--ngay--><p class="lead">{k["lead"]}</p>
 {than}
 {faq(f)}<!--phu-->{bai_lq(khac)}</article>
@@ -296,7 +299,7 @@ for k in BAI_KHAC:
     anh = f'<img class="anh-rong" src="/{a[0]}" alt="{esc(a[1])}" width="{a[2]}" height="{a[3]}">' if a else f'<img class="art-img" src="{webp(BY[k["img"]], "lon")}" alt="{esc(SP[k["img"]]["h1"])} của Buổi Trưa Hè" width="1024" height="1024" loading="lazy">'
     bai({**k, "lead": dien(k["lead"])}, anh + dien(k["than"].replace("[[video]]", video(k))), dienf(k["faq"]), P[:5] if a else P[-5:])
 td, md = "Bài viết: lời chúc, quà tặng, thư tay", "Các bài hướng dẫn của Buổi Trưa Hè: mẫu lời chúc theo dịp, gợi ý quà tặng nhỏ, cách viết thiệp và chọn bao thư."
-page(BV, td + TEN, md, P[0]["img"], f'<div class="text"><h1>{td}</h1><p class="lead">{md}</p></div><div class="ds-bai">{"".join(map(the_bai, MOI_NHAT))}</div>',
+page(BV, td + TEN, md, P[0]["img"], f'<div class="text"><h1>{td}</h1><p class="lead">{md}</p></div>{dau("NGÀY TẾT VIỆT NAM 2027")}<div class="ds-bai">{"".join(map(the_bai, BAI_TET))}</div>{dau("BÀI VIẾT KHÁC")}<div class="ds-bai">{"".join(the_bai(k) for k in MOI_NHAT if k.get("chum") != "tet")}</div>',
   [{"@type": "CollectionPage", "name": td, "url": U + BV, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f"{U}/bai-viet/{k['slug']}/", "name": k["title"]} for n, k in enumerate(MOI_NHAT)]}}], crumb=[("Bài viết", BV)])
 
 # ---------- Trang bảng tin ----------
@@ -346,7 +349,7 @@ for k in DIP_TRANG:
 <div class="text"><h2>Nên chọn mẫu nào?</h2>{k["chon"]}
 <h2>Lời chúc ngắn để ghi vào thiệp</h2><p>Bấm “Làm thiệp” cạnh câu bạn thích để đưa thẳng câu đó vào thiệp, rồi sửa lại theo ý mình.</p>{loi}
 <h2>Cách làm và gửi thiệp</h2><ol>{"".join(f"<li>{x}</li>" for x in (["<b>Chọn mẫu:</b> bấm vào một mẫu ở trên."] + BUOC_THIET_KE[1:]))}</ol>
-{faq(f)}<!--phu-->{bai_lq([b for b in MOI_NHAT if b["slug"] in k["bai"]])}</div>
+{faq(f)}<!--phu-->{bai_lq([b for b in MOI_NHAT if b["slug"] in k["bai"]] + (BAI_TET if k["slug"] == "tet" else []))}</div>
 {dau("THIỆP CHO DỊP KHÁC", TK, "Tất cả mẫu")}{o_dip(k["slug"])}
 {HOP_TK}''', [{"@type": "CollectionPage", "name": k["h1"], "description": mt, "url": U + u, "image": f"{U}/images/dip/{k['slug']}.jpg", "isPartOf": {"@id": U + "/#website"}, "publisher": SHOP_ID}, faqld(f)],
       them=phong + '\n<link rel="stylesheet" href="/thiet-ke-thiep/tk.css">\n', crumb=[("Tự thiết kế thiệp", TK), (k["nut"], u)], script=kich)
