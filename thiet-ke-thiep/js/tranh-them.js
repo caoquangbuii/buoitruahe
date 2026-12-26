@@ -10,7 +10,7 @@
   const chum = (diem, m, nhuy, co = 11, hat = 3) => { const r = ngau(hat); return diem.map(([x, y]) => lap(3, () => hoa(x + (r() - 0.5) * 30, y + (r() - 0.5) * 26, co * (0.8 + r() * 0.5), m, nhuy))).join(''); };
   const banhChung = (x, y, s) => nhom(x, y, s, hop(-26, -26, 52, 52, '#3f8a4c', `rx="5" ${NET}`), hop(-20, -20, 40, 40, '#4fa05c', 'rx="3"'), duong('M-9 -26V26M9 -26V26M-26 -9H26M-26 9H26', '#f3e3b3', 3));
   const mai = (x, y, w, m = '#a3482d') => net(`M${x - 12} ${y}Q${x + 6} ${y - 8} ${x + 22} ${y - 40}H${x + w - 22}Q${x + w - 6} ${y - 8} ${x + w + 12} ${y}Z`, m) + lap(Math.floor(w / 18), (i) => `<path d="M${x + 24 + i * ((w - 48) / Math.floor(w / 18))} ${y - 38}V${y - 2}" stroke="#7a3320" stroke-width="1.6"/>`);
-  const cauDoi = (x, y, h, chu, m = '#c8281e') => hop(x - 17, y, 34, h, m, NET) + hop(x - 13, y + 4, 26, h - 8, 'none', 'stroke="#f0c14b" stroke-width="1.4"') + chu.map((c, i) => `<text x="${x}" y="${y + 28 + i * ((h - 30) / chu.length)}" font-family="Georgia,'Times New Roman',serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffe39a">${c}</text>`).join('');
+  const cauDoi = (x, y, h, chu, m = '#c8281e') => hop(x - 17, y, 34, h, m, NET) + hop(x - 13, y + 4, 26, h - 8, 'none', 'stroke="#f0c14b" stroke-width="1.4"') + chu.map((c, i) => `<text x="${x}" y="${y + 28 + i * ((h - 30) / chu.length)}" font-family="Times New Roman,'Times New Roman',serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffe39a">${c}</text>`).join('');
 
   function de(x, y, s) {
     const long = [[-34, -46], [-22, -58], [-6, -62], [10, -58], [24, -48], [28, -34], [20, -22], [4, -18], [-14, -18], [-30, -24], [-38, -34]];
