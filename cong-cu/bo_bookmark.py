@@ -69,6 +69,47 @@ BO_TY = dict(ab="images/thiep-valentine/", nhan="THIỆP VALENTINE ĐẶT TRƯ�
    ("Thiệp có kịp nhận trước Valentine không?", "Valentine 2027 là Chủ nhật 14/2, sau mùng Một Tết 8 ngày. Quanh Tết đơn vị vận chuyển thường chậm hơn, nên bạn nhắn đặt sớm và hỏi shop ngày giao dự kiến. Shop phục vụ xuyên Tết, bạn đặt trong những ngày Tết vẫn được."),
    ("Mẫu nào hợp để tỏ tình với crush?", "“Mình thích bạn” nói thẳng nhưng vẫn vui. Muốn nhẹ hơn thì chọn “Quay qua quay lại, vẫn về phía bạn”."),
    BO_BM["faq"][2], ("Bao lâu thì nhận được thiệp?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
+BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Phiếu quà", dv="phiếu", goi="phiếu quà", sp="58023336755", gia=12000, goi_gia={8: 75000, 4: 40000}, kt=(540, 860),
+  u="/danh-muc/phieu-qua/", ten="Phiếu quà tặng vui", h1="Phiếu quà tặng người yêu, bạn thân: 8 mẫu để dùng thật",
+  title="Phiếu quà tặng người yêu, bạn thân, 8 mẫu",
+  desc="8 phiếu quà vui: miễn giận, ngủ nướng, chở đi ăn, rửa chén, ôm thật lâu. Ghi tên, ký vào rồi đem tặng. Giá {gia}/phiếu, bộ 8 phiếu 75.000₫.",
+  lead="Phiếu quà là tấm thẻ nhỏ ghi một điều bạn hứa làm cho người nhận. Bạn ghi tên, ký vào rồi đem tặng, khi nào cần người ấy đưa phiếu ra để “đòi”. Buổi Trưa Hè tự vẽ tám mẫu. Giá <b>{gia} mỗi phiếu</b>, <b>bộ 4 phiếu 40.000₫</b>, <b>bộ 8 phiếu 75.000₫</b>, được chọn mẫu tuỳ ý, trùng mẫu cũng được. Bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
+  tk=["phiếu quà tặng người yêu", "coupon tình yêu", "phiếu miễn giận", "phiếu yêu thương", "quà Valentine tự ghi tên", "quà nhỏ cho bạn thân"],
+  xem=("/bai-viet/thiep-valentine-viet-gi/", "40 lời chúc Valentine theo người nhận", "để viết thêm mặt sau hoặc kẹp cùng thiệp"),
+  mau=[
+   ("mien-gian", "Miễn giận một lần", "Hạt đậu đội nón lá cầm cờ trắng có trái tim. Đưa ra là phải hết giận liền.", "Hợp với cặp đôi hay giận vu vơ."),
+   ("ngu-nuong", "Ngủ nướng tới trưa", "Hạt đậu cuốn chăn nằm ngủ ngay trên bếp nướng. Cấm gọi dậy, cấm mở rèm.", "Hợp tặng người đi làm sớm cả tuần."),
+   ("cho-di-an", "Chở đi ăn, khỏi hỏi ăn gì", "Tô phở đội nón bảo hiểm. Người chở phải tự nghĩ quán.", "Hợp với người hay nói “ăn gì cũng được”."),
+   ("rua-chen", "Rửa chén thay người cầm", "Chồng dĩa cười tươi giữa bọt xà phòng. Tính luôn cả cái chảo.", "Hợp tặng vợ, chồng, ba mẹ, bạn cùng phòng."),
+   ("nghe-ke-le", "Nghe kể lể, không khuyên", "Hộp khăn giấy biết hỏi “rồi sao nữa?”. Chỉ gật đầu, đưa khăn giấy.", "Hợp tặng bạn thân đang có chuyện buồn."),
+   ("om-that-lau", "Ôm thật lâu, không cần lý do", "Hai hạt đậu ôm nhau. Ít nhất 20 giây, cấm buông.", "Hợp tặng người yêu, hoặc con tặng ba mẹ."),
+   ("khao-tra-da", "Khao trà đá, ngồi tới khuya", "Ly trà đá vỉa hè, ghế nhựa và đĩa hướng dương.", "Hợp tặng hội bạn, đồng nghiệp thân."),
+   ("cam-remote", "Cầm remote cả buổi tối", "Chiếc remote đội vương miện ngồi cạnh hộp bắp rang. Xem gì cũng không được chê.", "Hợp với hai người hay giành nhau chọn phim."),
+  ],
+  buoc=BO_BM["buoc"],
+  faq=[("Phiếu quà dùng như thế nào?", "Bạn ghi tên người nhận và ký tên lên phiếu rồi đem tặng. Khi cần, người nhận đưa phiếu ra và bạn làm đúng điều ghi trên đó. Đây là lời hứa vui giữa hai người, không đổi được tiền hay hàng ở shop."),
+   ("Bộ 4 phiếu, bộ 8 phiếu có được chọn mẫu không?", "Được. Bạn chọn mẫu nào cũng được, kể cả lấy trùng mẫu. Trang tự tính giá bộ: 4 phiếu 40.000₫, 8 phiếu 75.000₫."),
+   BO_BM["faq"][0], BO_BM["faq"][2], ("Bao lâu thì nhận được phiếu?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
+
+BO_GIAY = dict(ab="images/thiep-giay-to-vui/", nhan="THIỆP GIẤY TỜ VUI", loai="Thiệp giấy tờ vui", dv="thiệp", goi="thiệp giấy tờ vui", sp="51923217267", gia=22000, kt=(1000, 709), ngang=True,
+  u="/danh-muc/thiep-giay-to-vui/", ten="Thiệp giấy tờ vui", h1="Đơn xin làm người yêu, phiếu bé ngoan: 4 thiệp giấy tờ vui",
+  title="Đơn xin làm người yêu, phiếu bé ngoan",
+  desc="4 thiệp giấy tờ vui để điền tên: đơn xin làm người yêu, hợp đồng bạn thân, phiếu bé ngoan cho người lớn, biên bản làm hoà. Giá {gia}/thiệp.",
+  lead="Thiệp giấy tờ vui là tấm thiệp làm giống một tờ đơn: có chỗ điền tên, ô để đánh dấu và chỗ ký. Buổi Trưa Hè tự viết và vẽ bốn mẫu: đơn xin làm người yêu, hợp đồng bạn thân, phiếu bé ngoan cho người lớn và biên bản làm hoà. Giá <b>{gia} mỗi thiệp</b>. Bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
+  tk=["đơn xin làm người yêu", "đơn xin làm người yêu dễ thương", "phiếu bé ngoan cho người yêu", "phiếu bé ngoan cho người lớn", "hợp đồng bạn thân", "biên bản làm hoà", "thiệp tỏ tình"],
+  xem=("/bai-viet/thiep-valentine-viet-gi/", "40 lời chúc Valentine theo người nhận", "để chép thêm vào mặt sau"),
+  mau=[
+   ("don-xin-lam-nguoi-yeu", "Đơn xin làm người yêu", "Có chỗ điền “Kính gửi”, tên người làm đơn, ba ô lý do và con dấu “Xin duyệt” hình trái tim.", "Hợp để tỏ tình dịp Valentine mà không bị sến."),
+   ("hop-dong-ban-than", "Hợp đồng bạn thân", "Bốn điều khoản, trong đó có “Mượn đồ quên trả thì được, quên sinh nhật thì không”, cuối trang có chỗ lăn tay hai bên.", "Hợp tặng bạn thân dịp sinh nhật hoặc ra trường."),
+   ("phieu-be-ngoan", "Phiếu bé ngoan cho người lớn", "Năm ô cho “bé” đã lớn: ngủ trước 12 giờ, uống đủ nước, không bỏ bữa sáng. Cạnh bên là bông hoa đỏ.", "Hợp tặng người yêu, đồng nghiệp hoặc chính mình."),
+   ("bien-ban-lam-hoa", "Biên bản làm hoà", "Chọn nguyên nhân giận nhau, kết luận sẵn: cả hai cùng đúng, giờ đi ăn thôi.", "Hợp gửi sau một trận giận nho nhỏ."),
+  ],
+  buoc=BO_BM["buoc"],
+  faq=[("Đơn xin làm người yêu ghi những gì?", "Mẫu của Buổi Trưa Hè có: tên người nhận, tên người làm đơn, câu xin được làm người yêu, ba ô lý do (thấy bạn là vui, ăn gì cũng muốn chừa bạn một nửa, lý do khác tự ghi), lời hứa trả lời tin nhắn trong ngày và chỗ ký tên."),
+   ("Thiệp này có giá trị như giấy tờ thật không?", "Không. Đây là thiệp để tặng cho vui, không phải giấy tờ hành chính hay hợp đồng có hiệu lực."),
+   ("Nên viết bằng bút gì?", "Bạn dùng bút bi hoặc bút gel nét nhỏ vì chỗ điền hẹp. Viết thử ở góc mặt sau trước."),
+   BO_BM["faq"][0], BO_BM["faq"][2], ("Bao lâu thì nhận được thiệp?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
+
 HOI_TET = ("Tết 2027 shop có nghỉ không?", "Không, Buổi Trưa Hè phục vụ xuyên Tết Đinh Mùi 2027. Bạn vẫn đặt hàng trên Shopee và nhắn tin fanpage như thường. Riêng thời gian giao tới nhà là do đơn vị vận chuyển, dịp Tết có thể chậm hơn ngày thường.")
-for b in (BO_TET, BO_TY, BO_BM, BO_THE): b["faq"] = [*b["faq"], HOI_TET]
-BO_DS = [BO_TET, BO_TY, BO_BM, BO_THE]
+for b in (BO_PHIEU, BO_GIAY, BO_TET, BO_TY, BO_BM, BO_THE): b["faq"] = [*b["faq"], HOI_TET]
+BO_DS = [BO_PHIEU, BO_GIAY, BO_TET, BO_TY, BO_BM, BO_THE]

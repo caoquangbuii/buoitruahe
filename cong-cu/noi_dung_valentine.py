@@ -93,6 +93,8 @@ BAI_VALENTINE = [dict(slug="thiep-valentine-viet-gi", ngay="2026-12-26", img=TY,
 <div class="bo-bm ngang">{"".join(f'<a href="{BO_TY["u"]}#{m}"><img src="/{BO_TY["ab"]}{m}.jpg" alt="Thiệp Valentine {t}, thiết kế của Buổi Trưa Hè" width="1000" height="709" loading="lazy"><b>{t}</b></a>' for m, t, *_ in BO_TY["mau"])}</div>
 <ul>{"".join(f"<li><b>{t}:</b> {hop[0].lower() + hop[1:]}</li>" for _, t, _, hop in BO_TY["mau"])}</ul>
 <p><a class="btn" href="{BO_TY["u"]}">Chọn mẫu và đặt trước</a></p>
+<h2>Tặng kèm: phiếu quà và đơn xin làm người yêu</h2>
+<p>Ngại viết dài thì bạn tặng thứ có sẵn chữ, chỉ cần điền tên. <a href="/danh-muc/phieu-qua/">Phiếu quà</a> có 8 mẫu như “Miễn giận”, “Chở đi ăn”, “Ôm thật lâu”, giá 12.000₫ mỗi phiếu, bộ 8 phiếu 75.000₫. <a href="/danh-muc/thiep-giay-to-vui/#don-xin-lam-nguoi-yeu">Đơn xin làm người yêu</a> giá 22.000₫, hợp để tỏ tình với crush.</p>
 <h2>Cách viết thiệp Valentine trong 4 bước</h2>
 <ol><li><b>Gọi tên riêng:</b> dùng cách gọi chỉ hai người dùng với nhau.</li>
 <li><b>Nhắc một chuyện nhỏ:</b> lần đầu đi ăn, một cơn mưa, một câu người ấy hay nói.</li>

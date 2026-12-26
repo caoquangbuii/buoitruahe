@@ -1,14 +1,15 @@
 /* Đặt trước bookmark, thẻ lời chúc: khách chọn số lượng, trang soạn sẵn lời nhắn rồi mở Messenger của fanpage. Không gửi hay lưu dữ liệu. */
 (() => {
   const khung = document.getElementById("dat-truoc"); if (!khung) return;
-  const o = [...document.querySelectorAll(".so-luong")], tin = khung.querySelector("textarea"), nut = khung.querySelector(".btn"), bao = khung.querySelector("[role=status]"), tong = khung.querySelector("b"), { dv, goi } = khung.dataset, gia = +khung.dataset.gia, goc = nut.href;
+  const o = [...document.querySelectorAll(".so-luong")], tin = khung.querySelector("textarea"), nut = khung.querySelector(".btn"), bao = khung.querySelector("[role=status]"), tong = khung.querySelector("b"), { dv, goi } = khung.dataset, gia = +khung.dataset.gia, bo = (khung.dataset.bo || "").split(",").filter(Boolean).map((x) => x.split(":").map(Number)), goc = nut.href;
   const tien = (n) => n.toString().replace(/\B(?=(\d{3})+$)/g, ".") + "₫";
+  const tinh = (n) => { let t = 0; for (const [c, g] of bo) { t += Math.floor(n / c) * g; n %= c; } return t + n * gia; }; // giá theo bộ, bộ lớn trước
   const so = (x) => Math.min(99, Math.max(0, parseInt(x.querySelector("input").value, 10) || 0));
   const ve = () => {
     const chon = o.map((x) => [x.dataset.ten, so(x)]).filter(([, n]) => n), t = chon.reduce((a, [, n]) => a + n, 0);
     o.forEach((x) => { x.querySelector("[data-buoc='-1']").disabled = !so(x); });
-    tong.textContent = t ? `Bạn đang chọn ${t} ${dv}, tạm tính ${tien(t * gia)}` : "Bạn chưa chọn mẫu nào";
-    tin.value = t ? `Chào shop, mình muốn đặt trước ${goi}:\n${chon.map(([a, n]) => `- ${a}: ${n} ${dv}`).join("\n")}\nTổng: ${t} ${dv} x ${tien(gia)} = ${tien(t * gia)}, chưa gồm phí giao hàng.\nShop báo giúp mình phí giao và cách thanh toán nhé.` : "";
+    tong.textContent = t ? `Bạn đang chọn ${t} ${dv}, tạm tính ${tien(tinh(t))}` : "Bạn chưa chọn mẫu nào";
+    tin.value = t ? `Chào shop, mình muốn đặt trước ${goi}:\n${chon.map(([a, n]) => `- ${a}: ${n} ${dv}`).join("\n")}\nTổng: ${t} ${dv}${tinh(t) < t * gia ? " (giá theo bộ)" : " x " + tien(gia)} = ${tien(tinh(t))}, chưa gồm phí giao hàng.\nShop báo giúp mình phí giao và cách thanh toán nhé.` : "";
     tin.hidden = !t; nut.href = goc + (t ? "?text=" + encodeURIComponent(tin.value) : ""); nut.classList.toggle("tat", !t); nut.setAttribute("aria-disabled", String(!t)); bao.textContent = "";
   };
   o.forEach((x) => {
