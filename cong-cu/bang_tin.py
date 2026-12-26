@@ -72,7 +72,7 @@ dict(so=6, gio="2027-01-07T19:30", ten="3 món handmade cho người mới", anh
 Cả ba đều hợp người mới, làm hỏng thì làm lại được ngay. Cách làm từng bước và 5 món khác: https://buoitruahe.shop/bai-viet/do-handmade-de-lam/
 
 Bạn làm món nào thì khoe hình ở bình luận nha!"""),
-dict(so=7, gio="2027-01-09T19:30", ten="Bộ thư “mở khi…”", anh="bai-07-mo-khi", da_hen=False, chu="""Một món quà nhỏ, chỉ từ 6.000₫ một bao thư: bộ thư "mở khi…" 💌
+dict(so=7, gio="2027-01-09T19:30", ten="Bộ thư “mở khi…”", anh="bai-07-mo-khi", da_hen=True, chu="""Một món quà nhỏ, chỉ từ 6.000₫ một bao thư: bộ thư "mở khi…" 💌
 
 Viết vài lá thư ngắn, mỗi lá một bao, bên ngoài ghi:
 – Mở khi buồn
@@ -83,14 +83,14 @@ Bao thư trắng A6 của shop 16 x 11 cm, giá 6.000₫, đựng vừa giấy A
 Xem tại: https://buoitruahe.shop/san-pham/bao-thu-trang-a6/
 
 Nếu viết cho bạn thân, lá đầu tiên bạn ghi "mở khi" gì?"""),
-dict(so=9, gio="2027-01-14T19:30", ten="Gửi bạn đang mùa thi", anh="bai-09-cuc-pin", da_hen=False, chu="""Hôm nay vậy là giỏi rồi, nghỉ thôi. 🔋
+dict(so=9, gio="2027-01-14T19:30", ten="Gửi bạn đang mùa thi", anh="bai-09-cuc-pin", da_hen=True, chu="""Hôm nay vậy là giỏi rồi, nghỉ thôi. 🔋
 
 Gửi bài này cho người đang ôn thi, đang chạy việc cuối năm, hoặc cho chính bạn.
 
 "Sạc đầy pin, mai chiến tiếp" là một trong 6 thẻ lời chúc shop tự vẽ. Lời nhắn viết kèm cho từng thẻ: https://buoitruahe.shop/bai-viet/the-loi-chuc-de-thuong/
 
 Pin của bạn hôm nay còn mấy phần trăm?"""),
-dict(so=10, gio="2027-01-16T19:30", ten="Lời chúc Tết cho ông bà, cha mẹ", anh="bai-10-chuc-tet", da_hen=False, chu="""Ba câu chúc Tết cho người lớn trong nhà, ngắn mà không sáo 🏡
+dict(so=10, gio="2027-01-16T19:30", ten="Lời chúc Tết cho ông bà, cha mẹ", anh="bai-10-chuc-tet", da_hen=True, chu="""Ba câu chúc Tết cho người lớn trong nhà, ngắn mà không sáo 🏡
 
 "Chúc ông bà năm Đinh Mùi an khang, nhà mình đông đủ, tiếng cười đầy sân."
 "Con cảm ơn ba mẹ vì một năm nữa luôn chờ con về."
@@ -99,7 +99,7 @@ dict(so=10, gio="2027-01-16T19:30", ten="Lời chúc Tết cho ông bà, cha m�
 Đưa câu này vào thiệp có tên người nhận, miễn phí: https://buoitruahe.shop/thiet-ke-thiep/tet/
 
 Câu chúc Tết nhà bạn hay nói nhất là gì?"""),
-dict(so=11, gio="2027-01-19T19:30", ten="Quà nhỏ tặng đồng nghiệp trước Tết", anh="bai-11-qua-dong-nghiep", da_hen=False, chu="""Muốn tặng cả phòng chút quà trước khi nghỉ Tết mà không tốn nhiều? 🎁
+dict(so=11, gio="2027-01-19T19:30", ten="Quà nhỏ tặng đồng nghiệp trước Tết", anh="bai-11-qua-dong-nghiep", da_hen=True, chu="""Muốn tặng cả phòng chút quà trước khi nghỉ Tết mà không tốn nhiều? 🎁
 
 – Thẻ lời chúc: 15.000₫
 – Bookmark: 15.000₫
@@ -109,7 +109,7 @@ dict(so=11, gio="2027-01-19T19:30", ten="Quà nhỏ tặng đồng nghiệp trư
 Gợi ý chọn theo từng người: https://buoitruahe.shop/bai-viet/qua-tang-duoi-30k/
 
 Trong phòng bạn, ai xứng đáng nhận thẻ "Ăn no, ngủ kỹ" nhất? 😄"""),
-dict(so=12, gio="2027-01-21T19:30", ten="Ba câu viết cho người thương", anh="bai-12-nguoi-thuong", da_hen=False, chu="""Không giỏi nói thì viết ra 💛
+dict(so=12, gio="2027-01-21T19:30", ten="Ba câu viết cho người thương", anh="bai-12-nguoi-thuong", da_hen=True, chu="""Không giỏi nói thì viết ra 💛
 
 "Mình không giỏi nói, nên viết ra đây: mình thích bạn."
 "Cảm ơn vì đã chọn ở cạnh nhau, cả những ngày bình thường nhất."
@@ -118,4 +118,53 @@ dict(so=12, gio="2027-01-21T19:30", ten="Ba câu viết cho người thương", 
 Còn hơn ba tuần nữa là Valentine. Thiệp tình yêu để viết tay, giá 26.000₫: https://buoitruahe.shop/san-pham/thiep-tinh-yeu/
 
 Bạn thuộc phe viết thư hay phe nói thẳng?"""),
+dict(so=14, gio="2026-12-26T19:09", ten="8 phiếu quà tặng người yêu, bạn thân", anh="bai-14-phieu-qua", da_hen=True, chu="""Phiếu quà tặng người yêu, bạn thân: 8 mẫu để dùng thật 🎟️
+
+Quà gì vừa vui vừa không bị cất tủ? Một tờ phiếu bạn ghi tên, ký vào rồi đem tặng:
+🏳️ Miễn giận một lần
+😴 Ngủ nướng tới trưa
+🍜 Chở đi ăn, khỏi hỏi ăn gì
+🍽️ Rửa chén thay người cầm
+👂 Nghe kể lể, không khuyên
+🤗 Ôm thật lâu, không cần lý do
+🧊 Khao trà đá, ngồi tới khuya
+🎬 Cầm remote cả buổi tối
+
+Giá: 12.000₫ một phiếu, bộ 4 phiếu 40.000₫, bộ 8 phiếu 75.000₫, được tự chọn mẫu.
+
+Chọn mẫu tại https://buoitruahe.shop/danh-muc/phieu-qua/ rồi nhắn tin cho fanpage để đặt.
+
+Bạn muốn được ai tặng phiếu nào nhất? 👇
+
+#phieuqua #quatangnguoiyeu #quatangbanthan #buoitruahe"""),
+dict(so=16, gio="2026-12-26T19:14", ten="8 mẫu thiệp Valentine 2027", anh="bai-16-thiep-valentine", da_hen=True, chu="""Thiệp Valentine 2027: 8 mẫu shop tự vẽ, câu chữ không sến ❤️
+
+🧋 Một ly thôi, hai ống hút
+🐟 Mình hợp nhau như cơm với cá kho
+🩴 Thiếu một chiếc là hết đi
+🛵 Chật một chút, mà ấm
+Còn 4 mẫu nữa đang ở trên web.
+
+Giá 26.000₫ một thiệp. Đặt sớm để kịp Chủ nhật 14/2/2027.
+Xem đủ 8 mẫu: https://buoitruahe.shop/danh-muc/thiep-valentine/
+Ưng mẫu nào bạn nhắn tin cho fanpage để đặt.
+
+Chưa biết viết gì? Shop có 40 lời chúc sẵn: https://buoitruahe.shop/bai-viet/thiep-valentine-viet-gi/
+
+Câu nào giống hai bạn nhất? 👇
+
+#thiepvalentine #valentine2027 #quavalentine #buoitruahe"""),
+dict(so=15, gio="2026-12-26T19:16", ten="4 thiệp giấy tờ vui", anh="bai-15-giay-to-vui", da_hen=True, chu="""Đơn xin làm người yêu, bản in sẵn, chỉ việc điền tên rồi nộp 💌
+
+Không biết mở lời sao thì để tờ giấy nói giùm. Buổi Trưa Hè vẽ 4 thiệp giấy tờ vui:
+💘 Đơn xin làm người yêu, có dấu "Xin duyệt"
+🤝 Hợp đồng bạn thân, hai bên lăn tay
+🌺 Phiếu bé ngoan dành cho người lớn
+🍜 Biên bản làm hoà, kết luận là đi ăn thôi
+
+Giá 22.000₫ một thiệp. Chọn mẫu tại https://buoitruahe.shop/danh-muc/thiep-giay-to-vui/ rồi nhắn tin cho fanpage để đặt.
+
+Bạn sẽ nộp đơn cho ai? Gắn thẻ người đó vào đây 👇
+
+#donxinlamnguoiyeu #hopdongbanthan #phieubengoan #buoitruahe"""),
 ]
