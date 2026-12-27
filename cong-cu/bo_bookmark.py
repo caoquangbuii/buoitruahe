@@ -76,7 +76,7 @@ BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Ph
   lead="Phiếu quà là tấm thẻ nhỏ ghi một điều bạn hứa làm cho người nhận. Bạn ghi tên, ký vào rồi đem tặng, khi nào cần người ấy đưa phiếu ra để “đòi”. Buổi Trưa Hè tự vẽ tám mẫu. Giá <b>{gia} mỗi phiếu</b>, <b>bộ 4 phiếu 40.000₫</b>, <b>bộ 8 phiếu 75.000₫</b>, được chọn mẫu tuỳ ý, trùng mẫu cũng được. Bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
   tk=["phiếu quà tặng người yêu", "coupon tình yêu", "phiếu miễn giận", "phiếu yêu thương", "quà Valentine tự ghi tên", "quà nhỏ cho bạn thân"],
   video=dict(id="eC7ip0_xiLs", dau="Xem video 8 phiếu quà", ten="8 phiếu quà tặng người yêu, bạn thân", mo="Video 25 giây giới thiệu 8 phiếu quà của Buổi Trưa Hè, từ phiếu miễn giận tới phiếu cầm remote, kèm giá lẻ và giá theo bộ.", ngay="2026-12-26T18:54:00+07:00", dai="PT25S"),
-  xem=("/bai-viet/thiep-valentine-viet-gi/", "40 lời chúc Valentine theo người nhận", "để viết thêm mặt sau hoặc kẹp cùng thiệp"),
+  xem=("/bai-viet/phieu-qua-tang-nguoi-yeu/", "40 ý tưởng phiếu quà tặng người yêu", "chia theo người nhận, có cả luật chơi để phiếu được dùng thật"),
   mau=[
    ("mien-gian", "Miễn giận một lần", "Hạt đậu đội nón lá cầm cờ trắng có trái tim. Đưa ra là phải hết giận liền.", "Hợp với cặp đôi hay giận vu vơ."),
    ("ngu-nuong", "Ngủ nướng tới trưa", "Hạt đậu cuốn chăn nằm ngủ ngay trên bếp nướng. Cấm gọi dậy, cấm mở rèm.", "Hợp tặng người đi làm sớm cả tuần."),
@@ -98,7 +98,7 @@ BO_GIAY = dict(ab="images/thiep-giay-to-vui/", nhan="THIỆP GIẤY TỜ VUI", l
   desc="4 thiệp giấy tờ vui để điền tên: đơn xin làm người yêu, hợp đồng bạn thân, phiếu bé ngoan cho người lớn, biên bản làm hoà. Giá {gia}/thiệp.",
   lead="Thiệp giấy tờ vui là tấm thiệp làm giống một tờ đơn: có chỗ điền tên, ô để đánh dấu và chỗ ký. Buổi Trưa Hè tự viết và vẽ bốn mẫu: đơn xin làm người yêu, hợp đồng bạn thân, phiếu bé ngoan cho người lớn và biên bản làm hoà. Giá <b>{gia} mỗi thiệp</b>. Bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
   tk=["đơn xin làm người yêu", "đơn xin làm người yêu dễ thương", "phiếu bé ngoan cho người yêu", "phiếu bé ngoan cho người lớn", "hợp đồng bạn thân", "biên bản làm hoà", "thiệp tỏ tình"],
-  xem=("/bai-viet/thiep-valentine-viet-gi/", "40 lời chúc Valentine theo người nhận", "để chép thêm vào mặt sau"),
+  xem=("/bai-viet/don-xin-lam-nguoi-yeu/", "6 mẫu đơn xin làm người yêu và cách viết", "có thêm 20 lý do để điền vào đơn"),
   mau=[
    ("don-xin-lam-nguoi-yeu", "Đơn xin làm người yêu", "Có chỗ điền “Kính gửi”, tên người làm đơn, ba ô lý do và con dấu “Xin duyệt” hình trái tim.", "Hợp để tỏ tình dịp Valentine mà không bị sến."),
    ("hop-dong-ban-than", "Hợp đồng bạn thân", "Bốn điều khoản, trong đó có “Mượn đồ quên trả thì được, quên sinh nhật thì không”, cuối trang có chỗ lăn tay hai bên.", "Hợp tặng bạn thân dịp sinh nhật hoặc ra trường."),
