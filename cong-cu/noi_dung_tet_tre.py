@@ -101,7 +101,7 @@ b("ke-chuyen-tet-cho-be", "Kể chuyện Tết cho bé", "Kể chuyện Tết ch
 # ---------- 3 ----------
 b("tra-loi-cau-hoi-ngay-tet", "Trả lời câu hỏi khó ngày Tết", "Bao giờ lấy chồng? 40 câu trả lời khéo ngày Tết",
   "“Bao giờ lấy chồng?”, “Lương bao nhiêu?”: 40 cách trả lời câu hỏi khó ngày Tết",
-  "40 câu trả lời khéo cho câu hỏi ngày Tết: bao giờ lấy chồng, lấy vợ, lương bao nhiêu, bao giờ có con, học giỏi không. Chia theo kiểu lễ phép, hài hước, giữ ranh giới.",
+  "40 câu trả lời khéo cho câu hỏi ngày Tết: bao giờ lấy chồng, lấy vợ, lương bao nhiêu, bao giờ có con, học giỏi không. Có câu lễ phép, có câu hài hước.",
   "Khi bị hỏi “Bao giờ lấy chồng?” hay “Lương tháng bao nhiêu?” ngày Tết, cách dễ nhất là ba bước: cảm ơn vì đã quan tâm, trả lời một câu ngắn không có số liệu, rồi hỏi lại người ấy một chuyện vui. Ví dụ: “Dạ con cảm ơn cô, có tin vui con báo cô đầu tiên. Mai nhà cô năm nay nở đẹp không ạ?” Dưới đây là 40 câu cho 8 tình huống.",
   "Hai bong bóng lời thoại “Bao giờ cưới?” và “Dạ, sắp ạ!” cạnh dĩa hạt dưa, minh họa trả lời câu hỏi ngày Tết",
   """<h2>Công thức 3 bước trả lời mọi câu hỏi khó ngày Tết</h2>
