@@ -4,6 +4,7 @@ GOC = pathlib.Path(__file__).resolve().parent.parent
 EXT = 'target="_blank" rel="noopener"'
 SHOPEE = "https://shopee.vn/buoitruahe"
 YOUTUBE = "https://www.youtube.com/@buoitruahe"
+TIKTOK = "https://www.tiktok.com/@buoitruahe_"
 FACEBOOK = "https://www.facebook.com/buoitruahe.shop"
 NHAN_TIN = "https://m.me/buoitruahe.shop"
 LOGO = '<svg viewBox="355 375 1590 1255" aria-hidden="true"><image href="/images/logo-nho.webp" width="2000" height="2000"/></svg><small>Thiệp &amp; văn phòng phẩm</small>'
@@ -38,7 +39,7 @@ def chan_trang(nhom, bai, lien_he, dip):
   <section><h2>BUỔI TRƯA HÈ</h2><a class="logo big" href="/" aria-label="Về trang chủ">{LOGO}</a>{"".join(f"<p>{x}</p>" for x in lien_he)}</section>
   <section><h2>SẢN PHẨM</h2>{li(sp)}</section>
   <section><h2>THÔNG TIN</h2>{li(tt)}</section>
-  <section><h2>GHÉ SHOP TRÊN SHOPEE</h2><p>Xem mẫu mới, nhắn tin và đặt hàng tại gian hàng Buổi Trưa Hè.</p><a class="btn light" href="{SHOPEE}" {EXT}>Mở Shopee</a><h2 class="theo-doi">THEO DÕI SHOP</h2><a class="btn fb" href="{FACEBOOK}" {EXT}>Fanpage Facebook</a><p style="margin-top:14px"><a href="{YOUTUBE}" {EXT}>Kênh YouTube @buoitruahe</a></p></section>
+  <section><h2>GHÉ SHOP TRÊN SHOPEE</h2><p>Xem mẫu mới, nhắn tin và đặt hàng tại gian hàng Buổi Trưa Hè.</p><a class="btn light" href="{SHOPEE}" {EXT}>Mở Shopee</a><h2 class="theo-doi">THEO DÕI SHOP</h2><a class="btn fb" href="{FACEBOOK}" {EXT}>Fanpage Facebook</a><p style="margin-top:14px"><a href="{YOUTUBE}" {EXT}>Kênh YouTube @buoitruahe</a></p><p><a href="{TIKTOK}" {EXT}>TikTok @buoitruahe_</a></p></section>
 </div></footer>
 <nav class="tabs" aria-label="Điều hướng nhanh"><a href="/">{i("home")}Trang chủ</a><a href="{TK}">{i("pen")}Làm thiệp</a><a href="{SPM}">{i("grid")}Sản phẩm</a><a href="{SHOPEE}" {EXT}>{i("cart")}Shopee</a><a href="{HD}">{i("help")}Hỗ trợ</a></nav>
 {BIEU_TUONG}'''

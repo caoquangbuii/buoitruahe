@@ -67,12 +67,14 @@ MUA_HANG = dict(h1="Hướng dẫn mua hàng, vận chuyển và đổi trả", 
 GIOI_THIEU_TRANG = dict(h1="Giới thiệu shop Buổi Trưa Hè", title="Giới thiệu shop thiệp và văn phòng phẩm",
   desc="Buổi Trưa Hè (buoitruahe) là shop thiệp và văn phòng phẩm ở TP. Hồ Chí Minh, bán qua Shopee. Shop bán gì, mua ở đâu, trang web có gì.",
   than=f"""<h2>Thông tin nhanh</h2><table><tbody>
-<tr><th>Tên shop</th><td>Buổi Trưa Hè, viết liền là buoitruahe</td></tr>
+<tr><th>Tên shop</th><td>Buổi Trưa Hè (Buổi Trưa Hè shop), viết liền là buoitruahe</td></tr>
 <tr><th>Lĩnh vực</th><td>Thiệp viết tay, thẻ lời chúc, bao thư, bookmark</td></tr>
 <tr><th>Khu vực</th><td>TP. Hồ Chí Minh</td></tr>
 <tr><th>Điện thoại</th><td><a href="tel:+84376812308">037 681 2308</a></td></tr>
 <tr><th>Nơi bán</th><td><a href="https://shopee.vn/buoitruahe" target="_blank" rel="noopener">shopee.vn/buoitruahe</a></td></tr>
 <tr><th>YouTube</th><td><a href="https://www.youtube.com/@buoitruahe" target="_blank" rel="noopener">youtube.com/@buoitruahe</a></td></tr>
+<tr><th>TikTok</th><td><a href="https://www.tiktok.com/@buoitruahe_" target="_blank" rel="noopener">tiktok.com/@buoitruahe_</a></td></tr>
+<tr><th>Fanpage</th><td><a href="https://www.facebook.com/buoitruahe.shop" target="_blank" rel="noopener">facebook.com/buoitruahe.shop</a></td></tr>
 <tr><th>Khoảng giá</th><td>[[gia:{BT}]] đến [[gia:{SN}]] (ngày [[ngay]])</td></tr>
 <tr><th>Đánh giá</th><td>4,9/5 từ 21 lượt trên Shopee (ngày [[ngay]])</td></tr>
 <tr><th>Trang web</th><td>buoitruahe.shop</td></tr></tbody></table>
@@ -87,4 +89,4 @@ GIOI_THIEU_TRANG = dict(h1="Giới thiệu shop Buổi Trưa Hè", title="Giới
 <h2>Thông tin trên trang lấy từ đâu</h2><p>Tên, giá và mẫu sản phẩm lấy từ gian hàng Shopee và ảnh sản phẩm của shop. Giá có ghi ngày ghi nhận. Khi trang và Shopee khác nhau, bạn theo thông tin trên Shopee.</p>""",
   faq=[("Buổi Trưa Hè ở trang này là gì?", "Là tên một shop thiệp và văn phòng phẩm tại TP. Hồ Chí Minh. Shop trùng tên với bài thơ “Buổi trưa hè”, trang này không nói về bài thơ."),
    ("Shop có cửa hàng để tới mua trực tiếp không?", "Shop bán qua Shopee. Trang chưa có thông tin về cửa hàng trực tiếp."),
-   ("Trang web chính thức của shop là gì?", "Là buoitruahe.shop. Gian hàng để đặt mua là shopee.vn/buoitruahe, kênh YouTube là youtube.com/@buoitruahe.")])
+   ("Trang web chính thức của shop là gì?", "Là buoitruahe.shop. Gian hàng để đặt mua là shopee.vn/buoitruahe, fanpage là facebook.com/buoitruahe.shop, kênh YouTube là youtube.com/@buoitruahe, TikTok là tiktok.com/@buoitruahe_.")])
