@@ -82,7 +82,7 @@ bai_phieu = dict(slug="phieu-qua-tang-nguoi-yeu", img="58023336755", nut="Phiế
   **anh("phieu-qua-tang-nguoi-yeu", "Ba phiếu quà tặng người yêu của Buổi Trưa Hè: miễn giận một lần, ôm thật lâu và chở đi ăn"),
   tt="Phiếu quà tặng người yêu: 40 ý tưởng dễ thương",
   title="Phiếu quà tặng người yêu: 40 ý tưởng coupon tình yêu dễ thương và cách tự làm",
-  desc="40 ý tưởng phiếu quà tặng người yêu, vợ chồng, bạn thân, ba mẹ: miễn giận, chở đi ăn, rửa chén. Cách tự làm coupon tình yêu và luật chơi để phiếu được dùng thật.",
+  desc="40 ý tưởng phiếu quà tặng người yêu, vợ chồng, bạn thân, ba mẹ: miễn giận, chở đi ăn, rửa chén. Cách tự làm coupon tình yêu và luật chơi để phiếu được dùng.",
   lead="Phiếu quà tặng người yêu, còn gọi là coupon tình yêu, là tấm thẻ nhỏ ghi một điều bạn hứa làm cho người ấy, như “Miễn giận một lần” hay “Chở đi ăn”. Người nhận giữ phiếu, khi cần thì đưa ra để đòi. Dưới đây là 40 ý tưởng chia theo người nhận, cách tự làm và 8 mẫu in sẵn giá 12.000₫ mỗi phiếu.",
   tk=["phiếu quà tặng người yêu", "coupon tình yêu", "love coupon tiếng việt", "phiếu yêu thương", "phiếu miễn giận", "phiếu quà tặng tự làm", "quà tự làm tặng người yêu", "quà valentine ý nghĩa rẻ"],
   than=f"""<h2>Chọn nhanh: tặng ai, bao nhiêu phiếu?</h2>
