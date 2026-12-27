@@ -56,10 +56,12 @@ MUA_HANG = dict(h1="Hướng dẫn mua hàng, vận chuyển và đổi trả", 
 <p><a href="https://help.shopee.vn/portal/article/77250" target="_blank" rel="noopener">Xem chính sách vận chuyển của Shopee</a></p>
 <h2 id="tet">Mua hàng dịp Tết 2027</h2><p>Buổi Trưa Hè <b>phục vụ xuyên Tết</b> Đinh Mùi: bạn vẫn đặt trên Shopee và nhắn tin fanpage như thường. Riêng thời gian giao tới nhà là do đơn vị vận chuyển, dịp Tết có thể chậm hơn ngày thường. Cần thiệp đúng ngày thì bạn đặt sớm vài hôm.</p>
 <h2 id="doi-tra">Đổi trả và hoàn tiền</h2><p>Yêu cầu trả hàng hoặc hoàn tiền được gửi ngay trong đơn hàng trên Shopee, theo điều kiện và thời hạn của Shopee. Bạn nên chụp ảnh sản phẩm khi mở gói hàng để tiện đối chiếu.</p>
-<p><a href="https://help.shopee.vn/portal/article/77251" target="_blank" rel="noopener">Xem chính sách trả hàng của Shopee</a></p>""",
+<p><a href="https://help.shopee.vn/portal/article/77251" target="_blank" rel="noopener">Xem chính sách trả hàng của Shopee</a></p>
+<h2 id="lien-he">Liên hệ shop</h2><p>Cần hỏi mẫu, hỏi đơn hoặc cần giúp, bạn gọi <a href="tel:+84376812308">037 681 2308</a>, hoặc <a href="https://m.me/buoitruahe.shop" target="_blank" rel="noopener">nhắn tin fanpage</a>.</p>""",
   faq=[("Tết 2027 shop có nghỉ không?", "Không, Buổi Trưa Hè phục vụ xuyên Tết Đinh Mùi 2027. Bạn vẫn đặt hàng trên Shopee và nhắn tin fanpage như thường. Riêng thời gian giao tới nhà là do đơn vị vận chuyển, dịp Tết có thể chậm hơn ngày thường."),
    ("Mua trực tiếp trên trang này được không?", "Không. Trang này giới thiệu sản phẩm, còn không thu tiền. Hàng có sẵn đặt trên Shopee, mẫu shop tự thiết kế thì nhắn tin fanpage Buổi Trưa Hè."),
    ("Có giao hàng toàn quốc không?", "Đơn hàng giao qua Shopee. Bạn nhập địa chỉ khi đặt hàng để biết Shopee có giao tới nơi và phí bao nhiêu."),
+   ("Số điện thoại của shop Buổi Trưa Hè là gì?", "Số liên hệ của shop là <a href=\"tel:+84376812308\">037 681 2308</a>."),
    ("Muốn hỏi shop về mẫu còn hàng thì nhắn ở đâu?", "Bạn nhắn trong mục Chat ngay tại <a href=\"https://shopee.vn/buoitruahe\" target=\"_blank\" rel=\"noopener\">gian hàng Buổi Trưa Hè trên Shopee</a>, hoặc <a href=\"https://m.me/buoitruahe.shop\" target=\"_blank\" rel=\"noopener\">nhắn tin fanpage</a>.")])
 
 GIOI_THIEU_TRANG = dict(h1="Giới thiệu shop Buổi Trưa Hè", title="Giới thiệu shop thiệp và văn phòng phẩm",
@@ -68,6 +70,7 @@ GIOI_THIEU_TRANG = dict(h1="Giới thiệu shop Buổi Trưa Hè", title="Giới
 <tr><th>Tên shop</th><td>Buổi Trưa Hè, viết liền là buoitruahe</td></tr>
 <tr><th>Lĩnh vực</th><td>Thiệp viết tay, thẻ lời chúc, bao thư, bookmark</td></tr>
 <tr><th>Khu vực</th><td>TP. Hồ Chí Minh</td></tr>
+<tr><th>Điện thoại</th><td><a href="tel:+84376812308">037 681 2308</a></td></tr>
 <tr><th>Nơi bán</th><td><a href="https://shopee.vn/buoitruahe" target="_blank" rel="noopener">shopee.vn/buoitruahe</a></td></tr>
 <tr><th>YouTube</th><td><a href="https://www.youtube.com/@buoitruahe" target="_blank" rel="noopener">youtube.com/@buoitruahe</a></td></tr>
 <tr><th>Khoảng giá</th><td>[[gia:{BT}]] đến [[gia:{SN}]] (ngày [[ngay]])</td></tr>

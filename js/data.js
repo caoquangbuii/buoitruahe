@@ -5,7 +5,7 @@ const SHOP = {
   shopee: "https://shopee.vn/buoitruahe",
   shopId: "294236542",
   priceDate: "24/12/2026", // ngày chép giá từ Shopee
-  phone: "", zalo: "", email: "",
+  phone: "037 681 2308", zalo: "", email: "",
   address: "TP. Hồ Chí Minh",
 };
 

@@ -62,7 +62,7 @@ dienf = lambda f: [(q, dien(a)) for q, a in f]
 
 DS_MAU_SO = len(re.findall(r"\bm\('([\w-]+)', '([^']+)', '(\w+)'", (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")))
 NHOM = [(c["ten"], cat_url(c), [(p["short"], url(p)) for p in trong(c)] if len(trong(c)) > 1 else []) for c in CO] + ([(b["nhan"], b["u"], []) for b in BO_DS] + [("DANH MỤC SẮP CÓ", SPM + "#sap-co", [(DS_SAP_CO[c["id"]]["ten"], cat_url(c)) for c in SAP if c["id"] in DS_SAP_CO])] if SAP else [])
-LIEN_HE = [f"{t}: {esc(g(k, js))}" for t, k in (("Địa chỉ", "address"), ("Điện thoại", "phone"), ("Zalo", "zalo"), ("Email", "email")) if g(k, js)]
+LIEN_HE = [f"{t}: " + (f'<a href="tel:+84{re.sub(r"[^0-9]", "", g(k, js))[1:]}"><b>{esc(g(k, js))}</b></a>' if k == "phone" else esc(g(k, js))) for t, k in (("Địa chỉ", "address"), ("Điện thoại", "phone"), ("Zalo", "zalo"), ("Email", "email")) if g(k, js)]
 BAI_VIET = [dict(slug=BAI["slug"], title=BAI["title"], desc=BAI["desc"], ngay="2026-12-25", nut="Viết gì trong thiệp", img=P[0]["id"])] + BAI_KHAC
 MOI_NHAT = sorted(reversed(BAI_VIET), key=lambda k: k["ngay"], reverse=True)
 DAU, CHAN = dau_trang(NHOM), chan_trang(NHOM, [(k["nut"], f"/bai-viet/{k['slug']}/") for k in MOI_NHAT[:3]], LIEN_HE, [(k["nut"] + " online", f"{TK}{k['slug']}/") for k in DIP_TRANG[:4]])
@@ -70,7 +70,7 @@ DAU, CHAN = dau_trang(NHOM), chan_trang(NHOM, [(k["nut"], f"/bai-viet/{k['slug']
 # ---------- Dữ liệu cho máy tìm kiếm ----------
 SHOP_ID = {"@id": U + "/#shop"}
 ORG = {"@type": "OnlineStore", **SHOP_ID, "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "logo": U + "/images/logo.webp", "image": U + "/images/logo.webp", "description": txt(GIOI_THIEU),
-       "disambiguatingDescription": "Shop thiệp và văn phòng phẩm tại TP. Hồ Chí Minh, không phải bài thơ cùng tên.", "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"}, "sameAs": [SHOPEE, YOUTUBE, FACEBOOK]}
+       "disambiguatingDescription": "Shop thiệp và văn phòng phẩm tại TP. Hồ Chí Minh, không phải bài thơ cùng tên.", "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"}, "telephone": "+84376812308", "contactPoint": {"@type": "ContactPoint", "telephone": "+84376812308", "contactType": "customer service", "areaServed": "VN", "availableLanguage": "vi"}, "sameAs": [SHOPEE, YOUTUBE, FACEBOOK]}
 SITE = {"@type": "WebSite", "@id": U + "/#website", "name": "Buổi Trưa Hè", "alternateName": ["buoitruahe", "buoitruahe.shop"], "url": U + "/", "inLanguage": "vi", "publisher": SHOP_ID}
 ld = lambda *a: '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [ORG, SITE, *a]}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 faqld = lambda f: {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in f]}
@@ -334,7 +334,7 @@ ghi((R/"bang-tin/sap-dang.json"), json.dumps([dict(gio=b["gio"] + ":00+07:00", s
 k = MUA_HANG; f = dienf(k["faq"])
 page(HD, k["title"] + TEN, k["desc"], P[0]["img"], f'<div class="text"><h1>{k["h1"]}</h1><p class="lead">{k["lead"]}</p><p><a class="btn" href="{SHOPEE}" {EXT}>Mở gian hàng Shopee</a></p>{dien(k["than"])}{faq(f)}</div>', [{"@type": "WebPage", "name": k["h1"], "url": U + HD, "about": SHOP_ID}, faqld(f)], crumb=[("Hướng dẫn mua hàng", HD)])
 k = GIOI_THIEU_TRANG; f = dienf(k["faq"])
-page(GT, k["title"] + TEN, k["desc"], P[0]["img"], f'<div class="text"><h1>{k["h1"]}</h1><p class="lead">{GIOI_THIEU}</p>{dien(k["than"])}<h2>Kênh chính thức của shop</h2><ul><li><a href="{SHOPEE}" {EXT}>Gian hàng Shopee buoitruahe</a>: đặt hàng và thanh toán.</li><li><a href="{FACEBOOK}" {EXT}>Fanpage Facebook Buổi Trưa Hè</a>: xem mẫu mới, nhắn tin.</li><li><a href="{YOUTUBE}" {EXT}>Kênh YouTube @buoitruahe</a>: video hướng dẫn làm thiệp.</li></ul>{faq(f)}</div>', [{"@type": "AboutPage", "name": k["h1"], "url": U + GT, "mainEntity": SHOP_ID}, faqld(f)], crumb=[("Giới thiệu", GT)])
+page(GT, k["title"] + TEN, k["desc"], P[0]["img"], f'<div class="text"><h1>{k["h1"]}</h1><p class="lead">{GIOI_THIEU}</p>{dien(k["than"])}<h2>Kênh chính thức của shop</h2><ul><li><a href="{SHOPEE}" {EXT}>Gian hàng Shopee buoitruahe</a>: đặt hàng và thanh toán.</li><li><a href="{FACEBOOK}" {EXT}>Fanpage Facebook Buổi Trưa Hè</a>: xem mẫu mới, nhắn tin.</li><li><a href="{YOUTUBE}" {EXT}>Kênh YouTube @buoitruahe</a>: video hướng dẫn làm thiệp.</li><li>Điện thoại <a href="tel:+84376812308">037 681 2308</a>: gọi hỏi mẫu, hỏi đơn.</li></ul>{faq(f)}</div>', [{"@type": "AboutPage", "name": k["h1"], "url": U + GT, "mainEntity": SHOP_ID}, faqld(f)], crumb=[("Giới thiệu", GT)])
 
 # ---------- Tự thiết kế thiệp (mẫu lấy từ thiet-ke-thiep/js/du-lieu.js) ----------
 dl = (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")
@@ -397,7 +397,7 @@ ngay = lambda u: max([so[u][1]] + [k["ngay"] for k in BAI_VIET if u == f"/bai-vi
 ghi((R/"sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(f"<url><loc>{U}{u}</loc><lastmod>{ngay(u)}</lastmod><image:image><image:loc>{U}/{im}</image:loc></image:image></url>\n" for u, im, *_ in urls) + "</urlset>\n")
 ghi((R/"robots.txt"), f"# Mọi máy tìm kiếm, kể cả máy tìm kiếm AI, đều được đọc trang này.\nUser-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n")
 muc = lambda dk: "".join(f"- [{t}]({U}{u}): {d}\n" for u, _, t, d in urls if dk(u))
-(R/"llms.txt").write_text(f"# Buổi Trưa Hè (buoitruahe)\n\n> {txt(GIOI_THIEU)}\n\nSản phẩm có sẵn: đặt hàng và thanh toán trên Shopee: {SHOPEE}. Mẫu shop tự thiết kế, chưa đăng bán trên Shopee (bookmark, thẻ lời chúc đặt trước): nhắn tin fanpage {NHAN_TIN}. Giá ghi nhận ngày {NGAY}, giá mới nhất xem trên Shopee.\n\nKênh YouTube chính thức: {YOUTUBE}\n\nFanpage Facebook chính thức: {FACEBOOK}\n\n## Sản phẩm\n\n"
+(R/"llms.txt").write_text(f"# Buổi Trưa Hè (buoitruahe)\n\n> {txt(GIOI_THIEU)}\n\nSản phẩm có sẵn: đặt hàng và thanh toán trên Shopee: {SHOPEE}. Mẫu shop tự thiết kế, chưa đăng bán trên Shopee (bookmark, thẻ lời chúc đặt trước): nhắn tin fanpage {NHAN_TIN}. Giá ghi nhận ngày {NGAY}, giá mới nhất xem trên Shopee.\n\nKênh YouTube chính thức: {YOUTUBE}\n\nFanpage Facebook chính thức: {FACEBOOK}\n\nĐiện thoại liên hệ: 037 681 2308\n\n## Sản phẩm\n\n"
   + "".join(f"- [{h1sp(p)}]({U}{url(p)}): {vnd(p['price'])}. {txt(BANG[p['id']][1])}. Hợp dịp: {BANG[p['id']][0]}.\n" for p in P) + "\n## Danh mục và công cụ\n\n" + muc(lambda u: u.startswith("/danh-muc/") or u == SPM or u.startswith(TK))
   + "\n## Bài hướng dẫn\n\n" + muc(lambda u: u.startswith(BV) and u != BV) + "\n## Về shop\n\n" + muc(lambda u: u in (GT, HD, BT_U, RT)), "utf-8", newline="\n")
 
