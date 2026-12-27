@@ -12,7 +12,8 @@ from bo_bookmark import BO_DS
 import time
 from noi_dung_tet import BAI_TET
 from noi_dung_tet_tre import BAI_TET_TRE
-BAI_TET = BAI_TET + BAI_TET_TRE
+from noi_dung_ong_tao import BAI_ONG_TAO
+BAI_TET = BAI_TET + BAI_TET_TRE + BAI_ONG_TAO
 from noi_dung_nha_cua import BAI_NHA_CUA
 from noi_dung_sinh_nhat import BAI_SINH_NHAT
 from noi_dung_valentine import BAI_VALENTINE
