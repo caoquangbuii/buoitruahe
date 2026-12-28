@@ -6,7 +6,7 @@ const SHOP = {
   shopId: "294236542",
   priceDate: "24/12/2026", // ngày chép giá từ Shopee
   phone: "037 681 2308", zalo: "", email: "",
-  address: "TP. Hồ Chí Minh",
+  address: "Số 6 Bế Văn Đàn, phường Tân Bình, TP. Hồ Chí Minh",
 };
 
 /* Danh mục chưa có sản phẩm tự nằm ở phần "Sắp có".
