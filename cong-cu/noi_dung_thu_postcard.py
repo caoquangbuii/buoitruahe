@@ -55,7 +55,7 @@ bai_bookcard = dict(slug="bookcard-vui", img=BMN, nut="Bookcard vui", **CHUM,
 <p>Cần thêm ý tưởng cắt dán, bạn xem <a href="/bai-viet/do-handmade-de-lam/">các món handmade dễ làm</a>.</p>
 <h2>Mẫu có sẵn chữ vui để kẹp sách</h2>
 <p>Buổi Trưa Hè chưa bán sản phẩm nào tên là “bookcard”. Những món dưới đây dùng được như bookcard:</p>
-{UL([f"<b>[[sp:{BMN}|Bookmark nhựa cứng]]:</b> “Học đi đôi với hành”, “Bạn ơi cố lên”, “Keep going”, giá <b>[[gia:{BMN}]]</b> trên Shopee.", f'<b><a href="{BM}">Bookmark Trưa Hè</a>:</b> “Đọc tới đây thì ngủ trưa”, “Từ từ rồi cũng tới trang cuối”, “Đọc lẹ kẻo tan”. Mẫu shop tự vẽ, đặt qua fanpage.', f'<b><a href="{TC}">Thẻ lời chúc Trưa Hè</a>:</b> sáu thẻ nhỏ có câu chúc vui, kẹp vào sách khi tặng.', f"<b>[[sp:{THE}|Thẻ lời chúc may mắn]]:</b> có câu “Học đâu nhớ đó, thi tới đâu đậu tới đó”, giá <b>[[gia:{THE}]]</b>."])}
+{UL([f"<b>[[sp:{BMN}|Bookmark nhựa cứng]]:</b> “Học đi đôi với hành”, “Bạn ơi cố lên”, “Keep going”, cỡ 5 x 14 cm, giá <b>[[gia:{BMN}]]</b> trên Shopee.", f'<b><a href="{BM}">Bookmark Trưa Hè</a>:</b> “Đọc tới đây thì ngủ trưa”, “Từ từ rồi cũng tới trang cuối”, “Đọc lẹ kẻo tan”. Mẫu shop tự vẽ, đặt qua fanpage.', f'<b><a href="{TC}">Thẻ lời chúc Trưa Hè</a>:</b> sáu thẻ nhỏ có câu chúc vui, kẹp vào sách khi tặng.', f"<b>[[sp:{THE}|Thẻ lời chúc may mắn]]:</b> có câu “Học đâu nhớ đó, thi tới đâu đậu tới đó”, giá <b>[[gia:{THE}]]</b>."])}
 <p>Giá trên Shopee ghi nhận ngày [[ngay]].</p>
 <p><a class="btn" href="{BM}">Xem bookmark câu chữ vui</a></p>""",
   faq=[("Bookcard là gì?", "Bookcard là thẻ hoặc thiệp nhỏ đi cùng sách, thường có một câu nhắn. Từ này chưa có định nghĩa cố định, có nơi dùng để gọi thiệp gấp mở ra như cuốn sách."),
@@ -78,7 +78,7 @@ bai_postcard = dict(slug="postcard-viet-gi", img=DL, nut="Postcard viết gì", 
 <tr><td><b>10 x 15</b></td><td>10 x 15 cm</td><td>Bằng ảnh rửa 10 x 15, dễ tự in</td></tr>
 <tr><td><b>A5</b></td><td>14,8 x 21 cm</td><td>Viết dài hoặc treo trang trí</td></tr>
 <tr><td><b>Vuông</b></td><td>Tùy nơi in, hay gặp 14 x 14 cm</td><td>Trao tay, bày bàn</td></tr></tbody></table>
-<p>Postcard A6 bỏ vừa <a href="/bai-viet/bao-thu-a6-dung-giay-gi/">bao thư A6 cỡ 16 x 11 cm</a>. Trước khi mua bao, bạn nên đo lại tấm thiệp của mình.</p>
+<p>Postcard A6 và 10 x 15 cm bỏ vừa <a href="/bai-viet/bao-thu-a6-dung-giay-gi/">bao thư A6 cỡ 16 x 11 cm</a>. Trước khi mua bao, bạn nên đo lại tấm thiệp của mình.</p>
 <h2>Mặt sau postcard viết vào đâu?</h2>
 {HINH("mat-sau-postcard", "Sơ đồ mặt sau postcard: nửa trái viết lời nhắn, góc trên bên phải dán tem, nửa phải ghi tên và địa chỉ người nhận", 1000, 700)}
 <ol><li><b>Nửa trái:</b> lời nhắn, tên bạn và ngày viết.</li>
@@ -101,7 +101,7 @@ bai_postcard = dict(slug="postcard-viet-gi", img=DL, nut="Postcard viết gì", 
 <h2>Mẹo để postcard viết tay đẹp hơn</h2>
 {UL(["Viết nháp ra giấy khác, đếm dòng rồi mới chép vào.", "Thử bút lên góc nhỏ. Mặt giấy bóng dễ lem mực nước.", "Kẻ dòng mờ bằng bút chì, viết xong thì tẩy.", "Lỡ viết sai, vẽ một bông hoa đè lên. Người nhận sẽ thấy dễ thương.", "Chờ mực khô ít nhất vài phút rồi hãy cho vào bao."])}
 <h2>Postcard hình hoạt hình để viết tay</h2>
-<p>Buổi Trưa Hè có các mẫu postcard sau, đều đặt trên Shopee:</p>
+<p>Buổi Trưa Hè có các mẫu postcard sau, cỡ 10 x 15 cm, đều đặt trên Shopee:</p>
 {UL([f"[[sp:{DL}|Thiệp động lực]]: tranh rừng cây, chuyến xe, vườn hoa, giá <b>[[gia:{DL}]]</b>.", f"[[sp:{SN}|Thiệp sinh nhật]]: mẫu “Háp bi new tuổi” và “Happy Birthday”, giá <b>[[gia:{SN}]]</b>.", f"[[sp:{TY}|Thiệp tình yêu]]: bốn mẫu nửa thật nửa đùa, giá <b>[[gia:{TY}]]</b>.", f"[[sp:{BT}|Bao thư trắng A6]]: cỡ 16 x 11 cm, giá <b>[[gia:{BT}]]</b>."])}
 <p>Giá ghi nhận ngày [[ngay]]. Chưa biết chúc gì, bạn xem <a href="/bai-viet/viet-gi-trong-thiep/">lời chúc theo từng dịp</a>. Muốn gửi qua điện thoại, bạn <a href="/thiet-ke-thiep/">tự làm thiệp online</a> miễn phí.</p>""",
   faq=[("Postcard là gì?", "Postcard là bưu thiếp: tấm thiệp phẳng, một mặt in hình, một mặt để viết lời nhắn và địa chỉ, gửi qua bưu điện hoặc trao tay."),
