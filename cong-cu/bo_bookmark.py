@@ -69,7 +69,7 @@ BO_TY = dict(ab="images/thiep-valentine/", nhan="THIỆP VALENTINE ĐẶT TRƯ�
    ("Thiệp có kịp nhận trước Valentine không?", "Valentine 2027 là Chủ nhật 14/2, sau mùng Một Tết 8 ngày. Quanh Tết đơn vị vận chuyển thường chậm hơn, nên bạn nhắn đặt sớm và hỏi shop ngày giao dự kiến. Shop phục vụ xuyên Tết, bạn đặt trong những ngày Tết vẫn được."),
    ("Mẫu nào hợp để tỏ tình với crush?", "“Mình thích bạn” nói thẳng nhưng vẫn vui. Muốn nhẹ hơn thì chọn “Quay qua quay lại, vẫn về phía bạn”."),
    BO_BM["faq"][2], ("Bao lâu thì nhận được thiệp?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
-BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Phiếu quà", dv="phiếu", goi="phiếu quà", sp="58023336755", gia=12000, goi_gia={8: 75000, 4: 40000}, kt=(540, 860),
+BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Phiếu quà", dv="phiếu", goi="phiếu quà", sp="58023336755", gia=12000, goi_gia={8: 75000, 4: 40000}, kt=(550, 850),
   u="/danh-muc/phieu-qua/", ten="Phiếu quà tặng vui", h1="Phiếu quà tặng người yêu, bạn thân: 8 mẫu để dùng thật",
   title="Phiếu quà tặng người yêu, bạn thân, 8 mẫu",
   desc="8 phiếu quà vui: miễn giận, ngủ nướng, chở đi ăn, rửa chén, ôm thật lâu. Ghi tên, ký vào rồi đem tặng. Giá {gia}/phiếu, bộ 8 phiếu 75.000₫.",
