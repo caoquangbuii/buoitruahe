@@ -108,7 +108,7 @@ def muc_luc(s):
 
 def o_bo(b):
     w, h = b["kt"]
-    return f'{dau(b["nhan"], b["u"], "Chọn mẫu")}<div class="bo-bm{" ngang" if b.get("ngang") else " bon" if len(b["mau"]) in (4, 8) else ""}">' + "".join(f'<a href="{b["u"]}#{m}"><img src="/{b["ab"]}{m}.jpg" alt="{b["loai"]} {esc(t)}" width="{w}" height="{h}" loading="lazy"><b>{t}</b></a>' for m, t, *_ in b["mau"]) + "</div>"
+    return f'{dau(b["nhan"], b["u"], "Chọn mẫu")}<div class="bo-bm{" ngang" if b.get("ngang") else " bon" if len(b["mau"]) in (4, 8) else ""}{" sau" if b.get("ngang") and len(b["mau"]) == 6 else ""}">' + "".join(f'<a href="{b["u"]}#{m}"><img src="/{b["ab"]}{m}.jpg" alt="{b["loai"]} {esc(t)}" width="{w}" height="{h}" loading="lazy"><b>{t}</b></a>' for m, t, *_ in b["mau"]) + "</div>"
 
 def tu_khoa(k): return f'<div class="tu-khoa"><b>Từ khóa:</b><ul>{"".join(f"<li>{x}</li>" for x in k["tk"])}</ul></div>' if k.get("tk") else ""
 
