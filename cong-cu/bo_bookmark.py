@@ -104,7 +104,7 @@ BO_GIAY = dict(ab="images/thiep-giay-to-vui/", nhan="THIỆP GIẤY TỜ VUI", l
   xem=("/bai-viet/don-xin-lam-nguoi-yeu/", "6 mẫu đơn xin làm người yêu và cách viết", "có thêm 20 lý do để điền vào đơn"),
   mau=[
    ("don-xin-lam-nguoi-yeu", "Đơn xin làm người yêu", "Có chỗ điền “Kính gửi”, tên người làm đơn, ba ô lý do và con dấu “Xin duyệt” hình trái tim.", "Hợp để tỏ tình dịp Valentine mà không bị sến."),
-   ("hop-dong-ban-than", "Hợp đồng bạn thân", "Bốn điều khoản, trong đó có “Mượn đồ quên trả thì được, quên sinh nhật thì không”, cuối trang có chỗ lăn tay hai bên.", "Hợp tặng bạn thân dịp sinh nhật hoặc ra trường."),
+   ("hop-dong-ban-than", "Hợp đồng bạn thân", "Bốn điều khoản, trong đó có “Mượn đồ quên trả thì được, sinh nhật thì không”, cuối trang có chỗ lăn tay hai bên.", "Hợp tặng bạn thân dịp sinh nhật hoặc ra trường."),
    ("phieu-be-ngoan", "Phiếu bé ngoan cho người lớn", "Năm ô cho “bé” đã lớn: ngủ trước 12 giờ, uống đủ nước, tập thể dục, không bỏ bữa sáng. Cạnh bên là bông hoa đỏ.", "Hợp tặng người yêu, đồng nghiệp hoặc chính mình."),
    ("bien-ban-lam-hoa", "Biên bản làm hoà", "Chọn nguyên nhân giận nhau, kết luận sẵn: cả hai cùng đúng, giờ đi ăn thôi.", "Hợp gửi sau một trận giận nho nhỏ."),
   ],
