@@ -73,7 +73,7 @@ BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Ph
   u="/danh-muc/phieu-qua/", ten="Phiếu quà tặng vui", h1="Phiếu quà tặng người yêu, bạn thân: 8 mẫu để dùng thật",
   title="Phiếu quà tặng người yêu, bạn thân, 8 mẫu",
   desc="8 phiếu quà vui: miễn giận, ngủ nướng, chở đi ăn, rửa chén, ôm thật lâu. Ghi tên, ký vào rồi đem tặng. Giá {gia}/phiếu, bộ 8 phiếu 75.000₫.",
-  lead="Phiếu quà là tấm thẻ nhỏ ghi một điều bạn hứa làm cho người nhận. Bạn ghi tên, ký vào rồi đem tặng, khi nào cần người ấy đưa phiếu ra để “đòi”. Buổi Trưa Hè tự vẽ tám mẫu. Giá <b>{gia} mỗi phiếu</b>, <b>bộ 4 phiếu 40.000₫</b>, <b>bộ 8 phiếu 75.000₫</b>, được chọn mẫu tuỳ ý, trùng mẫu cũng được. Bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
+  lead="Phiếu quà là tấm thẻ nhỏ ghi một điều bạn hứa làm cho người nhận. Bạn ghi tên, ký vào rồi đem tặng, khi nào cần người ấy đưa phiếu ra để “đòi”. Buổi Trưa Hè tự vẽ tám mẫu, <b>in hai mặt</b>, mặt sau có hoa văn như lưng bài tây. Giá <b>{gia} mỗi phiếu</b>, <b>bộ 4 phiếu 40.000₫</b>, <b>bộ 8 phiếu 75.000₫</b>, được chọn mẫu tuỳ ý, trùng mẫu cũng được. Bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
   tk=["phiếu quà tặng người yêu", "coupon tình yêu", "phiếu miễn giận", "phiếu yêu thương", "quà Valentine tự ghi tên", "quà nhỏ cho bạn thân"],
   video=dict(id="eC7ip0_xiLs", dau="Xem video 8 phiếu quà", ten="8 phiếu quà tặng người yêu, bạn thân", mo="Video 25 giây giới thiệu 8 phiếu quà của Buổi Trưa Hè, từ phiếu miễn giận tới phiếu cầm remote, kèm giá lẻ và giá theo bộ.", ngay="2026-12-26T18:54:00+07:00", dai="PT25S"),
   xem=("/bai-viet/phieu-qua-tang-nguoi-yeu/", "40 ý tưởng phiếu quà tặng người yêu", "chia theo người nhận, có cả luật chơi để phiếu được dùng thật"),
@@ -88,7 +88,9 @@ BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Ph
    ("cam-remote", "Cầm remote cả buổi tối", "Chiếc remote đội vương miện ngồi cạnh hộp bắp rang. Xem gì cũng không được chê.", "Hợp với hai người hay giành nhau chọn phim."),
   ],
   buoc=BO_BM["buoc"],
-  faq=[("Phiếu quà dùng như thế nào?", "Bạn ghi tên người nhận và ký tên lên phiếu rồi đem tặng. Khi cần, người nhận đưa phiếu ra và bạn làm đúng điều ghi trên đó. Đây là lời hứa vui giữa hai người, không đổi được tiền hay hàng ở shop."),
+  lung=("mat-sau.jpg", "Mặt sau phiếu quà kiểu lưng bài tây: hạt đậu đội nón lá cầm trái tim, soi hai đầu, nền đỏ ô trám", "Mặt sau phiếu quà", "Cả tám mẫu dùng chung một mặt sau kiểu lưng bài tây: hạt đậu đội nón lá soi hai đầu, xoay chiều nào cũng như nhau. Úp phiếu xuống thì không biết là phiếu gì, nên bạn có thể xáo lên cho người nhận bốc thăm. Tên và chữ ký ghi ở mặt trước."),
+  faq=[("Phiếu quà in một mặt hay hai mặt?", "Hai mặt. Mặt trước ghi điều bạn hứa, có chỗ điền tên và ký. Mặt sau là hoa văn kiểu lưng bài tây, giống nhau ở cả tám mẫu."),
+   ("Phiếu quà dùng như thế nào?", "Bạn ghi tên người nhận và ký tên lên phiếu rồi đem tặng. Khi cần, người nhận đưa phiếu ra và bạn làm đúng điều ghi trên đó. Đây là lời hứa vui giữa hai người, không đổi được tiền hay hàng ở shop."),
    ("Bộ 4 phiếu, bộ 8 phiếu có được chọn mẫu không?", "Được. Bạn chọn mẫu nào cũng được, kể cả lấy trùng mẫu. Trang tự tính giá bộ: 4 phiếu 40.000₫, 8 phiếu 75.000₫."),
    BO_BM["faq"][0], BO_BM["faq"][2], ("Bao lâu thì nhận được phiếu?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
 
@@ -103,7 +105,7 @@ BO_GIAY = dict(ab="images/thiep-giay-to-vui/", nhan="THIỆP GIẤY TỜ VUI", l
   mau=[
    ("don-xin-lam-nguoi-yeu", "Đơn xin làm người yêu", "Có chỗ điền “Kính gửi”, tên người làm đơn, ba ô lý do và con dấu “Xin duyệt” hình trái tim.", "Hợp để tỏ tình dịp Valentine mà không bị sến."),
    ("hop-dong-ban-than", "Hợp đồng bạn thân", "Bốn điều khoản, trong đó có “Mượn đồ quên trả thì được, quên sinh nhật thì không”, cuối trang có chỗ lăn tay hai bên.", "Hợp tặng bạn thân dịp sinh nhật hoặc ra trường."),
-   ("phieu-be-ngoan", "Phiếu bé ngoan cho người lớn", "Năm ô cho “bé” đã lớn: ngủ trước 12 giờ, uống đủ nước, không bỏ bữa sáng. Cạnh bên là bông hoa đỏ.", "Hợp tặng người yêu, đồng nghiệp hoặc chính mình."),
+   ("phieu-be-ngoan", "Phiếu bé ngoan cho người lớn", "Năm ô cho “bé” đã lớn: ngủ trước 12 giờ, uống đủ nước, tập thể dục, không bỏ bữa sáng. Cạnh bên là bông hoa đỏ.", "Hợp tặng người yêu, đồng nghiệp hoặc chính mình."),
    ("bien-ban-lam-hoa", "Biên bản làm hoà", "Chọn nguyên nhân giận nhau, kết luận sẵn: cả hai cùng đúng, giờ đi ăn thôi.", "Hợp gửi sau một trận giận nho nhỏ."),
   ],
   buoc=BO_BM["buoc"],

@@ -94,7 +94,7 @@ bai_phieu = dict(slug="phieu-qua-tang-nguoi-yeu", img="58023336755", nut="Phiế
 <h2>40 ý tưởng phiếu quà để ghi</h2>
 {MUC(PHIEU)}
 <h2>Luật chơi để phiếu được dùng thật</h2>
-<p>Phiếu quà hay bị bỏ quên trong ngăn kéo. Ghi rõ vài luật nhỏ ở mặt sau là người nhận sẽ dám đòi.</p>
+<p>Phiếu quà hay bị bỏ quên trong ngăn kéo. Ghi rõ vài luật nhỏ vào một mẩu giấy kẹp kèm là người nhận sẽ dám đòi.</p>
 <ol><li><b>Mỗi phiếu dùng một lần.</b> Dùng xong thì gạch chéo hoặc bấm một lỗ.</li>
 <li><b>Có hạn vừa phải.</b> Ghi “dùng trước ngày …”, khoảng ba đến sáu tháng là hợp.</li>
 <li><b>Báo trước một chút.</b> Việc nặng như trông con hay lái xe thì báo trước một ngày.</li>
