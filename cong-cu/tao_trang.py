@@ -22,8 +22,9 @@ from noi_dung_thu_postcard import BAI_THU
 from noi_dung_dong_vien import BAI_DONG_VIEN
 from noi_dung_hot import BAI_HOT
 from noi_dung_ca_phe import BAI_CA_PHE
+from noi_dung_ban_than import BAI_BAN_THAN
 from bang_tin import BANG_TIN
-BAI_KHAC = BAI_KHAC + BAI_NHA_CUA + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET + BAI_VALENTINE + BAI_SINH_NHAT + BAI_GIAY_TO + BAI_THU + BAI_DONG_VIEN + BAI_HOT + BAI_CA_PHE
+BAI_KHAC = BAI_KHAC + BAI_NHA_CUA + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET + BAI_VALENTINE + BAI_SINH_NHAT + BAI_GIAY_TO + BAI_THU + BAI_DONG_VIEN + BAI_HOT + BAI_CA_PHE + BAI_BAN_THAN
 # Windows đôi khi khoá tệp vừa ghi (quét virus, lập chỉ mục) và báo lỗi: chờ rồi ghi lại, tối đa khoảng 6 giây
 def ghi(tep, chu):
     for lan in range(12):
@@ -313,7 +314,7 @@ def bai(k, than, f, ds):
     dong = f'<p class="ngay">Buổi Trưa Hè · Đăng <time datetime="{k["ngay"]}">{vn(k["ngay"])}</time> · Cập nhật <time datetime="{{{{SUA}}}}">{{{{SUA_VN}}}}</time></p>'
     khac = [o for o in MOI_NHAT if o["slug"] != k["slug"]][:4]
     if k.get("chum"):  # bài cùng chùm: lấy 5 bài kế tiếp, xoay vòng để bài nào cũng có đường vào
-        c = [o for o in BAI_KHAC if o.get("chum") == k["chum"]]; n = [o["slug"] for o in c].index(k["slug"]); khac = (c[n+1:] + c[:n])[:5]
+        c = [o for o in BAI_KHAC if o.get("chum") == k["chum"]]; n = [o["slug"] for o in c].index(k["slug"]); khac = c[n+1:] + c[:n]; khac = (khac + [o for o in MOI_NHAT if o not in c])[:5]
     page(u, tt + TEN, k["desc"], im, muc_luc(f'''<article class="text"><h1>{k["title"]}</h1><!--ngay--><p class="lead">{k["lead"]}</p>
 {than}
 {faq(f)}{tu_khoa(k)}<!--phu-->{bai_lq(khac)}</article>

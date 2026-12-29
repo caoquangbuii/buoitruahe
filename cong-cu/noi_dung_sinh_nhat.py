@@ -2,7 +2,7 @@
 SN = "43437497763"
 HINH = lambda t, alt, w, h: f'<img class="anh-rong" src="/images/sinh-nhat/{t}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy">'
 LOI = [
- ("Lời chúc sinh nhật bạn thân", "Bạn thân thì cứ viết như đang nói chuyện. Một câu đùa hai người cùng hiểu quý hơn câu chúc dài.", [
+ ("Lời chúc sinh nhật bạn thân", "Bạn thân thì cứ viết như đang nói chuyện. Một câu đùa hai người cùng hiểu quý hơn câu chúc dài. Cần cả tấm viết sẵn thì xem <a href=\"/bai-viet/thiep-sinh-nhat-viet-tay-cho-ban-than/\">16 mẫu thiệp sinh nhật viết tay cho bạn thân</a>.", [
   "Thêm một tuổi, thêm một năm mình được làm bạn với nhau. Sinh nhật vui nhé!",
   "Chúc bà tuổi mới có người thương, chưa có thì vẫn còn tui.",
   "Cảm ơn vì đã nghe tui than thở cả năm. Năm nay tới lượt bà kể, tui nghe.",
@@ -52,7 +52,7 @@ LOI = [
   "May this year be kind to you. (Mong năm nay dịu dàng với bạn.)"]),
 ]
 assert sum(len(x[2]) for x in LOI) == 40 and len({c for x in LOI for c in x[2]}) == 40
-BAI_SINH_NHAT = [dict(slug="thiep-sinh-nhat-de-thuong", ngay="2026-12-26", img=SN, nut="Cách viết thiệp sinh nhật", nho="images/sinh-nhat/thiep-sinh-nhat-de-thuong-nho.jpg",
+BAI_SINH_NHAT = [dict(slug="thiep-sinh-nhat-de-thuong", chum="sinh-nhat", ngay="2026-12-26", img=SN, nut="Cách viết thiệp sinh nhật", nho="images/sinh-nhat/thiep-sinh-nhat-de-thuong-nho.jpg",
   anh=("images/sinh-nhat/thiep-sinh-nhat-de-thuong.jpg", "Hai mẫu thiệp sinh nhật dễ thương: “Háp bi new tuổi” hình mèo nâu, thỏ hồng ôm bánh kem và “Happy Birthday” nền vàng", 1200, 630),
   tt="Cách viết thiệp sinh nhật dễ thương, 40 lời chúc",
   title="Cách viết thiệp sinh nhật dễ thương: 40 lời chúc ngắn gọn, hài hước theo người nhận",
