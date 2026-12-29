@@ -183,4 +183,22 @@ Mỗi nhà có nếp riêng, nhà bạn có bài ông bà truyền lại thì n�
 Nhà bạn cúng ngoài trời hay trong nhà trước? 👇
 
 #cunggiaothua #vankhangiaothua #tetdinhmui2027 #buoitruahe"""),
+dict(so=18, gio="2026-12-29T11:31", ten="Thẻ Cầu được ước thấy", anh="bai-18-cau-duoc-uoc-thay", link="https://www.facebook.com/buoitruahe.shop/posts/pfbid02RumASezMR9MVnpohacP86vG4HS9hukpt7rMEQJGEEUdGoBuRpYfVrrTqEdDQ3xJrl", da_hen=True, chu="""Thẻ "Cầu được ước thấy": nếu vũ trụ đã xem tin nhắn của bạn thì mặt sau thẻ có câu trả lời đây 🌼
+
+Bạn dê Bông nhắm mắt thổi bông bồ công anh. Lật ra sau thấy dòng chữ:
+"vũ trụ đã xem tin nhắn của bạn và đang soạn câu trả lời..."
+
+Thẻ chúc may mắn vẽ tay, hai mặt, hợp để tặng:
+🎂 Bạn thân sắp sinh nhật
+🎆 Người bạn muốn chúc đầu năm mới 2027
+📚 Đứa bạn đang ôn thi, đang chờ kết quả
+🍀 Chính mình, kẹp vào sách hoặc ốp điện thoại
+
+Giá 15.000₫ một thẻ, shop in trong vòng 12 giờ sau khi bạn chốt đơn và thanh toán.
+Xem đủ 7 mẫu: https://buoitruahe.shop/danh-muc/the-chuc-may-man-ve-tay/
+Muốn đặt thì nhắn tin cho fanpage Buổi Trưa Hè nha.
+
+Nếu được ước một điều cho năm 2027, bạn ước gì? Viết xuống đây, biết đâu vũ trụ đọc được 👇
+
+#cauduocuocthay #thechucmayman #theloichuc #quatangbanthan #buoitruahe"""),
 ]
