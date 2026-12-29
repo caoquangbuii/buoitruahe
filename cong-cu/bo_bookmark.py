@@ -114,10 +114,10 @@ BO_GIAY = dict(ab="images/thiep-giay-to-vui/", nhan="THIỆP GIẤY TỜ VUI", l
    BO_BM["faq"][0], BO_BM["faq"][2], ("Bao lâu thì nhận được thiệp?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
 
 BO_UOC = dict(ab="images/the-uoc-gi-co-do/", nhan="THẺ CHÚC MAY MẮN VẼ TAY", loai="Thẻ chúc may mắn", dv="thẻ", goi="thẻ chúc may mắn vẽ tay", sp="58023336755", kt=(1050, 824), ngang=True,
-  u="/danh-muc/the-chuc-may-man-ve-tay/", ten="Thẻ chúc may mắn vẽ tay", h1="Thẻ chúc may mắn vẽ tay: cầu được ước thấy, thi cử đỗ đạt, 6 mẫu 2 mặt",
+  u="/danh-muc/the-chuc-may-man-ve-tay/", ten="Thẻ chúc may mắn vẽ tay", h1="Thẻ chúc may mắn vẽ tay: cầu được ước thấy, thi cử đỗ đạt, 7 mẫu 2 mặt",
   title="Thẻ cầu được ước thấy, thi cử đỗ đạt",
-  desc="6 thẻ chúc may mắn 2 mặt vẽ tay: cầu được ước thấy, thi cử đỗ đạt, bình an vô sự, tiền vào ào ào. Giá {gia}/thẻ, nhắn fanpage để đặt.",
-  lead="Sáu thẻ chúc may mắn hai mặt do Buổi Trưa Hè tự vẽ tay: mặt trước là câu chúc ngắn như “Cầu được ước thấy”, “Thi cử đỗ đạt”, mặt sau là một lời nhắn vui. Trên thẻ có dê Bông, capybara Tắc đội trái quýt và Nhóc Trưa tóc chỏm. Mẫu bán theo hình thức <b>đặt trước</b>: bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Giá <b>{gia} mỗi thẻ</b>, bằng giá thẻ lời chúc đang bán của shop. Hình bên dưới là bản thiết kế hai mặt, màu in thật thường trầm hơn trên màn hình.",
+  desc="7 thẻ chúc may mắn 2 mặt vẽ tay: cầu được ước thấy, thi cử đỗ đạt, bình an vô sự, tiền vào ào ào. Giá {gia}/thẻ, nhắn fanpage để đặt.",
+  lead="Bảy thẻ chúc may mắn hai mặt do Buổi Trưa Hè tự vẽ tay: mặt trước là câu chúc ngắn như “Cầu được ước thấy”, “Thi cử đỗ đạt”, mặt sau là một lời nhắn vui. Trên thẻ có dê Bông, capybara Tắc đội trái quýt và Nhóc Trưa tóc chỏm. Mẫu bán theo hình thức <b>đặt trước</b>: bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Giá <b>{gia} mỗi thẻ</b>, bằng giá thẻ lời chúc đang bán của shop. Hình bên dưới là bản thiết kế hai mặt, màu in thật thường trầm hơn trên màn hình.",
   tk=["thẻ cầu được ước thấy", "thẻ thi cử đỗ đạt", "thẻ chúc may mắn", "thẻ lời chúc 2 mặt", "thẻ capybara", "thẻ chúc thi tốt", "thẻ bình an vô sự", "quà nhỏ tặng bạn thân"],
   xem=("/bai-viet/the-loi-chuc-de-thuong/", "cách chọn câu chúc theo người nhận", "có gợi ý lời nhắn viết kèm"),
   mau=[
@@ -127,6 +127,7 @@ BO_UOC = dict(ab="images/the-uoc-gi-co-do/", nhan="THẺ CHÚC MAY MẮN VẼ TA
    ("may-man-ngap-mat", "May mắn ngập mặt", "Nhóc Trưa ôm miếng dưa hấu to hơn cả người. Mặt sau ghi: “hên từ nhà hên ra ngõ, đi đâu cũng đỏ như dưa hấu.”", "Hợp tặng dịp Tết, đi phỏng vấn, bắt đầu việc mới."),
    ("binh-an-vo-su", "Bình an vô sự", "Ba bạn đắp chung chiếc mền bông, ngoài trời đang mưa. Mặt sau ghi: “ngoài kia bão tố, trong này có mền, có gối, có snack.”", "Hợp tặng người thân ở xa, hoặc bạn đang có chuyện mệt lòng."),
    ("tien-vao-ao-ao", "Tiền vào ào ào", "Nhóc Trưa cưỡi heo đất, xu rơi xung quanh. Mặt sau ghi: “chúc bạn giàu tới mức mua đồ khỏi cần nhìn giá.”", "Hợp tặng khai trương, đầu năm, hoặc bạn mới đi làm."),
+   ("di-ca-phe-mot-minh", "Đi cà phê một mình", "Tắc ôm ly cà phê trong quán đêm mưa, mặt tỉnh bơ. Mặt sau là “Hoá đơn bàn 1”: mở laptop cho có 2 tiếng, hóng bàn bên miễn phí, tổng 1 mình mà vui!", "Hợp tặng bạn mê cà phê, hay đi một mình, hoặc kẹp sách mang ra quán."),
   ],
   buoc=BO_BM["buoc"],
   faq=[("Thẻ in một mặt hay hai mặt?", "Hai mặt. Mặt trước là câu chúc và hình nhân vật, mặt sau là lời nhắn vui. Hình trên trang để mặt trước bên trái, mặt sau bên phải."),
