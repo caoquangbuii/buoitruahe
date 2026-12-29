@@ -163,7 +163,8 @@ bai_khen = dict(slug="giay-khen-vui", img=GK, nut="Giấy khen vui", **CHUM,
 <p>[[sp:{GK}|Thiệp giấy khen, giấy chứng nhận vui]] của shop có bốn mẫu như trong ảnh, trên thiệp in tên Meow trenmay, giá <b>[[gia:{GK}]]</b> ghi nhận trên Shopee ngày [[ngay]]:</p>
 {UL(["<b>Tình yêu,</b> viền hồng: phong “Người yêu số 1 thế giới”. Lời in sẵn xưng “anh”, nên hợp khi bạn trai tặng bạn gái.", "<b>Thêm tuổi mới,</b> viền vàng: tặng sinh nhật.", "<b>Tốt nghiệp,</b> viền xanh dương: tặng tân cử nhân.", "<b>Bạn giỏi,</b> viền xanh lá: tặng người đã luôn nỗ lực."])}
 <p><a class="btn" href="{MUA}" target="_blank" rel="noopener">Xem thiệp giấy khen trên Shopee</a></p>
-<p>Bạn gái muốn tặng bạn trai thì xem mẫu “Giấy chứng nhận tình yêu” xưng “em” trong nhóm [[sp:{TY}|thiệp tình yêu]]. Muốn khen người lớn kiểu mẫu giáo, shop có <a href="{DON}#phieu-be-ngoan">phiếu bé ngoan cho người lớn</a> giá 22.000₫, đặt qua fanpage.</p>""",
+<p>Bạn gái muốn tặng bạn trai thì xem mẫu “Giấy chứng nhận tình yêu” xưng “em” trong nhóm [[sp:{TY}|thiệp tình yêu]]. Muốn khen người lớn kiểu mẫu giáo, shop có <a href="{DON}#phieu-be-ngoan">phiếu bé ngoan cho người lớn</a> giá 22.000₫, đặt qua fanpage.</p>
+<p>Người nhận mê sách thì kẹp thêm một <a href="/bai-viet/bookcard-vui/">bookcard có câu vui</a>, hoặc thẻ kể chuyện <a href="/bai-viet/di-ca-phe-mot-minh/">đi cà phê một mình</a>.</p>""",
   faq=[("Giấy khen vui ghi những gì?", "Ghi bốn phần: tên danh hiệu, tên người nhận, một thành tích cụ thể và người ký. Có thể thêm dòng phần thưởng cho vui."),
    ("Giấy khen người yêu viết gì cho hài hước?", "Khen một thói quen có thật. Ví dụ: “Danh hiệu: Người yêu số 1, chưa có đối thủ. Thành tích: nghe kể chuyện công ty mỗi tối mà chưa ngủ gật lần nào.”"),
    ("Giấy khen vui có giá trị như giấy khen thật không?", "Không. Đây là thiệp để tặng cho vui. Khi tự làm, bạn đừng dùng quốc huy, con dấu hay tên cơ quan thật."),

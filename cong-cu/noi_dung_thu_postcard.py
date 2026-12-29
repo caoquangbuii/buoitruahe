@@ -17,7 +17,7 @@ bai_bookcard = dict(slug="bookcard-vui", img=BMN, nut="Bookcard vui", **CHUM,
   **anh("bookcard-vui", "Bookcard vui và bookmark hình hoạt hình của Buổi Trưa Hè để kẹp vào sách"),
   tt="Bookcard vui: 45 câu ngắn ghi lên thẻ kẹp sách",
   title="Bookcard vui là gì? 45 câu hài hước để ghi lên thẻ kẹp sách, thiệp tặng sách",
-  desc="Bookcard vui là gì, khác bookmark và postcard thế nào? 45 câu ngắn hài hước để ghi lên thẻ kẹp sách, lời đề tặng sách và cách tự làm bookcard trong 5 bước.",
+  desc="Bookcard vui là gì, khác bookmark và postcard thế nào? 45 câu hài hước cho thẻ kẹp sách, 10 lời đề tặng sách ngắn và cách tự làm trong 5 bước.",
   lead="Bookcard vui là tấm thẻ hoặc thiệp nhỏ có câu chữ hài hước, dùng để kẹp vào sách hay tặng kèm một cuốn sách. Từ này chưa có định nghĩa cố định: có người gọi thẻ kẹp sách là bookcard, có người dùng cho thiệp gấp mở ra như cuốn sách. Dưới đây là cách phân biệt, 45 câu vui để chép và cách tự làm một tấm.",
   tk=["bookcard vui", "bookcard là gì", "thẻ kẹp sách", "mẫu thẻ kẹp sách", "làm thẻ kẹp sách", "bookmark câu nói vui", "lời đề tặng sách hay", "lời nhắn khi tặng sách"],
   than=f"""<h2>Bookcard, bookmark, postcard khác nhau thế nào?</h2>
@@ -40,12 +40,24 @@ bai_bookcard = dict(slug="bookcard-vui", img=BMN, nut="Bookcard vui", **CHUM,
  ("Câu tặng người yêu, tặng crush", "Dễ thương, không quá sến.", ["Lật tới đây thì nhớ tới mình nha.", "Trang nào cũng được, miễn đọc cùng nhau.", "Mình kẹp ở đây một chút thương.", "Chương sau có hai đứa mình.", "Đọc xong nhớ trả lời tin nhắn."]),
  ("Câu động viên nhẹ nhàng", "Tặng người đang mệt.", ["Dừng ở đây cũng được, mai mở lại.", "Trang khó rồi cũng qua.", "Từ từ, sách không chạy đâu.", "Một trang mỗi ngày vẫn là đi tới.", "Nghỉ mắt đi, hôm nay đủ rồi.", "Trang mới, không cần giống trang cũ."]),
 ])}
+<h2>Thẻ kẹp sách vui: chọn dạng nào?</h2>
+<p>Thẻ kẹp sách vui là thẻ đánh dấu trang có thêm một câu đùa. Có bốn dạng dễ làm:</p>
+<table class="xuong"><thead><tr><th>Dạng thẻ</th><th>Hợp với</th><th>Câu gợi ý</th></tr></thead><tbody>
+<tr><td><b>Thanh dài</b></td><td>Sách đọc hằng ngày</td><td>“Dừng ở đây vì cái gối gọi.”</td></tr>
+<tr><td><b>Kẹp góc trang</b></td><td>Sách mỏng, truyện</td><td>“Còn một chương. Một chương thôi.”</td></tr>
+<tr><td><b>Thẻ chữ nhật nhỏ</b></td><td>Tặng kèm sách</td><td>“Đọc đi rồi kể lại cho tui nghe.”</td></tr>
+<tr><td><b>Thẻ hai mặt</b></td><td>Người thích đọc cả thẻ</td><td>Mặt trước một hình, mặt sau một chuyện ngắn</td></tr></tbody></table>
+<p>Muốn xem một thẻ hai mặt có chuyện để đọc, bạn ghé <a href="/bai-viet/di-ca-phe-mot-minh/">chuyện chú capybara Tắc đi cà phê một mình</a>.</p>
 <h2>Lời đề tặng sách viết sao cho hay?</h2>
 <p>Viết ở trang trắng đầu sách, hoặc viết lên bookcard để người nhận giữ được cả hai. Một lời đề tặng đủ ý có bốn phần:</p>
 <ol><li><b>Tên người nhận,</b> theo cách bạn vẫn gọi.</li><li><b>Vì sao chọn cuốn này,</b> một câu.</li><li><b>Một lời nhắn vui</b> hoặc một lời chúc.</li><li><b>Tên bạn và ngày tặng.</b></li></ol>
 {MAU("Mẫu tặng bạn thân", "Ngắn, giọng đùa.", ["Gửi …,", "Thấy cuốn này là nhớ tới bạn, vì nhân vật chính cũng hay đi trễ.", "Đọc xong kể lại cho tui nghe nha, tui chưa đọc.", "…, ngày …"])}
 {MAU("Mẫu tặng thầy cô, đồng nghiệp", "Lịch sự, vẫn gần gũi.", ["Kính tặng thầy/cô …,", "Em chọn cuốn này vì nhớ những buổi thầy/cô kể chuyện cuối giờ.", "Chúc thầy/cô có những buổi chiều thong thả để đọc.", "Học trò của thầy/cô, …"])}
 {MAU("Mẫu tặng em nhỏ", "Câu ngắn để bé tự đọc được.", ["Tặng … cuốn sách này.", "Mỗi tối con đọc một trang, trang nào vui thì đọc hai lần.", "Thương con, …"])}
+{MAU("Mẫu tặng người yêu", "Nói vì sao cuốn này làm bạn nhớ tới họ.", ["Tặng …,", "Anh/em chưa đọc cuốn này. Mình đọc chung nha, mỗi tối một chương.", "Ai ngủ quên trước thì mai pha cà phê.", "Thương, …"])}
+<h3>10 lời đề tặng sách ngắn, chỉ một câu</h3>
+<p>Dùng khi trang đầu ít chỗ, hoặc khi bạn không biết viết dài.</p>
+{UL(["Tặng bạn, người nói thích đọc sách từ năm ngoái.", "Cuốn này hợp với bạn hơn với kệ sách của tui.", "Đọc chậm thôi, tui không đòi lại.", "Gửi bạn vài trăm trang bình yên.", "Tặng em cuốn sách, tặng kèm người kể chuyện.", "Để dành cho một chiều mưa không ai rủ đi đâu.", "Mong bạn gặp được một trang viết đúng cho mình.", "Sách này không có câu trả lời, nhưng có bạn đồng hành.", "Con đọc xong thì kể lại cho ba mẹ nghe nha.", "Tặng bạn. Lần sau tới lượt bạn tặng tui."])}
 <h2>Cách tự làm bookcard vui trong 5 bước</h2>
 <ol><li><b>Cắt giấy:</b> giấy bìa dày, khoảng 5 x 15 cm cho dạng thanh, hoặc 7 x 10 cm cho dạng thẻ. Đây là cỡ gợi ý, bạn chỉnh theo cuốn sách.</li>
 <li><b>Bo bốn góc</b> để thẻ không quăn và không cấn trang.</li>
@@ -57,6 +69,7 @@ bai_bookcard = dict(slug="bookcard-vui", img=BMN, nut="Bookcard vui", **CHUM,
 <p>Buổi Trưa Hè chưa bán sản phẩm nào tên là “bookcard”. Những món dưới đây dùng được như bookcard:</p>
 {UL([f"<b>[[sp:{BMN}|Bookmark nhựa cứng]]:</b> “Học đi đôi với hành”, “Bạn ơi cố lên”, “Keep going”, cỡ 5 x 14 cm, giá <b>[[gia:{BMN}]]</b> trên Shopee.", f'<b><a href="{BM}">Bookmark Trưa Hè</a>:</b> “Đọc tới đây thì ngủ trưa”, “Từ từ rồi cũng tới trang cuối”, “Đọc lẹ kẻo tan”. Mẫu shop tự vẽ, đặt qua fanpage.', '<b><a href="/bai-viet/di-ca-phe-mot-minh/">Bookcard “Đi cà phê một mình”</a>:</b> thẻ vẽ tay hai mặt kể chuyện chú capybara Tắc, mặt sau là tờ hoá đơn hài.', f'<b><a href="{TC}">Thẻ lời chúc Trưa Hè</a>:</b> sáu thẻ nhỏ có câu chúc vui, kẹp vào sách khi tặng.', f"<b>[[sp:{THE}|Thẻ lời chúc may mắn]]:</b> có câu “Học đâu nhớ đó, thi tới đâu đậu tới đó”, giá <b>[[gia:{THE}]]</b>."])}
 <p>Giá trên Shopee ghi nhận ngày [[ngay]].</p>
+<p>Muốn tặng kèm một món gây cười khác, bạn xem <a href="/bai-viet/giay-khen-vui/">30 danh hiệu giấy khen vui</a>.</p>
 <p><a class="btn" href="{BM}">Xem bookmark câu chữ vui</a></p>""",
   faq=[("Bookcard là gì?", "Bookcard là thẻ hoặc thiệp nhỏ đi cùng sách, thường có một câu nhắn. Từ này chưa có định nghĩa cố định, có nơi dùng để gọi thiệp gấp mở ra như cuốn sách."),
    ("Bookcard khác bookmark ở chỗ nào?", "Bookmark dùng để đánh dấu trang đang đọc. Bookcard thiên về lời nhắn khi tặng sách. Một chiếc bookmark có chữ vui dùng được cho cả hai việc."),
@@ -67,11 +80,11 @@ bai_bookcard = dict(slug="bookcard-vui", img=BMN, nut="Bookcard vui", **CHUM,
 # ---------- 2. Postcard ----------
 bai_postcard = dict(slug="postcard-viet-gi", img=DL, nut="Postcard viết gì", **CHUM,
   **anh("postcard-viet-gi", "Postcard hình hoạt hình đang bán tại Buổi Trưa Hè, dùng để viết tay"),
-  tt="Postcard là gì, viết gì? Kích thước và 20 mẫu ngắn",
-  title="Postcard là gì? Kích thước, cách viết và 20 mẫu postcard ngắn gọn",
-  desc="Postcard là gì, kích thước bao nhiêu, viết vào đâu, dán tem chỗ nào? Kèm 20 mẫu viết postcard ngắn cho bạn bè, gia đình, người yêu, có câu tiếng Anh.",
+  tt="Postcard là gì, viết gì? 28 mẫu, có tiếng Anh",
+  title="Postcard là gì? Kích thước, cách viết và 28 mẫu ngắn, có mẫu tiếng Anh kèm dịch",
+  desc="Postcard là gì, kích thước bao nhiêu, viết vào đâu, dán tem chỗ nào? Kèm 20 mẫu postcard ngắn và 8 mẫu tiếng Anh có dịch.",
   lead="Postcard, tiếng Việt gọi là bưu thiếp, là tấm thiệp phẳng không gấp: một mặt in hình, một mặt để viết. Cỡ hay gặp là A6, tức 10,5 x 14,8 cm. Vì chỗ viết nhỏ, một tấm postcard chỉ cần ba đến năm câu: gọi tên, kể một chuyện, chúc một điều và ký tên.",
-  tk=["postcard là gì", "postcard viết gì", "viết postcard", "kích thước postcard", "postcard a6", "postcard viết tay", "viết postcard bằng tiếng anh", "bưu thiếp"],
+  tk=["postcard là gì", "postcard viết gì", "viết postcard", "kích thước postcard", "postcard a6", "postcard viết tay", "viết postcard bằng tiếng anh", "mẫu postcard tiếng anh", "bưu thiếp"],
   than=f"""<h2>Kích thước postcard bao nhiêu?</h2>
 <table class="xuong"><thead><tr><th>Cỡ</th><th>Kích thước</th><th>Hợp với</th></tr></thead><tbody>
 <tr><td><b>A6</b></td><td>10,5 x 14,8 cm</td><td>Phổ biến nhất, viết 3 đến 5 câu</td></tr>
@@ -96,18 +109,34 @@ bai_postcard = dict(slug="postcard-viet-gi", img=DL, nut="Postcard viết gì", 
  ("Gửi người yêu", "Một chi tiết thật hơn mười câu ngọt.", ["Chỗ này có hai cái ghế, anh ngồi một cái, còn một cái chừa em.", "Em mua tấm này vì màu trời giống hôm mình gặp nhau.", "Còn … ngày nữa là về. Em đếm rồi."]),
  ("Gửi bạn đang buồn, đang ôn thi", "Đừng khuyên nhiều. Cho họ biết có người nhớ.", ["Không cần trả lời đâu. Tui chỉ muốn bạn biết có người đang nghĩ tới bạn.", "Dán tấm này lên bàn học nha. Mệt thì nhìn, nhìn xong thì nghỉ.", "Thi xong mình đi ăn. Đậu hay không cũng đi."]),
  ("Gửi thầy cô, đồng nghiệp", "Cảm ơn một việc cụ thể.", ["Em cảm ơn cô vì đã đọc kỹ bài của em và ghi lại từng chỗ sai.", "Cảm ơn anh chị đã chỉ việc cho em những ngày đầu. Em nhớ hết.", "Chúc thầy một năm mới khoẻ, học trò bớt nói chuyện."]),
- ("Viết postcard bằng tiếng Anh", "Câu ngắn, dễ viết, gửi bạn nước ngoài được.", ["Hello from Vietnam! The coffee is strong and the people are kind. (Chào từ Việt Nam! Cà phê đậm và người ở đây tử tế.)", "I saw this card and thought of you. (Thấy tấm thiệp này là mình nhớ tới bạn.)", "Greetings from Ho Chi Minh City. It is hot, noisy and wonderful. (Gửi lời chào từ TP. Hồ Chí Minh. Nóng, ồn và tuyệt vời.)", "Wish you were here. See you soon! (Ước gì bạn ở đây. Hẹn sớm gặp!)"]),
+ ("Câu tiếng Anh ngắn cho postcard", "Mỗi câu một dòng, dễ viết, gửi bạn nước ngoài được.", ["Hello from Vietnam! The coffee is strong and the people are kind. (Chào từ Việt Nam! Cà phê đậm và người ở đây tử tế.)", "I saw this card and thought of you. (Thấy tấm thiệp này là mình nhớ tới bạn.)", "Greetings from Ho Chi Minh City. It is hot, noisy and wonderful. (Gửi lời chào từ TP. Hồ Chí Minh. Nóng, ồn và tuyệt vời.)", "Wish you were here. See you soon! (Ước gì bạn ở đây. Hẹn sớm gặp!)"]),
 ])}
+<h2>8 mẫu viết postcard bằng tiếng Anh, có dịch</h2>
+<p>Postcard tiếng Anh cũng có bốn phần: lời chào, một điều đang thấy, một lời chúc, tên bạn. Mỗi mẫu dưới đây vừa một tấm A6. Chỗ có dấu ba chấm là chỗ bạn điền.</p>
+{MAU("Mẫu 1: gửi bạn khi đi chơi", "Kể một thứ đang thấy là đủ.", ["Hi …,", "Greetings from Da Lat! It is cold, foggy and full of flowers.", "I ate too much and walked too little. You would love it here.", "See you soon, …", "<i>Chào …, gửi lời chào từ Đà Lạt! Ở đây lạnh, nhiều sương và đầy hoa. Mình ăn thì nhiều mà đi bộ thì ít. Bạn sẽ thích chỗ này. Hẹn sớm gặp, …</i>"])}
+{MAU("Mẫu 2: giới thiệu Việt Nam với bạn nước ngoài", "Hợp để gửi bạn qua thư, bạn trao đổi postcard.", ["Hello …,", "My name is … and I live in Vietnam.", "In my city, people drink iced coffee on tiny plastic chairs.", "What do people drink in your city?", "Best wishes, …", "<i>Chào …, mình tên là … và mình sống ở Việt Nam. Ở thành phố mình, mọi người uống cà phê đá trên những chiếc ghế nhựa bé xíu. Ở chỗ bạn, mọi người uống gì? Thân mến, …</i>"])}
+{MAU("Mẫu 3: gửi bạn thân ở xa", "Ngắn, thật, hơi lầy.", ["Dear …,", "I miss you more than I miss sleep, and you know how much I love sleep.", "Come home soon. Your chair is still empty.", "Love, …", "<i>… thân, mình nhớ bạn hơn cả nhớ giấc ngủ, mà bạn biết mình mê ngủ cỡ nào rồi. Về sớm nha. Ghế của bạn vẫn để trống. Thương, …</i>"])}
+{MAU("Mẫu 4: chúc mừng sinh nhật", "Gửi trước vài ngày để kịp tới nơi.", ["Happy birthday, …!", "May your cake be big and your worries be small.", "Save me a slice.", "Your friend, …", "<i>Chúc mừng sinh nhật …! Chúc bạn bánh thì to, lo thì nhỏ. Để dành mình một miếng nha. Bạn của bạn, …</i>"])}
+{MAU("Mẫu 5: cảm ơn thầy cô", "Lịch sự, nhắc một việc cụ thể.", ["Dear Ms. … / Mr. …,", "Thank you for your patience and your kind words.", "I still remember your lesson about …", "Sincerely, …", "<i>Kính gửi cô …/thầy …, em cảm ơn vì sự kiên nhẫn và những lời tử tế của cô/thầy. Em vẫn nhớ bài học về … Trân trọng, …</i>"])}
+{MAU("Mẫu 6: gửi người yêu", "Một câu nói thật là đủ.", ["My dear …,", "This place is beautiful, but the seat next to me is empty.", "Next time, we go together.", "Yours, …", "<i>… thương, chỗ này đẹp lắm, mà ghế bên cạnh lại trống. Lần sau mình đi chung nha. Của em/anh, …</i>"])}
+{MAU("Mẫu 7: động viên bạn đang mệt", "Không cần khuyên gì nhiều.", ["Hey …,", "You do not have to reply. I just want you to know that I am thinking of you.", "Take your time. I am here.", "…", "<i>… ơi, bạn không cần trả lời đâu. Mình chỉ muốn bạn biết là mình đang nghĩ tới bạn. Cứ từ từ. Có mình ở đây.</i>"])}
+{MAU("Mẫu 8: chúc Tết Nguyên đán", "Gửi bạn nước ngoài chưa biết Tết là gì.", ["Dear …,", "Happy Lunar New Year! In Vietnam we call it Tet.", "It means family, sticky rice cakes and lucky money.", "Wishing you health and happiness, …", "<i>… thân, chúc mừng năm mới âm lịch! Ở Việt Nam tụi mình gọi là Tết. Tết là gia đình, bánh chưng và tiền lì xì. Chúc bạn sức khỏe và niềm vui, …</i>"])}
+<h3>Câu mở đầu và câu kết tiếng Anh hay dùng</h3>
+<table class="xuong"><thead><tr><th>Dùng khi</th><th>Mở đầu</th><th>Kết</th></tr></thead><tbody>
+<tr><td><b>Bạn bè</b></td><td>Hi …, / Hey …,</td><td>See you soon, / Your friend,</td></tr>
+<tr><td><b>Gia đình, người yêu</b></td><td>Dear …, / My dear …,</td><td>Love, / Yours,</td></tr>
+<tr><td><b>Thầy cô, người mới quen</b></td><td>Dear Ms. …, / Dear Mr. …,</td><td>Best wishes, / Sincerely,</td></tr></tbody></table>
 <h2>Mẹo để postcard viết tay đẹp hơn</h2>
 {UL(["Viết nháp ra giấy khác, đếm dòng rồi mới chép vào.", "Thử bút lên góc nhỏ. Mặt giấy bóng dễ lem mực nước.", "Kẻ dòng mờ bằng bút chì, viết xong thì tẩy.", "Lỡ viết sai, vẽ một bông hoa đè lên. Người nhận sẽ thấy dễ thương.", "Chờ mực khô ít nhất vài phút rồi hãy cho vào bao."])}
 <h2>Postcard hình hoạt hình để viết tay</h2>
 <p>Buổi Trưa Hè có các mẫu postcard sau, cỡ 10 x 15 cm, đều đặt trên Shopee:</p>
 {UL([f"[[sp:{DL}|Thiệp động lực]]: tranh rừng cây, chuyến xe, vườn hoa, giá <b>[[gia:{DL}]]</b>.", f"[[sp:{SN}|Thiệp sinh nhật]]: mẫu “Háp bi new tuổi” và “Happy Birthday”, giá <b>[[gia:{SN}]]</b>.", f"[[sp:{TY}|Thiệp tình yêu]]: bốn mẫu nửa thật nửa đùa, giá <b>[[gia:{TY}]]</b>.", f"[[sp:{BT}|Bao thư trắng A6]]: cỡ 16 x 11 cm, giá <b>[[gia:{BT}]]</b>."])}
-<p>Giá ghi nhận ngày [[ngay]]. Chưa biết chúc gì, bạn xem <a href="/bai-viet/viet-gi-trong-thiep/">lời chúc theo từng dịp</a>. Muốn gửi qua điện thoại, bạn <a href="/thiet-ke-thiep/">tự làm thiệp online</a> miễn phí.</p>""",
+<p>Giá ghi nhận ngày [[ngay]]. Chưa biết chúc gì, bạn xem <a href="/bai-viet/viet-gi-trong-thiep/">lời chúc theo từng dịp</a>. Muốn viết câu đùa để kẹp vào sách, bạn xem <a href="/bai-viet/bookcard-vui/">câu ghi lên bookcard vui</a>. Muốn gửi qua điện thoại, bạn <a href="/thiet-ke-thiep/">tự làm thiệp online</a> miễn phí.</p>""",
   faq=[("Postcard là gì?", "Postcard là bưu thiếp: tấm thiệp phẳng, một mặt in hình, một mặt để viết lời nhắn và địa chỉ, gửi qua bưu điện hoặc trao tay."),
    ("Postcard trong album Kpop là gì?", "Là tấm hình khổ lớn hơn photocard, in ảnh nhóm hoặc thành viên và tặng kèm album. Nó thường được giữ làm kỷ niệm hơn là gửi đi."),
    ("Kích thước postcard tiêu chuẩn là bao nhiêu?", "Hay gặp nhất là A6, 10,5 x 14,8 cm, và cỡ gần bằng là 10 x 15 cm."),
    ("Postcard viết mấy câu là vừa?", "Ba đến năm câu ngắn với cỡ A6. Muốn viết dài hơn thì viết thư tay rồi kẹp postcard vào cùng bao."),
+   ("Viết postcard bằng tiếng Anh bắt đầu thế nào?", "Với bạn bè, mở đầu bằng “Hi” hoặc “Hey” và tên. Với thầy cô, dùng “Dear Ms.” hoặc “Dear Mr.” và họ. Sau đó kể một điều đang thấy, chúc một câu rồi ký tên."),
    ("Gửi postcard có cần bao thư không?", "Không bắt buộc. Bỏ vào bao thì lời nhắn kín đáo hơn và tấm thiệp ít trầy.")])
 
 # ---------- 3. Thư tay ----------
