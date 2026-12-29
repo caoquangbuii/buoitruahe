@@ -127,7 +127,7 @@ Quà gì vừa vui vừa không bị cất tủ? Một tờ phiếu bạn ghi t�
 🍽️ Rửa chén thay người cầm
 👂 Nghe kể lể, không khuyên
 🤗 Ôm thật lâu, không cần lý do
-🧊 Khao trà đá, ngồi tới khuya
+🧋 Khao trà sữa, ngồi tới khuya
 🎬 Cầm remote cả buổi tối
 
 Giá: 12.000₫ một phiếu, bộ 4 phiếu 40.000₫, bộ 8 phiếu 75.000₫, được tự chọn mẫu.

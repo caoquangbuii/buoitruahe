@@ -74,7 +74,7 @@ bai_don = dict(slug="don-xin-lam-nguoi-yeu", img=GK, nut="Đơn xin làm ngườ
 PHIEU = [
  ("Phiếu cho người yêu", "Chọn việc người ấy thật sự muốn, đừng chọn việc bạn thích.", ["Miễn giận một lần", "Ôm thật lâu, không hỏi lý do", "Chở đi ăn, người chở tự nghĩ quán", "Một buổi tối không ai cầm điện thoại", "Nắm tay suốt đoạn đường về", "Chọn phim, người kia không được chê", "Một tin nhắn dài bằng tay, không sao chép", "Đón tan làm vào ngày mưa", "Chụp ảnh cho tới khi ưng", "Được khóc mà không phải giải thích"]),
  ("Phiếu cho vợ, cho chồng", "Việc nhà là món quà được dùng nhiều nhất.", ["Rửa chén thay một bữa", "Ngủ nướng tới trưa Chủ nhật", "Trông con trọn một buổi chiều", "Một bữa sáng mang tới giường", "Đấm lưng mười lăm phút", "Đi chợ thay, mua đúng danh sách", "Một buổi cà phê với bạn, không ai gọi hỏi", "Lau nhà cả tuần", "Được cằn nhằn năm phút, người kia chỉ gật", "Về ngoại hoặc về nội, người kia lái xe"]),
- ("Phiếu cho bạn thân", "Phiếu vui, dễ đòi, dễ trả.", ["Khao trà đá, ngồi tới khuya", "Nghe kể lể, không khuyên", "Đi mua đồ cùng, không than mỏi chân", "Giữ kín một bí mật", "Chở ra bến xe lúc sáng sớm", "Cho mượn áo mặc một lần", "Đi ăn cưới cùng cho đỡ lẻ", "Một lần được trả lời “ừ” thay lời xin lỗi", "Đọc giúp tin nhắn trước khi gửi crush", "Dọn phòng cùng một buổi"]),
+ ("Phiếu cho bạn thân", "Phiếu vui, dễ đòi, dễ trả.", ["Khao trà sữa, ngồi tới khuya", "Nghe kể lể, không khuyên", "Đi mua đồ cùng, không than mỏi chân", "Giữ kín một bí mật", "Chở ra bến xe lúc sáng sớm", "Cho mượn áo mặc một lần", "Đi ăn cưới cùng cho đỡ lẻ", "Một lần được trả lời “ừ” thay lời xin lỗi", "Đọc giúp tin nhắn trước khi gửi crush", "Dọn phòng cùng một buổi"]),
  ("Phiếu cho ba mẹ, anh chị em", "Trẻ nhỏ tự vẽ phiếu tặng ba mẹ cũng rất hợp.", ["Rửa chén ba ngày liền", "Dạy lại cách dùng điện thoại, không gắt", "Chở đi khám, đi chùa, đi thăm bà con", "Nấu một bữa cơm trọn vẹn", "Gọi điện về mỗi tối trong một tuần", "Tưới cây thay cả tuần", "Nhường em chọn kênh", "Làm bài tập trước khi được nhắc", "Một buổi xem lại ảnh cũ cùng nhau", "Bóp vai trong lúc xem thời sự"]),
 ]
 assert sum(len(x[2]) for x in PHIEU) == 40 and len({c for x in PHIEU for c in x[2]}) == 40
@@ -90,7 +90,7 @@ bai_phieu = dict(slug="phieu-qua-tang-nguoi-yeu", img="58023336755", nut="Phiế
 <tr><td>Người yêu mới quen</td><td>1 đến 2 phiếu</td><td>Chở đi ăn</td></tr>
 <tr><td>Yêu lâu, hay giận</td><td>4 phiếu</td><td>Miễn giận, Ôm thật lâu</td></tr>
 <tr><td>Vợ, chồng</td><td>4 đến 8 phiếu</td><td>Rửa chén, Ngủ nướng</td></tr>
-<tr><td>Bạn thân</td><td>1 đến 2 phiếu</td><td>Khao trà đá, Nghe kể lể</td></tr></tbody></table>
+<tr><td>Bạn thân</td><td>1 đến 2 phiếu</td><td>Khao trà sữa, Nghe kể lể</td></tr></tbody></table>
 <h2>40 ý tưởng phiếu quà để ghi</h2>
 {MUC(PHIEU)}
 <h2>Luật chơi để phiếu được dùng thật</h2>
