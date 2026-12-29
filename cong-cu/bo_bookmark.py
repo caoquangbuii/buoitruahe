@@ -84,7 +84,7 @@ BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Ph
    ("rua-chen", "Rửa chén thay người cầm", "Chồng dĩa cười tươi giữa bọt xà phòng. Tính luôn cả cái chảo.", "Hợp tặng vợ, chồng, ba mẹ, bạn cùng phòng."),
    ("nghe-ke-le", "Nghe kể lể, không khuyên", "Hộp khăn giấy biết hỏi “rồi sao nữa?”. Chỉ gật đầu, đưa khăn giấy.", "Hợp tặng bạn thân đang có chuyện buồn."),
    ("om-that-lau", "Ôm thật lâu, không cần lý do", "Hai hạt đậu ôm nhau. Ít nhất 20 giây, cấm buông.", "Hợp tặng người yêu, hoặc con tặng ba mẹ."),
-   ("khao-tra-sua", "Khao trà sữa, ngồi tới khuya", "Ly trà sữa trân châu cười tươi, ghế nhựa và bịch bánh tráng trộn. Khao trà sữa thì phải kèm bịch bánh tráng.", "Hợp tặng hội bạn, đồng nghiệp thân."),
+   ("khao-tra-sua", "Khao trà sữa, ngồi tới khuya", "Ly trà sữa trân châu cười tươi, ghế nhựa xanh. Kèm bịch bánh tráng trộn Việt Nam.", "Hợp tặng hội bạn, đồng nghiệp thân."),
    ("cam-remote", "Cầm remote cả buổi tối", "Chiếc remote đội vương miện ngồi cạnh hộp bắp rang. Xem gì cũng không được chê.", "Hợp với hai người hay giành nhau chọn phim."),
   ],
   buoc=BO_BM["buoc"],
