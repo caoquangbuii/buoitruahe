@@ -96,9 +96,9 @@ BO_GIAY = dict(ab="images/thiep-giay-to-vui/", nhan="THIỆP GIẤY TỜ VUI", l
   u="/danh-muc/thiep-giay-to-vui/", ten="Thiệp giấy tờ vui", h1="Đơn xin làm người yêu, phiếu bé ngoan: 4 thiệp giấy tờ vui",
   title="Đơn xin làm người yêu, phiếu bé ngoan",
   desc="4 thiệp giấy tờ vui: đơn xin làm người yêu, hợp đồng bạn thân, phiếu bé ngoan, biên bản làm hoà. Mặt sau có dòng kẻ để viết tay. Giá {gia}/thiệp.",
-  lead="Thiệp giấy tờ vui là tấm thiệp làm giống một tờ đơn: có chỗ điền tên, ô để đánh dấu và chỗ ký. Buổi Trưa Hè tự viết và vẽ bốn mẫu: đơn xin làm người yêu, hợp đồng bạn thân, phiếu bé ngoan cho người lớn và biên bản làm hoà. Mặt trước là tờ đơn, <b>mặt sau có 9 dòng kẻ</b> để bạn viết tay thêm. Giá <b>{gia} mỗi thiệp</b>. Bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
+  lead="Thiệp giấy tờ vui là tấm thiệp làm giống một tờ đơn: có chỗ điền tên, ô để đánh dấu và chỗ ký. Buổi Trưa Hè tự viết và vẽ bốn mẫu: đơn xin làm người yêu, hợp đồng bạn thân, phiếu bé ngoan cho người lớn và biên bản làm hoà. Mặt trước là tờ đơn, <b>mặt sau có 8 dòng kẻ</b> để bạn viết tay thêm. Giá <b>{gia} mỗi thiệp</b>. Bạn chọn mẫu, nhắn tin fanpage để đặt, shop in trong vòng 12 giờ kể từ khi bạn chốt đơn và thanh toán, rồi giao cho đơn vị vận chuyển. Hình bên dưới là bản thiết kế, màu in thật có thể hơi khác.",
   tk=["đơn xin làm người yêu", "đơn xin làm người yêu dễ thương", "phiếu bé ngoan cho người yêu", "phiếu bé ngoan cho người lớn", "hợp đồng bạn thân", "biên bản làm hoà", "thiệp tỏ tình"],
-  sau={"don-xin-lam-nguoi-yeu": "Lý do viết thêm:", "hop-dong-ban-than": "Điều khoản bổ sung:", "phieu-be-ngoan": "Lời khen thêm cho bé:", "bien-ban-lam-hoa": "Lời xin lỗi thật lòng:"},
+  sau=("don-xin-lam-nguoi-yeu", "hop-dong-ban-than", "phieu-be-ngoan", "bien-ban-lam-hoa"),
   xem=("/bai-viet/don-xin-lam-nguoi-yeu/", "6 mẫu đơn xin làm người yêu và cách viết", "có thêm 20 lý do để điền vào đơn"),
   mau=[
    ("don-xin-lam-nguoi-yeu", "Đơn xin làm người yêu", "Có chỗ điền “Kính gửi”, tên người làm đơn, ba ô lý do và con dấu “Xin duyệt” hình trái tim.", "Hợp để tỏ tình dịp Valentine mà không bị sến."),
@@ -108,7 +108,7 @@ BO_GIAY = dict(ab="images/thiep-giay-to-vui/", nhan="THIỆP GIẤY TỜ VUI", l
   ],
   buoc=BO_BM["buoc"],
   faq=[("Đơn xin làm người yêu ghi những gì?", "Mẫu của Buổi Trưa Hè có: tên người nhận, tên người làm đơn, câu xin được làm người yêu, ba ô lý do (thấy bạn là vui, ăn gì cũng muốn chừa bạn một nửa, lý do khác tự ghi), lời hứa trả lời tin nhắn trong ngày và chỗ ký tên."),
-   ("Mặt sau thiệp có chỗ viết tay không?", "Có. Mặt sau có 9 dòng kẻ và một câu mở đầu hợp với từng thiệp: “Lý do viết thêm”, “Điều khoản bổ sung”, “Lời khen thêm cho bé”, “Lời xin lỗi thật lòng”. Bạn viết lời nhắn riêng vào đó."),
+   ("Mặt sau thiệp có chỗ viết tay không?", "Có. Mặt sau có 8 dòng kẻ để trống, bạn viết lời nhắn riêng bằng tay vào đó. Góc dưới có hình nhỏ cùng bộ với mặt trước."),
    ("Thiệp này có giá trị như giấy tờ thật không?", "Không. Đây là thiệp để tặng cho vui, không phải giấy tờ hành chính hay hợp đồng có hiệu lực."),
    ("Nên viết bằng bút gì?", "Bạn dùng bút bi hoặc bút gel nét nhỏ vì chỗ điền hẹp. Viết thử ở góc mặt sau trước."),
    BO_BM["faq"][0], BO_BM["faq"][2], ("Bao lâu thì nhận được thiệp?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
