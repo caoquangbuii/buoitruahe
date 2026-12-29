@@ -4,7 +4,7 @@ import datetime, json, os
 THE, BMN, BT, DL, KH = "58023336755", "51173408055", "52423270379", "49973297873", "51923217267"
 A = "images/hot/"
 RA = lambda ngay: bool(os.environ.get("XEM_HET")) or datetime.date.today().isoformat() >= ngay
-NG = {"vision-board-2027": "2026-12-29", "boc-tham-dau-nam": "2026-12-29", "thu-gui-ban-than-1-nam-sau": "2027-01-01"}
+NG = {"vision-board-2027": "2026-12-29", "boc-tham-dau-nam": "2026-12-29", "thu-gui-ban-than-1-nam-sau": "2026-12-29"}
 NOI = lambda slug, chu: f'<a href="/bai-viet/{slug}/">{chu}</a>' if RA(NG[slug]) else chu
 HINH = lambda t, alt, w, h: f'<img class="anh-rong" src="/{A}{t}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy">'
 UL = lambda ds: "<ul>" + "".join(f"<li>{x}</li>" for x in ds) + "</ul>"
