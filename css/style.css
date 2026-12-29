@@ -234,3 +234,4 @@ body:not(.is-home) .cats{height:auto;max-height:420px}
 .bao-tet{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:8px;background:#fff0d2;color:#8f2f16}.bao-tet a{color:inherit;text-decoration:underline}
 .text blockquote{margin:12px 0 22px;padding:16px 20px;border:2px dashed #f0a9bb;border-radius:14px;background:#fff8f3;line-height:1.75}
 @media(min-width:801px){.bo-bm.ngang.sau{grid-template-columns:repeat(3,1fr)}}
+.bo-bm.to .mat-sau{margin-top:14px}
