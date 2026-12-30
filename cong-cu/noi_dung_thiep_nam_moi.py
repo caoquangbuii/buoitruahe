@@ -1,6 +1,7 @@
 """Bài "Cách làm thiệp chúc mừng năm mới", chỉ lên web từ ngày 31/12/2026 (biến `ngay`, xem RA trong noi_dung_hot.py). Xem thử trước: đặt XEM_HET=1.
 Hình: ../images/nam-moi-2027/ (vẽ từ ../../thiet-ke-nam-moi-2027/). Trang /thiet-ke-thiep/nam-moi/ lo từ khóa "thiệp online", bài này lo "cách làm, tự làm, đơn giản, giấy A4"."""
 from noi_dung_hot import UL, OL, RA
+from khung import NHAN_TIN
 BAO, THE = "52423270379", "58023336755"
 A = "images/nam-moi-2027/"
 CAU = [
@@ -48,13 +49,20 @@ bai = dict(slug="cach-lam-thiep-chuc-mung-nam-moi", chum="thu-postcard", ngay="2
 <p>Viết theo ba ý: gọi tên người nhận, nhắc một chuyện trong năm cũ, chúc một điều nhỏ cho năm mới. Các câu dưới đây do Buổi Trưa Hè tự viết, bạn đổi xưng hô cho hợp.</p>
 {MUC}
 <p>Cần thêm câu theo từng người nhận, bạn xem <a href="/bai-viet/loi-chuc-nam-moi-2027/">30 lời chúc năm mới 2027</a>.</p>
+<p><b>Cầm bút mà vẫn bí chữ?</b> Bạn <a href="{NHAN_TIN}" target="_blank" rel="noopener">nhắn fanpage Buổi Trưa Hè</a>, kể shop nghe bạn tặng ai, shop gợi ý câu viết cho hợp.</p>
 <h2>Viết thiệp chúc mừng năm mới bằng tiếng Anh</h2>
 {UL(["Happy New Year 2027! (Chúc mừng năm mới 2027!)", "Wishing you a happy and healthy New Year. (Chúc bạn một năm mới vui và khỏe.)", "Thank you for a wonderful year. (Cảm ơn bạn vì một năm thật đẹp.)", "Here’s to new adventures together! (Cùng nhau đi thêm nhiều chuyến mới nha!)"])}
 <p>Viết “New Year” thì nhớ viết hoa chữ N và chữ Y.</p>
 <h2>Không kịp làm thiệp giấy thì sao?</h2>
 {UL(["<b>Làm thiệp trên điện thoại:</b> mở <a href=\"/thiet-ke-thiep/nam-moi/\">trang làm thiệp năm mới online</a>, chọn mẫu, ghi tên rồi gửi link. Miễn phí, không cần đăng nhập.", "<b>Chụp tấm thiệp giấy gửi trước:</b> tối giao thừa gửi ảnh, hôm sau trao thiệp thật.", f"<b>Dùng món có sẵn:</b> [[sp:{THE}|thẻ lời chúc may mắn]] giá <b>[[gia:{THE}]]</b>, [[sp:{BAO}|bao thư trắng A6]] giá <b>[[gia:{BAO}]]</b> trên Shopee."])}
 <p>Giá ghi nhận ngày [[ngay]].</p>
-<p><a class="btn" href="/thiet-ke-thiep/nam-moi/">Làm thiệp năm mới online</a></p>""",
+<p><a class="btn" href="/thiet-ke-thiep/nam-moi/">Làm thiệp năm mới online</a></p>
+<h2>Chưa biết chọn thẻ nào để tặng năm mới?</h2>
+<p>Có người bạn cả năm nghe bạn than, có người mẹ tối nào cũng chờ cơm. Một tấm thẻ nhỏ ghi đúng tên họ là đủ để họ biết bạn nhớ. Bạn chỉ cần nói tặng ai, shop gợi ý mẫu cùng câu viết.</p>
+<p>Chép một câu dưới đây gửi shop là được:</p>
+{UL(["“Shop ơi, mình muốn tặng bạn thân, gợi ý giúp mình 1 mẫu thẻ nha.”", "“Shop ơi, mình tặng ba mẹ dịp năm mới, nên viết câu gì ạ?”", "“Shop ơi, mình cần thẻ kèm bao thư, còn mẫu nào vui vui không?”"])}
+<p>Cần quà gấp thì nhớ nói ngày bạn định tặng, để shop xem có kịp giao không.</p>
+<p><a class="btn" href="{NHAN_TIN}" target="_blank" rel="noopener">Nhắn shop chọn thẻ giúp mình</a></p>""",
   faq=[("Làm thiệp chúc mừng năm mới bằng giấy A4 thế nào?", "Cắt đôi tờ A4 thành 2 tờ A5, gấp đôi mỗi tờ thành thiệp khổ A6, vẽ mặt trước rồi viết lời chúc bên trong. Một tờ A4 làm được 2 tấm."),
    ("Thiệp chúc mừng năm mới kích thước bao nhiêu?", "Khổ dễ dùng là A6, tức 10,5 x 14,8 cm khi gấp lại, bỏ vừa bao thư A6. Muốn thiệp to hơn thì gấp đôi cả tờ A4, được khổ A5 là 14,8 x 21 cm."),
    ("Vẽ gì trên thiệp chúc mừng năm mới 2027?", "Vẽ pháo hoa, số 2027 thật to, hoặc con vật đội nón tiệc. Nếu tặng dịp Tết Nguyên đán thì thêm con dê, vì năm 2027 là năm Đinh Mùi."),
