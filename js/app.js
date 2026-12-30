@@ -49,6 +49,8 @@
   document.addEventListener("click", e => { if (!e.target.closest("#cats, #burger, #catToggle")) menu(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
 
+  document.querySelectorAll("[data-het]").forEach((x) => { if (Date.now() >= Date.parse(x.dataset.het + "T00:00+07:00")) x.remove(); }); // thông báo theo dịp, tự ẩn khi hết hạn
+
   /* Băng chuyền trang chủ */
   const box = $(".slider");
   if (box) {
@@ -87,5 +89,4 @@
     const sx = $("#sort"), goc = [...the]; sx.closest("label").hidden = false;
     sx.onchange = () => ds.append(...(sx.value ? [...goc].sort((a, b) => (sx.value === "up" ? 1 : -1) * (a.dataset.gia - b.dataset.gia)) : goc));
   }
-  document.querySelectorAll("[data-het]").forEach((x) => { if (Date.now() >= Date.parse(x.dataset.het + "T00:00+07:00")) x.remove(); }); // thông báo theo dịp, tự ẩn khi hết hạn
 })();
