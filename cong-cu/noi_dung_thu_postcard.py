@@ -27,6 +27,7 @@ bai_bookcard = dict(slug="bookcard-vui", img=BMN, nut="Bookcard vui", **CHUM,
 <tr><td><b>Postcard</b></td><td>Tấm thiệp phẳng, một mặt hình, một mặt viết</td><td>Gửi bưu điện hoặc trao tay</td></tr>
 <tr><td><b>Thiệp pop-up</b></td><td>Thiệp gấp, mở ra hình nổi lên</td><td>Sinh nhật, dịp lớn</td></tr></tbody></table>
 <p>Nói gọn: <b>bookmark để đánh dấu, postcard để gửi, bookcard để kẹp vào sách kèm một câu nhắn</b>. Một chiếc bookmark có chữ vui cũng làm bookcard được.</p>
+<p>Bạn cần viết thiệp gấp mở ra như cuốn sách? Xem <a href="/bai-viet/cach-viet-thiep-bookcard/">cách viết thiệp bookcard theo 4 mặt, có 12 mẫu</a>.</p>
 <h2>45 câu vui để ghi lên bookcard</h2>
 {HINH("bon-the-vui", "Bốn ví dụ bookcard vui: Đang đọc dở xin đừng kể trước, Ngủ quên ở trang này, Sách mượn nhớ trả, Đọc thêm một trang rồi ngủ", 1000, 640)}
 <p>Hình trên là ví dụ. Các câu do Buổi Trưa Hè tự viết, bạn chép thoải mái. Thẻ nhỏ nên chọn câu dưới mười hai chữ cho dễ đọc.</p>
