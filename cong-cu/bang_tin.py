@@ -201,4 +201,13 @@ Muốn đặt thì nhắn tin cho fanpage Buổi Trưa Hè nha.
 Nếu được ước một điều cho năm 2027, bạn ước gì? Viết xuống đây, biết đâu vũ trụ đọc được 👇
 
 #cauduocuocthay #thechucmayman #theloichuc #quatangbanthan #buoitruahe"""),
+dict(so=19, gio="2027-01-01T08:00", ten="Chúc mừng năm mới 2027", anh="bai-19-chuc-mung-nam-moi", da_hen=True, chu="""Chúc mừng năm mới 2027! 🎉
+
+Chúc bạn năm nay ăn ngon như Cam, ngủ kỹ như Dê Bông, vui như Mực mỗi lần nghe mở cửa.
+
+Tag một người bạn muốn chúc đầu tiên nha 👇
+
+Muốn gửi thiệp cho cả nhà, bạn tự làm miễn phí tại: https://buoitruahe.shop/thiet-ke-thiep/nam-moi/
+
+#chucmungnammoi2027 #thiepnammoi #buoitruahe"""),
 ]
