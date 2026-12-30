@@ -26,8 +26,9 @@ from noi_dung_ban_than import BAI_BAN_THAN
 from noi_dung_thi_tot import BAI_THI_TOT
 from noi_dung_thiep_nam_moi import BAI_THIEP_NAM_MOI
 from noi_dung_viet_bookcard import BAI_VIET_BOOKCARD
+from noi_dung_thang_1 import BAI_THANG_1
 from bang_tin import BANG_TIN
-BAI_KHAC = BAI_KHAC + BAI_NHA_CUA + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET + BAI_VALENTINE + BAI_SINH_NHAT + BAI_GIAY_TO + BAI_THU + BAI_DONG_VIEN + BAI_HOT + BAI_CA_PHE + BAI_BAN_THAN + BAI_THI_TOT + BAI_THIEP_NAM_MOI + BAI_VIET_BOOKCARD
+BAI_KHAC = BAI_KHAC + BAI_NHA_CUA + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET + BAI_VALENTINE + BAI_SINH_NHAT + BAI_GIAY_TO + BAI_THU + BAI_DONG_VIEN + BAI_HOT + BAI_CA_PHE + BAI_BAN_THAN + BAI_THI_TOT + BAI_THIEP_NAM_MOI + BAI_VIET_BOOKCARD + BAI_THANG_1
 # Windows đôi khi khoá tệp vừa ghi (quét virus, lập chỉ mục) và báo lỗi: chờ rồi ghi lại, tối đa khoảng 6 giây
 def ghi(tep, chu):
     for lan in range(12):
