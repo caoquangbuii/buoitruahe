@@ -13,7 +13,7 @@ Buổi Trưa Hè mới vẽ 6 thẻ lời chúc, mỗi thẻ một câu cho đú
 🐸 Mưa nào rồi cũng tạnh
 🔋 Sạc đầy pin, mai chiến tiếp
 
-15.000₫ một thẻ, nhận đặt trước. Shop in trong vòng 12 giờ sau khi bạn thanh toán trên Shopee.
+15.000₫ một thẻ, nhận đặt trước. Bạn nhắn fanpage để đặt, shop báo ngày gửi khi chốt đơn.
 Chọn mẫu tại: https://buoitruahe.shop/danh-muc/the-loi-chuc-trua-he/
 
 Bạn hợp câu nào nhất? 👇"""),
@@ -30,7 +30,7 @@ dict(so=1, gio="2026-12-26T19:30", ten="3 bookmark Trưa Hè", anh="bai-01-bookm
 🐌 Từ từ rồi cũng tới trang cuối
 🍉 Đọc lẹ kẻo tan
 
-Ba mẫu bookmark này do Buổi Trưa Hè tự vẽ, 15.000₫ một chiếc, nhận đặt trước. Shop in trong vòng 12 giờ sau khi bạn thanh toán trên Shopee.
+Ba mẫu bookmark này do Buổi Trưa Hè tự vẽ, 15.000₫ một chiếc, nhận đặt trước. Bạn nhắn fanpage để đặt, shop báo ngày gửi khi chốt đơn.
 Chọn mẫu tại: https://buoitruahe.shop/danh-muc/bookmark-trua-he/
 
 Mình đoán nhiều người chọn con trâu 😴 Còn bạn?"""),
@@ -194,7 +194,7 @@ Thẻ chúc may mắn vẽ tay, hai mặt, hợp để tặng:
 📚 Đứa bạn đang ôn thi, đang chờ kết quả
 🍀 Chính mình, kẹp vào sách hoặc ốp điện thoại
 
-Giá 15.000₫ một thẻ, shop in trong vòng 12 giờ sau khi bạn chốt đơn và thanh toán.
+Giá 15.000₫ một thẻ, shop báo ngày gửi khi bạn chốt đơn.
 Xem đủ 7 mẫu: https://buoitruahe.shop/danh-muc/the-chuc-may-man-ve-tay/
 Muốn đặt thì nhắn tin cho fanpage Buổi Trưa Hè nha.
 

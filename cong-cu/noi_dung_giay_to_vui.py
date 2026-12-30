@@ -61,7 +61,7 @@ bai_don = dict(slug="don-xin-lam-nguoi-yeu", img=GK, nut="Đơn xin làm ngườ
 <h2>Thiệp đơn xin làm người yêu in sẵn</h2>
 <img class="anh-rong" src="/images/thiep-giay-to-vui/don-xin-lam-nguoi-yeu.jpg" alt="Thiệp đơn xin làm người yêu in sẵn, có ba ô lý do để đánh dấu và hạt đậu đội nón lá cầm trái tim" width="1000" height="709" loading="lazy">
 <p>Ngại chữ xấu hoặc muốn người ấy giữ lại lâu, bạn chọn <a href="{DON}#don-xin-lam-nguoi-yeu">thiệp đơn xin làm người yêu</a> do Buổi Trưa Hè tự vẽ, giá <b>22.000₫</b>. Thiệp có sẵn dòng “Kính gửi”, ba ô lý do và con dấu “Xin duyệt”, bạn chỉ điền tên và ký. Hình là bản thiết kế, màu in thật có thể hơi khác.</p>
-<p>Cùng bộ còn có <a href="{DON}#bien-ban-lam-hoa">biên bản làm hoà</a>, <a href="{DON}#hop-dong-ban-than">hợp đồng bạn thân</a> và <a href="{DON}#phieu-be-ngoan">phiếu bé ngoan cho người lớn</a>. Bạn nhắn fanpage để đặt, shop in trong vòng 12 giờ sau khi bạn chốt đơn và thanh toán.</p>
+<p>Cùng bộ còn có <a href="{DON}#bien-ban-lam-hoa">biên bản làm hoà</a>, <a href="{DON}#hop-dong-ban-than">hợp đồng bạn thân</a> và <a href="{DON}#phieu-be-ngoan">phiếu bé ngoan cho người lớn</a>. Bạn nhắn fanpage để đặt, shop in theo đơn và báo ngày gửi khi bạn chốt đơn.</p>
 <p><a class="btn" href="{DON}">Chọn thiệp và đặt trước</a></p>""",
   faq=[("Đơn xin làm người yêu viết như thế nào?", "Viết theo năm phần: kính gửi, tên người làm đơn, lý do, lời hứa và ký tên. Nên có ít nhất một lý do thật, chỉ riêng người ấy mới có."),
    ("Đơn xin làm người yêu ngắn gọn nhất là gì?", "Ví dụ: “Kính gửi …, mình tên là …, làm đơn này xin được đi cạnh bạn lâu hơn một chút. Lý do: hôm nào gặp bạn, hôm đó tự nhiên vui.”"),
@@ -109,7 +109,7 @@ bai_phieu = dict(slug="phieu-qua-tang-nguoi-yeu", img="58023336755", nut="Phiế
 <p>Thích làm đồ giấy, bạn xem thêm <a href="/bai-viet/do-handmade-de-lam/">các món handmade dễ làm</a>.</p>
 <h2>8 mẫu phiếu quà in sẵn của Buổi Trưa Hè</h2>
 <div class="bo-bm">{"".join(f'<a href="{PH}#{m}"><img src="/{BO_PHIEU["ab"]}{m}.jpg" alt="Phiếu quà {t}, thiết kế của Buổi Trưa Hè" width="540" height="860" loading="lazy"><b>{t}</b></a>' for m, t, *_ in BO_PHIEU["mau"])}</div>
-<p>Shop tự vẽ tám mẫu, có sẵn chỗ ghi tên và ký. Giá <b>12.000₫ mỗi phiếu</b>, <b>bộ 4 phiếu 40.000₫</b>, <b>bộ 8 phiếu 75.000₫</b>, chọn mẫu tuỳ ý. Hình là bản thiết kế, màu in thật có thể hơi khác. Bạn nhắn fanpage để đặt, shop in trong vòng 12 giờ sau khi bạn chốt đơn và thanh toán.</p>
+<p>Shop tự vẽ tám mẫu, có sẵn chỗ ghi tên và ký. Giá <b>12.000₫ mỗi phiếu</b>, <b>bộ 4 phiếu 40.000₫</b>, <b>bộ 8 phiếu 75.000₫</b>, chọn mẫu tuỳ ý. Hình là bản thiết kế, màu in thật có thể hơi khác. Bạn nhắn fanpage để đặt, shop in theo đơn và báo ngày gửi khi bạn chốt đơn.</p>
 <p><a class="btn" href="{PH}">Chọn phiếu và đặt trước</a></p>
 <h2>Tặng phiếu quà vào dịp nào, tặng kèm gì?</h2>
 {UL(['<b>Valentine, Chủ nhật 14/2/2027:</b> kẹp phiếu trong <a href="/bai-viet/thiep-valentine-viet-gi/">thiệp Valentine</a>.', '<b>Sinh nhật:</b> tặng số phiếu tuỳ ý, kèm <a href="/bai-viet/thiep-sinh-nhat-de-thuong/">thiệp sinh nhật viết tay</a>.', f'<b>Tỏ tình:</b> đưa phiếu “Chở đi ăn” cùng <a href="/bai-viet/don-xin-lam-nguoi-yeu/">đơn xin làm người yêu</a>.', f'<b>Sau một trận giận:</b> phiếu “Miễn giận” đi với <a href="{DON}#bien-ban-lam-hoa">biên bản làm hoà</a>.'])}""",

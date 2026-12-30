@@ -74,7 +74,7 @@ RIENG_TU = dict(h1="Quyền riêng tư", title="Quyền riêng tư trên buoitru
 <li>Tên và lời chúc nằm trong chính đường link, ở phần sau dấu #. Trình duyệt không gửi phần này tới máy chủ, nên shop không đọc được.</li>
 <li>Ai có link thì đọc được thiệp. Bạn đừng ghi mật khẩu, số tài khoản hay thông tin nhạy cảm vào lời chúc.</li>
 <li>Bản đang làm dở được lưu trong trình duyệt trên máy bạn. Xoá dữ liệu trang trong trình duyệt là bản này mất.</li></ul>
-<h2>Khi bạn mua hàng</h2><p>Đặt hàng, thanh toán và địa chỉ giao hàng đều nằm trên Shopee, theo chính sách riêng của Shopee. Trang này không nhận các thông tin đó.</p>
+<h2>Khi bạn mua hàng</h2><p>Món có sẵn thì đặt hàng, thanh toán và địa chỉ giao hàng nằm trên Shopee, theo chính sách riêng của Shopee. Mẫu đặt trước thì bạn trao đổi với shop qua tin nhắn fanpage trên Messenger. Trang này không nhận các thông tin đó.</p>
 <h2>Khi shop đếm lượt xem</h2><p>Từ ngày 26/12/2026, trang dùng Cloudflare Web Analytics để đếm lượt xem.</p><ul>
 <li>Shop xem được số liệu gộp: số lượt xem, trang được xem, trang giới thiệu khách tới, quốc gia, loại thiết bị, trình duyệt và tốc độ tải trang.</li>
 <li>Công cụ này không đặt cookie. Shop không biết bạn là ai.</li>

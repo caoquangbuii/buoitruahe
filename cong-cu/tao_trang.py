@@ -50,6 +50,8 @@ BY = {p["id"]: p for p in P}
 CAT = [dict(id=a, ten=html.escape(b), banner=[html.escape(c), html.escape(d)], art=e) for a, b, c, d, e in re.findall(r'\{ id: "([\w-]+)", name: "([^"]+)", banner: \["([^"]+)", "([^"]+)"\], art: "(\w+)" \}', js)]
 trong = lambda c: [p for p in P if p["cat"] == c["id"]]
 CO, SAP = [c for c in CAT if trong(c)], [c for c in CAT if not trong(c)]
+SAP_HIEN = []  # 30/12/2026 anh duyệt ẩn danh mục chưa có hàng. Muốn hiện lại: SAP_HIEN = SAP, và bỏ trang đó khỏi AN_GOOGLE
+AN_GOOGLE = {"/bai-viet/thong-tac-bon-rua-bat/", "/danh-muc/handmade/"}  # vẫn mở được bằng đường dẫn, nhưng noindex, không vào sitemap và llms.txt
 assert sum(len(trong(c)) for c in CO) == len(P)
 
 vnd = lambda n: f"{n:,}".replace(",", ".") + "₫"
@@ -69,7 +71,7 @@ def dien(s):
 dienf = lambda f: [(q, dien(a)) for q, a in f]
 
 DS_MAU_SO = len(re.findall(r"\bm\('([\w-]+)', '([^']+)', '(\w+)'", (R/"thiet-ke-thiep/js/du-lieu.js").read_text("utf-8")))
-NHOM = [(c["ten"], cat_url(c), [(p["short"], url(p)) for p in trong(c)] if len(trong(c)) > 1 else []) for c in CO] + ([(b["nhan"], b["u"], []) for b in BO_DS] + [("DANH MỤC SẮP CÓ", SPM + "#sap-co", [(DS_SAP_CO[c["id"]]["ten"], cat_url(c)) for c in SAP if c["id"] in DS_SAP_CO])] if SAP else [])
+NHOM = [(c["ten"], cat_url(c), [(p["short"], url(p)) for p in trong(c)] if len(trong(c)) > 1 else []) for c in CO] + ([(b["nhan"], b["u"], []) for b in BO_DS]) + ([("DANH MỤC SẮP CÓ", SPM + "#sap-co", [(DS_SAP_CO[c["id"]]["ten"], cat_url(c)) for c in SAP_HIEN if c["id"] in DS_SAP_CO])] if SAP_HIEN else [])
 LIEN_HE = [f"{t}: " + (f'<a href="tel:+84{re.sub(r"[^0-9]", "", g(k, js))[1:]}"><b>{esc(g(k, js))}</b></a>' if k == "phone" else esc(g(k, js))) for t, k in (("Địa chỉ", "address"), ("Điện thoại", "phone"), ("Zalo", "zalo"), ("Email", "email")) if g(k, js)]
 BAI_VIET = [dict(slug=BAI["slug"], title=BAI["title"], desc=BAI["desc"], ngay="2026-12-25", nut="Viết gì trong thiệp", img=P[0]["id"])] + BAI_KHAC
 MOI_NHAT = sorted(reversed(BAI_VIET), key=lambda k: k["ngay"], reverse=True)
@@ -158,7 +160,7 @@ def page(path, title, desc, img, body, data=(), typ="website", them="", home=Fal
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-{f'<meta name="keywords" content="{esc(", ".join(tk))}">' + chr(10) if tk else ""}<meta name="robots" content="{"noindex" if path == "/404.html" else "index, follow, max-image-preview:large, max-snippet:-1"}">
+{f'<meta name="keywords" content="{esc(", ".join(tk))}">' + chr(10) if tk else ""}<meta name="robots" content="{"noindex" if path == "/404.html" else "noindex, follow" if path in AN_GOOGLE else "index, follow, max-image-preview:large, max-snippet:-1"}">
 {'<meta name="msvalidate.01" content="B9B020619F0AFE08196ACEF528B5D510">' + chr(10) if home else ""}{f'<link rel="canonical" href="{U}{path}">' + chr(10) if path != "/404.html" else ""}<meta property="og:type" content="{typ}">
 <meta property="og:site_name" content="Buổi Trưa Hè">
 <meta property="og:locale" content="vi_VN">
@@ -186,7 +188,7 @@ def page(path, title, desc, img, body, data=(), typ="website", them="", home=Fal
     assert "[[" not in out and "{{" not in out, path
     f = R/path.strip("/"); f = f if path.endswith(".html") else f/"index.html"
     f.parent.mkdir(parents=True, exist_ok=True); ghi(f, out)
-    if path != "/404.html": urls.append((path, img, txt(title).replace(" | Buổi Trưa Hè", ""), desc))
+    if path != "/404.html" and path not in AN_GOOGLE: urls.append((path, img, txt(title).replace(" | Buổi Trưa Hè", ""), desc))
 TEN = " | Buổi Trưa Hè"
 
 # ---------- Trang chủ ----------
@@ -227,7 +229,7 @@ page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", 
 <section class="wrap">{dau("THIỆP ONLINE THEO DỊP", TK, "Xem tất cả mẫu")}{o_dip()}</section>
 <section class="wrap">{dau("SẢN PHẨM CỦA SHOP", SPM, "Xem bảng giá")}<div class="grid">{bia}{"".join(map(card, P))}</div></section>
 {"".join(f'<section class="wrap">{o_bo(b)}</section>' for b in BO_DS)}
-<section class="wrap">{dau("DANH MỤC")}<div class="tiles">{"".join(o_dm(n, c) for n, c in enumerate(CO))}</div>{f"""<div class="tiles more-cats">{"".join(o_dm(n + len(CO), c) for n, c in enumerate(SAP))}</div>""" if SAP else ""}</section>
+<section class="wrap">{dau("DANH MỤC")}<div class="tiles">{"".join(o_dm(n, c) for n, c in enumerate(CO))}</div>{f"""<div class="tiles more-cats">{"".join(o_dm(n + len(CO), c) for n, c in enumerate(SAP_HIEN))}</div>""" if SAP_HIEN else ""}</section>
 <section class="wrap">{dau("VIDEO CỦA SHOP", YOUTUBE, "Kênh YouTube")}<div class="phim">{"".join(map(o_video, PHIM))}</div></section>
 <section class="wrap">{dau("BẢNG TIN TỪ FANPAGE", BT_U, "Xem tất cả")}<div class="tin-ds" data-tin="nho">{"".join(map(tin_nho, TIN_RA[:4]))}</div><div class="dai-fb"><div><h2>Theo dõi Buổi Trưa Hè trên Facebook</h2><p>Xem mẫu mới và nhắn tin cho shop tại fanpage chính thức facebook.com/buoitruahe.shop.</p></div><a class="btn fb" href="{FACEBOOK}" {EXT}>Mở fanpage</a></div><div class="dai-fb dai-tt"><div><h2>Buổi Trưa Hè có trên TikTok</h2><p>Xem video ngắn của shop tại kênh TikTok chính thức @buoitruahe_.</p></div><a class="btn tt" href="{TIKTOK}" {EXT}>Mở TikTok</a></div></section>
 <section class="wrap">{dau("BÀI VIẾT", BV)}<div class="ds-bai">{"".join(map(the_bai, MOI_NHAT[:4]))}</div></section>
@@ -239,7 +241,7 @@ page(SPM, k["title"] + TEN, k["desc"], P[0]["img"], f'''<div class="text"><h1>{k
 <div class="list-bar"><span><span id="dem">{len(P)} sản phẩm</span> <a class="more" id="xoa-tim" href="{SPM}" hidden>Xem tất cả</a></span><label hidden>Sắp xếp <select id="sort"><option value="">Mặc định</option><option value="up">Giá thấp đến cao</option><option value="down">Giá cao đến thấp</option></select></label></div>
 <div class="grid flat" id="ds-sp">{"".join(card(p, "h2") for p in P)}</div><p class="empty" id="khong-co" hidden>Không tìm thấy sản phẩm phù hợp. Thử từ khóa ngắn hơn hoặc <a href="{SPM}">xem tất cả sản phẩm</a>.</p>
 <div class="text rong"><h2>Bảng giá và công dụng</h2>{bang(P)}{faq(f)}
-{f"""<h2 id="sap-co">Danh mục sắp có</h2><p>Các nhóm hàng dưới đây chưa có sản phẩm trên trang. Bạn ghé <a href="{SHOPEE}" {EXT}>gian hàng Shopee</a> để xem hàng mới nhất.</p><ul class="cot">{"".join(f"<li>" + (f"<a href='{cat_url(c)}'>{c['ten'].capitalize()}</a>" if c["id"] in DS_SAP_CO else c["ten"].capitalize().replace(" diy", " DIY")) + "</li>" for c in SAP)}</ul>""" if SAP else ""}</div>''',
+{f"""<h2 id="sap-co">Danh mục sắp có</h2><p>Các nhóm hàng dưới đây chưa có sản phẩm trên trang. Bạn ghé <a href="{SHOPEE}" {EXT}>gian hàng Shopee</a> để xem hàng mới nhất.</p><ul class="cot">{"".join(f"<li>" + (f"<a href='{cat_url(c)}'>{c['ten'].capitalize()}</a>" if c["id"] in DS_SAP_CO else c["ten"].capitalize().replace(" diy", " DIY")) + "</li>" for c in SAP_HIEN)}</ul>""" if SAP_HIEN else ""}</div>''',
   [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + SPM, "mainEntity": ds_ld(P)}, faqld(f)], crumb=[("Sản phẩm", SPM)])
 
 # ---------- Danh mục có từ 2 sản phẩm ----------
@@ -405,7 +407,7 @@ for h in R.rglob("*.html"):
     if n != s: ghi(h, n)
 
 # ---------- sitemap.xml, robots.txt, llms.txt ----------
-ghi(SO, json.dumps({u: so[u] for u, *_ in urls}, indent=0))
+ghi(SO, json.dumps({u: so[u] for u in [*(u for u, *_ in urls), *sorted(AN_GOOGLE)] if u in so}, indent=0))
 ngay = lambda u: max([so[u][1]] + [k["ngay"] for k in BAI_VIET if u == f"/bai-viet/{k['slug']}/"])
 ghi((R/"sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(f"<url><loc>{U}{u}</loc><lastmod>{ngay(u)}</lastmod><image:image><image:loc>{U}/{im}</image:loc></image:image></url>\n" for u, im, *_ in urls) + "</urlset>\n")
 ghi((R/"robots.txt"), f"# Mọi máy tìm kiếm, kể cả máy tìm kiếm AI, đều được đọc trang này.\nUser-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n")

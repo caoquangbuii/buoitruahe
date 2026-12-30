@@ -48,8 +48,8 @@ BAI_HANDMADE = [dict(slug="do-handmade-de-lam", ngay="2026-12-25", img="51173408
 <p>Chưa biết ghi gì, bạn xem <a href="/bai-viet/viet-gi-trong-thiep/">gợi ý lời chúc theo từng dịp</a>.</p>
 <h2>Người mới nên mua gì trước?</h2>
 <p>Chọn một món muốn làm rồi mua đủ cho món đó, đừng mua cả bộ lớn ngay. Ba thứ món nào cũng dùng tới là kéo, keo sữa và thước. Nếu dùng súng bắn keo, đầu súng và keo rất nóng, trẻ em cần có người lớn làm cùng.</p>
-<p>Tên các loại len, dây, hạt, giấy và dụng cụ được xếp theo nhóm ở <a href="/danh-muc/handmade/">danh sách phụ kiện handmade</a>. Danh mục này sắp có tại Buổi Trưa Hè, hiện chưa nhận đặt hàng.</p>""",
+<p>Buổi Trưa Hè hiện chưa bán nguyên liệu handmade. Shop có thiệp, bookmark và bao thư, xem tại <a href="/san-pham/">trang sản phẩm</a>.</p>""",
   faq=[("Món đồ handmade nào dễ làm nhất cho người mới?", "Sao giấy, nơ ruy băng và vòng tay hạt. Cả ba chỉ cần một đến hai nguyên liệu và không phải dùng dụng cụ chuyên dụng."),
    ("Làm đồ handmade cần những dụng cụ gì?", "Bắt đầu với kéo, keo sữa và thước. Sau đó mua thêm theo món: kim móc cho đồ len, cây cuộn cho giấy quilling, kìm nhỏ cho móc khóa."),
    ("Đồ handmade nào hợp để tặng bạn bè?", "Lọ sao giấy có viết lời nhắn bên trong, vòng tay thắt theo màu bạn mình thích, hoặc tấm thiệp tự làm. Bạn cũng có thể <a href=\"/thiet-ke-thiep/\">làm thiệp online miễn phí</a> để gửi kèm."),
-   ("Buổi Trưa Hè có bán nguyên liệu handmade không?", "Hiện chưa. Danh mục phụ kiện handmade của shop sắp có. Hàng đang bán gồm thiệp, bookmark và bao thư, xem tại <a href=\"/san-pham/\">trang sản phẩm</a>.")])]
+   ("Buổi Trưa Hè có bán nguyên liệu handmade không?", "Hiện chưa. Hàng đang bán gồm thiệp, bookmark và bao thư, xem tại <a href=\"/san-pham/\">trang sản phẩm</a>.")])]
