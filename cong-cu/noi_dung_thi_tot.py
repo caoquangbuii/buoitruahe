@@ -1,4 +1,4 @@
-"""Bài "Lời chúc thi tốt", chỉ lên web từ ngày 31/12/2026 (biến `ngay`, xem RA trong noi_dung_hot.py). Xem thử trước: đặt XEM_HET=1.
+"""Bài "Lời chúc thi tốt", chỉ lên web từ ngày 30/12/2026 (biến `ngay`, xem RA trong noi_dung_hot.py). Xem thử trước: đặt XEM_HET=1.
 Hình: ../images/thi-tot/ (dựng từ ../../thiet-ke-the-de-bong/tam/thi-tot-*.html)."""
 from noi_dung_hot import UL, OL, RA
 THE, BMN = "58023336755", "51173408055"
@@ -60,7 +60,7 @@ NHOM = [
 SO = sum(len(x[2]) for x in NHOM)
 assert SO == 44 and len({c for x in NHOM for c in x[2]}) == 44
 MUC = "".join(f"<h3>{t}</h3><p>{m}</p>{UL(c)}" for t, m, c in NHOM)
-bai = dict(slug="loi-chuc-thi-tot", chum="thu-postcard", ngay="2026-12-31", img=THE, nut="Lời chúc thi tốt",
+bai = dict(slug="loi-chuc-thi-tot", chum="thu-postcard", ngay="2026-12-30", img=THE, nut="Lời chúc thi tốt",
   nho=A+"loi-chuc-thi-tot-nho.jpg", anh=(A+"loi-chuc-thi-tot.jpg", "Lời chúc thi tốt ngắn gọn cho bạn, cho con, cho người yêu, kèm thẻ chúc thi cử do Buổi Trưa Hè vẽ tay", 1200, 630),
   tt=f"{SO} lời chúc thi tốt cho bạn, cho con",
   title=f"{SO} lời chúc thi tốt ngắn gọn, hài hước cho bạn, cho con, người yêu",
