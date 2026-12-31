@@ -13,7 +13,8 @@ import time
 from noi_dung_tet import BAI_TET
 from noi_dung_tet_tre import BAI_TET_TRE
 from noi_dung_ong_tao import BAI_ONG_TAO
-BAI_TET = BAI_TET + BAI_TET_TRE + BAI_ONG_TAO
+from noi_dung_ngay_30 import BAI_NGAY_30
+BAI_TET = BAI_TET + BAI_TET_TRE + BAI_ONG_TAO + BAI_NGAY_30
 from noi_dung_nha_cua import BAI_NHA_CUA
 from noi_dung_sinh_nhat import BAI_SINH_NHAT
 from noi_dung_valentine import BAI_VALENTINE
@@ -274,10 +275,14 @@ for c in SAP:
 # Bài có video: khoá video = dict(id, ten, mo, ngay, dai), chỗ đặt trong bài ghi [[video]]
 def video(k):
     v = k.get("video")
+    if v and "tep" in v:  # clip để thẳng trên web: video/<tep>.mp4 và .jpg
+        return f'''<h2 id="video">{v["dau"]}</h2><video class="video-doc{" ngang" if v.get("ngang") else ""}" controls playsinline preload="none" poster="/video/{v["tep"]}.jpg" src="/video/{v["tep"]}.mp4" title="{esc(v["ten"])}"></video>
+<p>{v["mo"]} Xem thêm clip Tết trên <a href="{YOUTUBE}" {EXT}>kênh YouTube của shop</a>.</p>'''
     return f'''<h2 id="video">{v.get("dau", "Xem video hướng dẫn")}</h2><iframe class="video-doc{" ngang" if v.get("ngang") else ""}" src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["ten"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <p>{v["mo"]} <a href="{yt(v)}" {EXT}>Xem trên YouTube</a>.</p>''' if v else ""
 def video_ld(k):
     v = k.get("video")
+    if v and "tep" in v: return [{"@type": "VideoObject", "name": v["ten"], "description": v["mo"], "thumbnailUrl": f"{U}/video/{v['tep']}.jpg", "uploadDate": v["ngay"], "duration": v["dai"], "contentUrl": f"{U}/video/{v['tep']}.mp4", "inLanguage": "vi", "publisher": SHOP_ID}]
     return [{"@type": "VideoObject", "name": v["ten"], "description": v["mo"], "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v["ngay"], "duration": v["dai"], "embedUrl": f"https://www.youtube.com/embed/{v['id']}", "inLanguage": "vi", "publisher": SHOP_ID}] if v else []
 
 # ---------- Các bộ shop tự thiết kế, nhận đặt trước ----------

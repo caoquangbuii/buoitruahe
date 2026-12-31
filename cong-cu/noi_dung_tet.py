@@ -111,7 +111,7 @@ b("tet-2027-la-ngay-nao", "Tết 2027 là ngày nào", "Tết 2027 là ngày nà
 <tr><td>Hà Nội</td><td>Thứ Năm 4/2/2027</td><td>Thứ Tư 10/2/2027 (7 ngày)</td></tr></tbody></table>
 <p>Theo <a href="https://cafef.vn/hoc-sinh-tphcm-nghi-tet-nguyen-dan-10-ngay-188261217144705543.chn" target="_blank" rel="noopener">CafeF</a> và <a href="https://tuoitre.vn/hoc-sinh-ha-noi-nghi-tet-nguyen-dan-dinh-mui-7-ngay-100261221102837321.htm" target="_blank" rel="noopener">Tuổi Trẻ</a>. Nơi khác, trường tư và đại học thì bạn xem thông báo của trường.</p>
 <h2>Tết 2027 có 30 Tết không?</h2>
-<p>Không. Tháng âm lịch tính theo chu kỳ mặt trăng, dài khoảng 29,5 ngày, nên có tháng 29 ngày và có tháng 30 ngày. Tháng Chạp năm Bính Ngọ là tháng thiếu, chỉ có 29 ngày. Nhiều nhà vẫn quen miệng gọi ngày cuối năm là “ba mươi Tết”, nhưng khi xem lịch để cúng tất niên thì bạn chọn ngày 29.</p>
+<p>Không. Tháng âm lịch tính theo chu kỳ mặt trăng, dài khoảng 29,5 ngày, nên có tháng 29 ngày và có tháng 30 ngày. Tháng Chạp năm Bính Ngọ là tháng thiếu, chỉ có 29 ngày. Nhiều nhà vẫn quen miệng gọi ngày cuối năm là “ba mươi Tết”, nhưng khi xem lịch để cúng tất niên thì bạn chọn ngày 29. Năm nào có lại 30 Tết, bạn xem bài <a href="/bai-viet/tet-2027-khong-co-ngay-30/">Tết 2027 không có ngày 30</a>.</p>
 <h2>Năm 2027 là năm con gì?</h2>
 <p>Năm 2027 là năm Đinh Mùi, tức năm con Dê. Năm Mùi bắt đầu từ mùng Một Tết, nên em bé sinh trước ngày 6/2/2027 vẫn tính tuổi Bính Ngọ, cầm tinh con Ngựa.</p>
 <h2>Nên lo gì trước để Tết đỡ vội?</h2>
