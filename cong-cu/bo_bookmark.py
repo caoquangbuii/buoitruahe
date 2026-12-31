@@ -111,6 +111,7 @@ BO_GIAY = dict(ab="images/thiep-giay-to-vui/", nhan="THIỆP GIẤY TỜ VUI", l
   buoc=BO_BM["buoc"],
   faq=[("Đơn xin làm người yêu ghi những gì?", "Mẫu của Buổi Trưa Hè có: tên người nhận, tên người làm đơn, câu xin được làm người yêu, ba ô lý do (thấy bạn là vui, ăn gì cũng muốn chừa bạn một nửa, lý do khác tự ghi), lời hứa trả lời tin nhắn trong ngày và chỗ ký tên."),
    ("Mặt sau thiệp có chỗ viết tay không?", "Có. Mặt sau có 8 dòng kẻ để trống, bạn viết lời nhắn riêng bằng tay vào đó. Góc dưới có hình nhỏ cùng bộ với mặt trước."),
+   ("Thiệp giấy tờ vui có kèm bao thư không?", "Không. Giá thiệp chưa gồm bao thư. Thiệp là tấm phẳng 14,8 x 10,5 cm (A6), để vừa bao thư trắng A6 của Buổi Trưa Hè, cỡ 16 x 11 cm. Cần bao thư thì bạn đặt thêm khi nhắn shop."),
    ("Thiệp này có giá trị như giấy tờ thật không?", "Không. Đây là thiệp để tặng cho vui, không phải giấy tờ hành chính hay hợp đồng có hiệu lực."),
    ("Nên viết bằng bút gì?", "Bạn dùng bút bi hoặc bút gel nét nhỏ vì chỗ điền hẹp. Viết thử ở góc mặt sau trước."),
    BO_BM["faq"][0], BO_BM["faq"][2], ("Bao lâu thì nhận được thiệp?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
