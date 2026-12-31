@@ -287,14 +287,28 @@ def mat_lung(k):
     if "lung" not in k: return ""
     f, alt, t, mt = k["lung"]
     return f'<h2 id="mat-sau">{t}</h2><div class="mat-lung"><img src="/{k["ab"]}{f}" alt="{esc(alt)}" width="{k["kt"][0]}" height="{k["kt"][1]}" loading="lazy"><p>{mt}</p></div>'
+def dau_bo(k):
+    chu = f'<h1>{k["h1"]}</h1><p class="lead">{k["lead"]}</p>'
+    if "bia2" not in k: return f'<div class="text">{chu}</div>'
+    f, alt = k["bia2"]
+    return f'<div class="dau-bo"><img src="/{k["ab"]}{f}" alt="{esc(alt)}" width="1000" height="1000" fetchpriority="high"><div>{chu}<p><a class="btn" href="#{k["mau"][0][0]}">Chọn mẫu</a> <a class="btn fb" href="{NHAN_TIN}" {EXT}>Nhắn shop</a></p><p class="nho">Shop in theo đơn và báo ngày gửi khi bạn chốt đơn. Hình là bản thiết kế, màu in thật có thể hơi khác.</p></div></div>'
+def anh_mau(k, n, m, t, mt):
+    lz = " loading=lazy" if n or "mo" in k else ""
+    if "mo" in k: return f'<img src="/{k["ab"]}{m}-hai-mat.jpg" alt="{k["loai"]} {esc(t)}, mặt trước và mặt sau: {esc(mt)}" width="1000" height="1000"{lz}>'
+    return f'<img src="/{k["ab"]}{m}.jpg" alt="{k["loai"]} {esc(t)}: {esc(mt)}" width="{k["kt"][0]}" height="{k["kt"][1]}"{lz}>{mat_sau(k, m, t)}'
+def mo_ta(k):
+    if "dung" not in k: return ""
+    ul = lambda x: "<ul>" + "".join(f"<li>{i}</li>" for i in x) + "</ul>"
+    return f'<h2 id="dung-sao">Dùng sao cho vui?</h2>{ul(k["dung"])}<h2 id="tang-ai">Hợp tặng ai?</h2>{ul(k["tang"])}<h2 id="thong-tin">Thông tin sản phẩm</h2>{ul(k["tt"])}<p>{k["moi"]}</p>'
 for k in BO_DS:
     bm = BY[k["sp"]]; GB = k.get("gia", bm["price"]); (w, h), dv, ab = k["kt"], k["dv"], k["ab"]; tg = lambda s: s.replace("{gia}", vnd(GB)).replace("{ngay}", NGAY)
     k = {**k, "desc": tg(k["desc"]), "lead": tg(k["lead"]), "faq": [(q, tg(a)) for q, a in k["faq"]]}
-    page(k["u"], k["title"] + TEN, k["desc"], ab + "bia.jpg", f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{k["lead"]}</p></div>
-<div class="bo-bm to{" ngang" if k.get("ngang") else " bon" if len(k["mau"]) in (4, 8) else ""}">{"".join(f'<section id="{m}"><img src="/{ab}{m}.jpg" alt="{k["loai"]} {esc(t)}: {esc(mt)}" width="{w}" height="{h}"{" loading=lazy" if n else ""}>{mat_sau(k, m, t)}<h2>{t}</h2><p>{mt}</p><p>{hop}</p><p class="pd-price">{vnd(GB)}</p><div class="so-luong" data-ten="{esc(t)}"><button type="button" data-buoc="-1" aria-label="Bớt một {dv} mẫu {esc(t)}">−</button><input type="number" min="0" max="99" value="0" inputmode="numeric" autocomplete="off" aria-label="Số lượng mẫu {esc(t)}"><button type="button" data-buoc="1" aria-label="Thêm một {dv} mẫu {esc(t)}">+</button></div></section>' for n, (m, t, mt, hop) in enumerate(k["mau"]))}</div>
+    if "tt" in k: k["tt"] = [tg(x) for x in k["tt"]]
+    page(k["u"], k["title"] + TEN, k["desc"], ab + "bia.jpg", f'''{dau_bo(k)}
+<div class="bo-bm to{" vuong" if "mo" in k else ""}{" ngang" if k.get("ngang") else " bon" if len(k["mau"]) in (4, 8) else ""}">{"".join(f'<section id="{m}">{anh_mau(k, n, m, t, mt)}<h2>{t}</h2>{f'<p>{k["mo"][m]}</p>' if "mo" in k else f"<p>{mt}</p><p>{hop}</p>"}<p class="pd-price">{vnd(GB)}</p><div class="so-luong" data-ten="{esc(t)}"><button type="button" data-buoc="-1" aria-label="Bớt một {dv} mẫu {esc(t)}">−</button><input type="number" min="0" max="99" value="0" inputmode="numeric" autocomplete="off" aria-label="Số lượng mẫu {esc(t)}"><button type="button" data-buoc="1" aria-label="Thêm một {dv} mẫu {esc(t)}">+</button></div></section>' for n, (m, t, mt, hop) in enumerate(k["mau"]))}</div>
 <div class="dat-truoc" id="dat-truoc" data-gia="{GB}" data-bo="{",".join(f"{n}:{g}" for n, g in k.get("goi_gia", {}).items())}" data-dv="{dv}" data-goi="{k["goi"]}"><b aria-live="polite">Bạn chưa chọn mẫu nào</b><textarea rows="9" readonly hidden aria-label="Lời nhắn gửi shop"></textarea><a class="btn fb" href="{NHAN_TIN}" {EXT}>Nhắn fanpage để đặt mẫu</a><p role="status"></p></div>
-<div class="text">{mat_lung(k)}{video(k)}<h2>Đặt trước như thế nào?</h2><ol>{"".join(f"<li>{x}</li>" for x in k["buoc"])}</ol>{faq(k["faq"])}<h2>Chưa biết chọn mẫu nào?</h2><p>Bạn xem bài <a href="{XEM(k)[0]}">{XEM(k)[1]}</a>, {XEM(k)[2]}.</p><h2>Cần {k["loai"].lower()} ngay?</h2><p>Bạn xem <a href="{url(bm)}">{h1sp(bm)[0].lower() + h1sp(bm)[1:]}</a> có sẵn, giá {vnd(bm["price"])}, ghi nhận trên Shopee ngày {NGAY}.</p>{tu_khoa(k)}</div>''',
-  [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + k["u"], "publisher": SHOP_ID, "image": [f"{U}/{ab}{m}.jpg" for m, *_ in k["mau"]] + [f"{U}/{ab}{m}-mat-sau.jpg" for m in k.get("sau", ())] + [f"{U}/{ab}{x}" for x in k.get("lung", ())[:1]]}, faqld(k["faq"])] + video_ld(k), crumb=[("Sản phẩm", SPM), (k["ten"], k["u"])], script='<script defer src="/js/dat-truoc.js"></script>', tk=k.get("tk", ()))
+<div class="text">{mo_ta(k)}{mat_lung(k)}{video(k)}<h2>Đặt trước như thế nào?</h2><ol>{"".join(f"<li>{x}</li>" for x in k["buoc"])}</ol>{faq(k["faq"])}<h2>Chưa biết chọn mẫu nào?</h2><p>Bạn xem bài <a href="{XEM(k)[0]}">{XEM(k)[1]}</a>, {XEM(k)[2]}.</p><h2>Cần {k["loai"].lower()} ngay?</h2><p>Bạn xem <a href="{url(bm)}">{h1sp(bm)[0].lower() + h1sp(bm)[1:]}</a> có sẵn, giá {vnd(bm["price"])}, ghi nhận trên Shopee ngày {NGAY}.</p>{tu_khoa(k)}</div>''',
+  [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + k["u"], "publisher": SHOP_ID, "image": [f"{U}/{ab}{x}" for x in k.get("bia2", ())[:1]] + [f"{U}/{ab}{m}-hai-mat.jpg" for m in k.get("mo", ())] + [f"{U}/{ab}{m}.jpg" for m, *_ in k["mau"]] + [f"{U}/{ab}{m}-mat-sau.jpg" for m in k.get("sau", ())] + [f"{U}/{ab}{x}" for x in k.get("lung", ())[:1]]}, faqld(k["faq"])] + video_ld(k), crumb=[("Sản phẩm", SPM), (k["ten"], k["u"])], script='<script defer src="/js/dat-truoc.js"></script>', tk=k.get("tk", ()))
 
 # ---------- Từng sản phẩm ----------
 # Khối tạo tin cậy trên trang sản phẩm: chỉ ghi điều kiểm được
