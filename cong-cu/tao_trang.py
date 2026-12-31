@@ -297,6 +297,13 @@ for k in BO_DS:
   [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + k["u"], "publisher": SHOP_ID, "image": [f"{U}/{ab}{m}.jpg" for m, *_ in k["mau"]] + [f"{U}/{ab}{m}-mat-sau.jpg" for m in k.get("sau", ())] + [f"{U}/{ab}{x}" for x in k.get("lung", ())[:1]]}, faqld(k["faq"])] + video_ld(k), crumb=[("Sản phẩm", SPM), (k["ten"], k["u"])], script='<script defer src="/js/dat-truoc.js"></script>', tk=k.get("tk", ()))
 
 # ---------- Từng sản phẩm ----------
+# Khối tạo tin cậy trên trang sản phẩm: chỉ ghi điều kiểm được
+AN_TAM = f'''<section class="an-tam"><h2>An tâm khi mua</h2><ul>
+<li><b>Shop được 4,9/5 trên Shopee</b>, từ 21 lượt đánh giá, ghi nhận ngày {NGAY}.</li>
+<li><b>Thanh toán trên Shopee.</b> Trang web này không thu tiền.</li>
+<li><b>Đổi trả theo Shopee.</b> Hàng chưa đúng thì gửi yêu cầu ngay trong đơn. <a href="{HD}#doi-tra">Xem cách đổi trả</a></li>
+<li><b>Chưa chắc chọn mẫu nào?</b> Gọi <a href="tel:+84867259148">0867 259 148</a> hoặc <a href="https://m.me/buoitruahe.shop" {EXT}>nhắn shop gợi ý</a></li>
+</ul></section>'''
 for p in P:
     s, m, u = SP[p["id"]], THEM[p["id"]], url(p); ten = m.get("ten"); c = next(c for c in CAT if c["id"] == p["cat"])
     gia = f"{vnd(p['price'])}, ghi nhận ngày {NGAY}. Giá và khuyến mại mới nhất xem trên Shopee."
@@ -309,7 +316,7 @@ for p in P:
     body = f'''<div class="art-top"><img src="{webp(p, "lon")}" alt="{esc(s['h1'])}: {esc(txt(s['items'][0]).rstrip('.'))}" width="1024" height="1024" fetchpriority="high">
 <div><h1>{s['h1']}</h1><p class="lead">{s['lead']}</p>
 <p class="pd-price">{vnd(p['price'])}{f' <i class="off">-{p["off"]}%</i>' if p['off'] else ''}</p>
-<a class="btn" href="{buy(p)}" {EXT}>Mua trên Shopee</a><p class="sub">Giá ghi nhận ngày {NGAY}. Mẫu, số lượng và khuyến mại mới nhất xem trên Shopee.</p></div></div>
+<a class="btn" href="{buy(p)}" {EXT}>Mua trên Shopee</a><p class="sub">Giá ghi nhận ngày {NGAY}. Mẫu, số lượng và khuyến mại mới nhất xem trên Shopee.</p>{AN_TAM}</div></div>
 <div class="text">{nhanh}<h2>{s['h2']}</h2><ul>{"".join(f"<li>{x}</li>" for x in s['items'])}</ul>
 {chon}<h2>Hợp với ai</h2><p>{s['who']}</p>
 {wish}

@@ -235,3 +235,4 @@ body:not(.is-home) .cats{height:auto;max-height:420px}
 .text blockquote{margin:12px 0 22px;padding:16px 20px;border:2px dashed #f0a9bb;border-radius:14px;background:#fff8f3;line-height:1.75}
 @media(min-width:801px){.bo-bm.ngang.sau{grid-template-columns:repeat(3,1fr)}}
 .bo-bm.to .mat-sau{margin-top:14px}.mat-lung{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.mat-lung img{width:220px;height:auto;border-radius:14px;flex:none}.mat-lung p{flex:1 1 260px;margin:0}
+.an-tam{margin-top:18px;padding:14px 16px;background:#f3f8ec;border-left:4px solid var(--brand);border-radius:6px}.an-tam h2{font-size:17px;margin:0 0 8px}.an-tam li{padding:5px 0 5px 24px;position:relative;line-height:1.5}.an-tam li::before{content:"✓";position:absolute;left:2px;color:var(--brand);font-weight:700}.an-tam a{color:var(--brand);text-decoration:underline}
