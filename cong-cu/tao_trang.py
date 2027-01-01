@@ -14,7 +14,8 @@ from noi_dung_tet import BAI_TET
 from noi_dung_tet_tre import BAI_TET_TRE
 from noi_dung_ong_tao import BAI_ONG_TAO
 from noi_dung_ngay_30 import BAI_NGAY_30
-BAI_TET = BAI_TET + BAI_TET_TRE + BAI_ONG_TAO + BAI_NGAY_30
+from noi_dung_hot_tet import BAI_HOT_TET, BAI_JUNK
+BAI_TET = BAI_TET + BAI_TET_TRE + BAI_ONG_TAO + BAI_NGAY_30 + BAI_HOT_TET
 from noi_dung_nha_cua import BAI_NHA_CUA
 from noi_dung_sinh_nhat import BAI_SINH_NHAT
 from noi_dung_valentine import BAI_VALENTINE
@@ -30,7 +31,7 @@ from noi_dung_viet_bookcard import BAI_VIET_BOOKCARD
 from noi_dung_thang_1 import BAI_THANG_1
 from noi_dung_thang_1b import BAI_THANG_1B
 from bang_tin import BANG_TIN
-BAI_KHAC = BAI_KHAC + BAI_NHA_CUA + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET + BAI_VALENTINE + BAI_SINH_NHAT + BAI_GIAY_TO + BAI_THU + BAI_DONG_VIEN + BAI_HOT + BAI_CA_PHE + BAI_BAN_THAN + BAI_THI_TOT + BAI_THIEP_NAM_MOI + BAI_VIET_BOOKCARD + BAI_THANG_1 + BAI_THANG_1B
+BAI_KHAC = BAI_KHAC + BAI_NHA_CUA + BAI_HANDMADE + BAI_THE_CHUC + BAI_TET + BAI_VALENTINE + BAI_SINH_NHAT + BAI_GIAY_TO + BAI_THU + BAI_DONG_VIEN + BAI_HOT + BAI_CA_PHE + BAI_BAN_THAN + BAI_THI_TOT + BAI_THIEP_NAM_MOI + BAI_VIET_BOOKCARD + BAI_THANG_1 + BAI_THANG_1B + BAI_JUNK
 # Windows đôi khi khoá tệp vừa ghi (quét virus, lập chỉ mục) và báo lỗi: chờ rồi ghi lại, tối đa khoảng 6 giây
 def ghi(tep, chu):
     for lan in range(12):
