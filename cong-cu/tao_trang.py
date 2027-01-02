@@ -201,18 +201,21 @@ TEN = " | Buổi Trưa Hè"
 cut = lambda *a: f'<g data-cut="{",".join(map(str, a))}"></g>'
 grad = lambda i, a, b: f'<defs><linearGradient id="{i}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>'
 u_thiep, u_bt, u_bm = "/danh-muc/thiep/", url(BY[BT]), url(BY[BM])
-SLIDES = [
- (("TỰ THIẾT KẾ", "THIỆP CỦA BẠN"), f"{DS_MAU_SO} mẫu, gửi bằng link, miễn phí", TK, ("#dcecc6", "#a5cf86"), "LÀM THIỆP", '<svg x="372" y="56" width="330" height="301" viewBox="90 30 1020 600" preserveAspectRatio="xMidYMid slice"><image href="/thiet-ke-thiep/anh-bia.jpg" width="1200" height="630"/></svg>'),
- (("GỬI LỜI CHÚC", "BẰNG TẤM THIỆP XINH"), "Sinh nhật, Giáng sinh, tình yêu, bạn bè", u_thiep, ("#e9f4da", "#a5cf86"), "XEM NGAY", cut("card", 1, 440, 90, 1.2, -4) + cut("envelope", 3, 384, 226, .8) + cut("gift", 0, 576, 226, .66)),
- (("ĐỌC TỚI ĐÂU", "ĐÁNH DẤU TỚI ĐÓ"), "Bookmark nhựa cứng dễ thương", u_bm, ("#fff3cc", "#f7cb63"), "XEM NGAY", cut("bookmark", 0, 424, 74, 1.35) + cut("notebook", 1, 566, 226, .7, 8)),
- (("THƯ TAY", "VẪN LUÔN ĐẶC BIỆT"), "Bao thư trắng nắp xéo A6 dày dặn", u_bt, ("#fdf6e3", "#f5c9a0"), "XEM NGAY", cut("envelope", 4, 424, 74, 1.3) + cut("fountain", 0, 560, 210, .8))]
-# Chúc mừng năm mới, tự ẩn từ 8/1/2027 (data-het trong app.js). Hình: ../thiet-ke-nam-moi-2027/ve_bia_trang_chu.py
-SLIDE_NM = f'<a class="slide" data-het="2027-01-08" href="{TK}nam-moi/"><img src="/images/nam-moi-2027/bia-trang-chu.jpg" alt="Buổi Trưa Hè chúc mừng năm mới 2027, bấm để làm thiệp năm mới miễn phí" width="1404" height="826"></a>'
-def slide(n, s):
-    (a, b), c, u, bg, nut, hinh = s
-    return f'''<a class="slide" href="{u}" aria-label="{a} {b}. {c}"><svg viewBox="0 0 702 413" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{grad(f"s{n}", *bg)}<rect width="702" height="413" fill="url(#s{n})"/><g fill="#fff" opacity=".3"><circle cx="560" cy="200" r="170"/><circle cx="40" cy="380" r="90"/><circle cx="330" cy="20" r="54"/></g>{hinh}<text x="34" y="150" class="hero-t">{a}</text><text x="34" y="198" class="hero-t two">{b}</text><text x="36" y="244" class="hero-s">{c}</text><rect x="34" y="276" width="150" height="44" rx="22" fill="#34743a"/><text x="109" y="304" class="hero-b">{nut}  ›</text></svg></a>'''
-def ben(n, a, b, thuoc, hinh):
-    return f'<a {thuoc} aria-label="{a} {b}"><svg viewBox="0 0 228 191" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{grad(f"sd{n}", "#4f9345", "#b5d89a")}<rect width="228" height="191" fill="url(#sd{n})"/><circle cx="190" cy="40" r="60" fill="#fff" opacity=".18"/>{hinh}<text x="16" y="50" class="side-t">{a}</text><text x="16" y="78" class="side-t">{b}</text></svg></a>'
+# Mẫu mới trên đầu trang chủ: (nhóm, tiêu đề, câu phụ, giá, màu nền, màu chữ, kiểu xếp, hình)
+_BO = {b["u"]: b for b in BO_DS}
+def gia_bo(u): return vnd(_BO[u].get("gia", BY[_BO[u]["sp"]]["price"]))
+MAU_MOI = [
+ ("/danh-muc/phieu-qua/", "Bộ 8 phiếu quà tặng", "Rút phiếu ra,<br>là phải làm liền!", "Miễn giận, ôm thật lâu, khao trà sữa… Ghi tên, ký vào rồi đem tặng.", "Bộ 8 phiếu 75.000₫", "#ffd23f", "#5a2410", "doc", ("khao-tra-sua", "mien-gian", "om-that-lau"), "du-8-mau.jpg"),
+ ("/danh-muc/thiep-giay-to-vui/", "Thiệp giấy tờ vui", "Ngại mở lời?<br>Nộp đơn đi!", "Đơn xin làm người yêu, hợp đồng bạn thân, phiếu bé ngoan, biên bản làm hoà.", f"Từ {gia_bo('/danh-muc/thiep-giay-to-vui/')} một thiệp", "#c9b8f5", "#3b1d73", "ngang", ("bien-ban-lam-hoa", "phieu-be-ngoan", "don-xin-lam-nguoi-yeu"), "du-4-mau.jpg"),
+ ("/danh-muc/thiep-valentine/", "Thiệp Valentine", "Nói thương<br>kiểu dễ cười", "8 mẫu shop tự vẽ, không sến, hợp tặng người yêu hoặc crush.", f"{gia_bo('/danh-muc/thiep-valentine/')} một thiệp", "#ff9fb8", "#7a0f35", "ngang", ("chung-ao-mua", "com-ca-kho", "tra-sua"), "bia.jpg"),
+ ("/danh-muc/bookmark-tet/", "Bookmark Tết", "Tết này<br>đọc từ từ", "4 mẫu Tết vẽ tay: canh nồi bánh, khai sách, cây nêu, giao thừa.", f"{gia_bo('/danh-muc/bookmark-tet/')} một chiếc", "#d5361c", "#fff", "dai", ("canh-noi-banh", "khai-sach", "cay-neu", "giao-thua"), "bia.jpg")]
+def slide(n, m):
+    u, ten, to, phu, gia, nen, mau, kieu, ds, _ = m; ab = _BO[u]["ab"]
+    lz = "" if n == 0 else ' loading="lazy"'
+    return f'''<a class="slide mm {kieu}" href="{u}" style="--nen:{nen};--mau:{mau}"><span class="mm-chu"><i>{ten}</i><b>{to}</b><span>{phu}</span><em><strong>{gia}</strong><u>Xem mẫu</u></em></span><span class="mm-hinh" aria-hidden="true">{"".join(f'<img src="/{ab}{x}.jpg" alt=""{lz}>' for x in ds)}</span></a>'''
+def o_moi(m):
+    u, ten, to, phu, gia, nen, mau, kieu, ds, f = m
+    return f'<a href="{u}"><img src="/{_BO[u]["ab"]}{f}" alt="{ten} của Buổi Trưa Hè" loading="lazy"><b>{ten}</b><span>{gia}</span></a>'
 MAU_O = [("#e6f2d6", "#a9d08a"), ("#fff3cc", "#f7cf70"), ("#fdf0e0", "#f3c193")]
 def o_dm(n, c):
     return f'<a class="tile" href="{cat_url(c)}" aria-label="{c["ten"]}{"" if trong(c) else ", sắp có"}"><svg viewBox="0 0 380 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{grad(f"t{n}", *MAU_O[n % 3])}<rect width="380" height="190" fill="url(#t{n})"/><circle cx="300" cy="95" r="92" fill="#fff" opacity=".35"/>{cut(c["art"], [1, 4, 0][n % 3], 212, 12, .84)}<text x="24" y="88" class="tile-t">{c["banner"][0]}</text><text x="24" y="120" class="tile-t">{c["banner"][1]}</text></svg>{"" if trong(c) else "<small>Sắp có</small>"}</a>'
@@ -228,9 +231,9 @@ def yt(v): return "https://www.youtube.com/" + ("watch?v=" if v.get("ngang") els
 def o_video(x):
     v = x[0]["video"]
     ng = v.get("ngang"); return f'<div><a class="mo-video{" ngang" if ng else ""}" href="{yt(v)}" {EXT} data-video="{v["id"]}" aria-label="Xem video: {esc(v["ten"])}"><img src="/images/video/{x[1]}.webp" alt="" width="{720 if ng else 405}" height="{405 if ng else 720}" loading="lazy"><i aria-hidden="true">▶</i></a><p><b>{v["ten"]}</b><span>{v["mo"]}</span><a class="more" href="{x[0].get("u") or "/bai-viet/" + x[0]["slug"] + "/"}">{x[0].get("di") or ("Chọn mẫu và đặt trước" if "u" in x[0] else "Đọc bài hướng dẫn")}</a></p></div>'
-page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", "Buổi Trưa Hè bán thiệp sinh nhật, Giáng sinh, tình yêu, thẻ lời chúc, bao thư A6 và bookmark hình hoạt hình, giá 6.000₫ đến 26.000₫, đặt qua Shopee.", P[0]["img"], f'''<div class="wrap"><div class="hero"><div class="slider" role="region" aria-label="Nổi bật"><div class="track">{SLIDE_NM}{"".join(slide(n, s) for n, s in enumerate(SLIDES))}</div>
-<button class="arr prev" aria-label="Banner trước">‹</button><button class="arr next" aria-label="Banner sau">›</button><button class="pause" aria-label="Dừng băng chuyền">❚❚</button></div>
-<div class="side">{ben(0, "GHÉ SHOP", "TRÊN SHOPEE", f'href="{SHOPEE}" {EXT}', cut("tote", 3, 104, 78, .6))}{ben(1, "BAO THƯ A6", "ĐANG GIẢM GIÁ", f'href="{u_bt}"', cut("envelope", 1, 104, 78, .6))}</div></div>
+page("/", "Buổi Trưa Hè (buoitruahe) – Shop thiệp, bao thư, bookmark", "Buổi Trưa Hè bán thiệp sinh nhật, Giáng sinh, tình yêu, thẻ lời chúc, bao thư A6 và bookmark hình hoạt hình, giá 6.000₫ đến 26.000₫, đặt qua Shopee.", P[0]["img"], f'''<div class="wrap"><div class="hero"><div class="slider" role="region" aria-label="Mẫu mới của shop"><div class="track">{"".join(slide(n, m) for n, m in enumerate(MAU_MOI))}</div>
+<button class="arr prev" aria-label="Banner trước">‹</button><button class="arr next" aria-label="Banner sau">›</button><button class="pause" aria-label="Dừng băng chuyền">❚❚</button></div></div>
+<div class="mau-moi"><h2>Mẫu mới của shop</h2><div>{"".join(map(o_moi, MAU_MOI))}</div></div>
 <div class="mo-dau"><h1>Buổi Trưa Hè – Thiệp và văn phòng phẩm</h1><p>{GIOI_THIEU}</p><p><b>Kênh chính thức:</b> <a href="{SHOPEE}" {EXT}>Shopee</a>, <a href="{FACEBOOK}" {EXT}>Facebook</a>, <a href="{TIKTOK}" {EXT}>TikTok</a>, <a href="{YOUTUBE}" {EXT}>YouTube</a>, điện thoại <a href="tel:+84867259148">0867 259 148</a>. <b>Địa chỉ:</b> Số 6 Bế Văn Đàn, phường Tân Bình, TP. Hồ Chí Minh.</p><p class="bao-tet" data-het="2027-02-15"><b>Shop phục vụ xuyên Tết Đinh Mùi 2027.</b> <a href="{HD}#tet">Mua hàng dịp Tết</a></p></div>
 <ul class="services">{dv("badge", "4,9/5 trên Shopee", f"Từ 21 lượt đánh giá của khách mua, ghi nhận ngày {NGAY}")}{dv("chat", "Lời chúc cho mọi dịp", "Sinh nhật, Giáng sinh, tốt nghiệp, tình yêu và bạn bè")}{dv("box", "Đặt hàng qua Shopee", "Thanh toán và giao hàng ngay trong ứng dụng quen thuộc")}</ul></div>
 <section class="wrap"><a class="tk-moi" href="{TK}"><span><b>Tự thiết kế thiệp online</b><i>Chọn một trong {DS_MAU_SO} mẫu, viết lời chúc rồi gửi bằng link hoặc ảnh. Miễn phí.</i><em class="btn">Làm thiệp ngay</em></span><img src="/thiet-ke-thiep/anh-bia.jpg" alt="" width="1200" height="630"></a></section>
