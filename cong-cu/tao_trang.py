@@ -207,7 +207,7 @@ def gia_bo(u): return vnd(_BO[u].get("gia", BY[_BO[u]["sp"]]["price"]))
 MAU_MOI = [
  ("/danh-muc/phieu-qua/", "Bộ 8 phiếu quà tặng", "Rút phiếu ra,<br>là phải làm liền!", "Miễn giận, ôm thật lâu, khao trà sữa… Ghi tên, ký vào rồi đem tặng.", "Bộ 8 phiếu 75.000₫", "#ffd23f", "#5a2410", "doc", ("khao-tra-sua", "mien-gian", "om-that-lau"), "du-8-mau.jpg"),
  ("/danh-muc/thiep-giay-to-vui/", "Thiệp giấy tờ vui", "Ngại mở lời?<br>Nộp đơn đi!", "Đơn xin làm người yêu, hợp đồng bạn thân, phiếu bé ngoan, biên bản làm hoà.", f"Từ {gia_bo('/danh-muc/thiep-giay-to-vui/')} một thiệp", "#c9b8f5", "#3b1d73", "ngang", ("bien-ban-lam-hoa", "phieu-be-ngoan", "don-xin-lam-nguoi-yeu"), "du-4-mau.jpg"),
- ("/danh-muc/thiep-valentine/", "Thiệp Valentine", "Nói thương<br>kiểu dễ cười", "8 mẫu shop tự vẽ, không sến, hợp tặng người yêu hoặc crush.", f"{gia_bo('/danh-muc/thiep-valentine/')} một thiệp", "#ff9fb8", "#7a0f35", "ngang", ("chung-ao-mua", "com-ca-kho", "tra-sua"), "bia.jpg"),
+ ("/danh-muc/thiep-valentine/", "Thiệp Valentine", "Nói thương<br>kiểu dễ cười", "8 mẫu shop tự vẽ, không sến, hợp tặng người yêu hoặc crush.", f"{gia_bo('/danh-muc/thiep-valentine/')} một thiệp", "#ff9fb8", "#7a0f35", "ngang", ("chung-ao-mua", "com-ca-kho", "tra-sua"), "o-trang-chu.jpg"),
  ("/danh-muc/bookmark-tet/", "Bookmark Tết", "Tết này<br>đọc từ từ", "4 mẫu Tết vẽ tay: canh nồi bánh, khai sách, cây nêu, giao thừa.", f"{gia_bo('/danh-muc/bookmark-tet/')} một chiếc", "#d5361c", "#fff", "dai", ("canh-noi-banh", "khai-sach", "cay-neu", "giao-thua"), "bia.jpg")]
 def slide(n, m):
     u, ten, to, phu, gia, nen, mau, kieu, ds, _ = m; ab = _BO[u]["ab"]
