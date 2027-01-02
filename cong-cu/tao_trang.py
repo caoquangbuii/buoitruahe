@@ -257,7 +257,7 @@ for c in CO:
     if len(ds) < 2: continue
     k = DANH_MUC.get(c["id"]) or dict(ten=txt(c["ten"]).capitalize(), h1=txt(c["ten"]).capitalize(), desc=f"{txt(c['ten']).capitalize()} của Buổi Trưa Hè: {len(ds)} sản phẩm kèm giá, đặt qua Shopee.", lead=f"Buổi Trưa Hè có {len(ds)} sản phẩm trong nhóm này, đặt hàng qua Shopee.", than="", faq=[])
     f = dienf(k["faq"]); u = cat_url(c)
-    page(u, k["h1"] + TEN, k["desc"], ds[0]["img"], f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{dien(k["lead"])}</p></div>
+    page(u, k.get("title", k["h1"]) + TEN, k["desc"], ds[0]["img"], f'''<div class="text"><h1>{k["h1"]}</h1><p class="lead">{dien(k["lead"])}</p></div>
 <div class="grid flat">{"".join(card(p, "h2") for p in ds)}</div>
 <div class="text rong"><h2>So sánh giá và dịp phù hợp</h2>{bang(ds)}{dien(k["than"])}{faq(f) if f else ""}<!--phu-->{bai_lq(MOI_NHAT[:4])}</div>''',
       [{"@type": "CollectionPage", "name": k["h1"], "description": k["desc"], "url": U + u, "mainEntity": ds_ld(ds)}] + ([faqld(f)] if f else []), crumb=[("Sản phẩm", SPM), (esc(k["ten"]), u)])

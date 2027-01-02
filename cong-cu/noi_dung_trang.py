@@ -15,8 +15,8 @@ BANG = {
 }
 
 DANH_MUC = {
-"thiep": dict(ten="Thiệp & postcard", h1="Thiệp viết tay và postcard dễ thương",
-  desc="6 loại thiệp của Buổi Trưa Hè: sinh nhật, Giáng sinh, tình yêu, động lực, giấy khen, thẻ lời chúc. Bảng giá và cách chọn theo dịp.",
+"thiep": dict(ten="Thiệp & postcard", h1="Thiệp viết tay và postcard dễ thương", title="Mua thiệp viết tay ở đâu? 6 loại từ 15.000₫",
+  desc="Thiệp viết tay dễ thương cho sinh nhật, người yêu, bạn thân, thầy cô. 6 loại từ 15.000₫ đến 26.000₫. Xem hình, chọn theo người nhận, đặt trên Shopee.",
   lead=f"Buổi Trưa Hè có sáu loại thiệp hình hoạt hình: năm loại để viết tay giá [[gia:{SN}]] và thẻ lời chúc in sẵn giá [[gia:{TC}]]. Chọn nhanh theo dịp: sinh nhật lấy thiệp sinh nhật, lễ tốt nghiệp lấy thiệp giấy khen, trước kỳ thi lấy thẻ lời chúc may mắn.",
   than=f"""<h2>Nên chọn thiệp nào?</h2>
 <h3>Theo người nhận</h3><ul>
@@ -37,8 +37,8 @@ DANH_MUC = {
    ("Có thiệp điền tên người nhận không?", f"Có. [[sp:{GK}|Thiệp giấy khen]] và mẫu giấy chứng nhận trong bộ [[sp:{TY}|thiệp tình yêu]] đều có dòng trống để điền tên.")]),
 }
 
-TAT_CA = dict(h1="Tất cả sản phẩm và bảng giá", title="Sản phẩm và bảng giá thiệp, bao thư, bookmark",
-  desc="Bảng giá 8 sản phẩm của Buổi Trưa Hè: thiệp viết tay, thẻ lời chúc, bao thư A6, bookmark nhựa cứng, từ 6.000₫ đến 26.000₫. Đặt qua Shopee.",
+TAT_CA = dict(h1="Tất cả sản phẩm và bảng giá", title="Giá thiệp sinh nhật, tình yêu, bao thư từ 6.000₫",
+  desc="Bảng giá thiệp sinh nhật, tình yêu, động lực, giấy khen 26.000₫; thẻ lời chúc, bookmark 15.000₫; bao thư A6 6.000₫. Xem hình từng món rồi đặt trên Shopee.",
   lead=f"Buổi Trưa Hè đang có {len(BANG)} sản phẩm, giá từ [[gia:{BT}]] đến [[gia:{SN}]]: năm loại thiệp viết tay, thẻ lời chúc may mắn, bao thư trắng A6 và bookmark nhựa cứng. Tất cả đặt hàng qua Shopee.",
   faq=[("Giá trên trang có phải giá mới nhất không?", "Giá trên trang được ghi nhận ngày [[ngay]]. Shopee có thể thay đổi giá và khuyến mại, nên giá khi đặt hàng trên Shopee là giá đúng."),
    ("Sản phẩm nào đang giảm giá?", f"Tại ngày ghi nhận [[ngay]], [[sp:{BT}|bao thư trắng A6]] đang giảm 40%, còn [[gia:{BT}]]."),
