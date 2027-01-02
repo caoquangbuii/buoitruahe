@@ -69,7 +69,7 @@ BO_TY = dict(ab="images/thiep-valentine/", nhan="THIỆP VALENTINE ĐẶT TRƯ�
    ("Thiệp có kịp nhận trước Valentine không?", "Valentine 2027 là Chủ nhật 14/2, sau mùng Một Tết 8 ngày. Quanh Tết đơn vị vận chuyển thường chậm hơn, nên bạn nhắn đặt sớm và hỏi shop ngày giao dự kiến. Shop phục vụ xuyên Tết, bạn đặt trong những ngày Tết vẫn được."),
    ("Mẫu nào hợp để tỏ tình với crush?", "“Mình thích bạn” nói thẳng nhưng vẫn vui. Muốn nhẹ hơn thì chọn “Quay qua quay lại, vẫn về phía bạn”."),
    BO_BM["faq"][2], ("Bao lâu thì nhận được thiệp?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
-BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Phiếu quà", dv="phiếu", goi="phiếu quà", sp="58023336755", gia=12000, goi_gia={8: 75000, 4: 40000}, kt=(550, 850),
+BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Phiếu quà", dv="phiếu", goi="phiếu quà", sp="58023336755", shopee=("47224078471", "Mua bộ 8 phiếu trên Shopee, 75.000₫"), gia=12000, goi_gia={8: 75000, 4: 40000}, kt=(550, 850),
   u="/danh-muc/phieu-qua/", ten="Phiếu quà tặng vui", h1="Love coupon: 8 phiếu quà tặng người yêu, bạn thân",
   title="Love coupon: 8 phiếu quà tặng người yêu",
   desc="Love coupon 8 mẫu: miễn giận, ngủ nướng, chở đi ăn, rửa chén, ôm thật lâu. Ghi tên, ký vào rồi đem tặng. Giá {gia}/phiếu, bộ 8 phiếu 75.000₫.",
@@ -115,7 +115,7 @@ BO_PHIEU = dict(ab="images/phieu-qua/", nhan="PHIẾU QUÀ TẶNG VUI", loai="Ph
    ("Bộ 4 phiếu, bộ 8 phiếu có được chọn mẫu không?", "Được. Bạn chọn mẫu nào cũng được, kể cả lấy trùng mẫu. Trang tự tính giá bộ: 4 phiếu 40.000₫, 8 phiếu 75.000₫."),
    BO_BM["faq"][0], BO_BM["faq"][2], ("Bao lâu thì nhận được phiếu?", BO_BM["faq"][3][1]), *BO_BM["faq"][4:]])
 
-BO_GIAY = dict(ab="images/thiep-giay-to-vui/", nhan="THIỆP GIẤY TỜ VUI", loai="Thiệp giấy tờ vui", dv="thiệp", goi="thiệp giấy tờ vui", sp="51923217267", gia=22000, kt=(1000, 709), ngang=True,
+BO_GIAY = dict(ab="images/thiep-giay-to-vui/", nhan="THIỆP GIẤY TỜ VUI", loai="Thiệp giấy tờ vui", dv="thiệp", goi="thiệp giấy tờ vui", sp="51923217267", shopee=("53974090697", "Mua trên Shopee, 25.000₫"), gia=22000, kt=(1000, 709), ngang=True,
   u="/danh-muc/thiep-giay-to-vui/", ten="Thiệp giấy tờ vui", h1="Đơn xin làm người yêu, phiếu bé ngoan: 4 thiệp giấy tờ vui",
   title="Đơn xin làm người yêu, phiếu bé ngoan",
   desc="4 thiệp giấy tờ vui: đơn xin làm người yêu, hợp đồng bạn thân, phiếu bé ngoan, biên bản làm hoà. Mặt sau có dòng kẻ để viết tay. Giá {gia}/thiệp.",
@@ -178,4 +178,7 @@ BO_UOC = dict(ab="images/the-uoc-gi-co-do/", nhan="THẺ CHÚC MAY MẮN VẼ TA
 
 HOI_TET = ("Tết 2027 shop có nghỉ không?", "Không, Buổi Trưa Hè phục vụ xuyên Tết Đinh Mùi 2027. Bạn vẫn đặt hàng trên Shopee và nhắn tin fanpage như thường. Riêng thời gian giao tới nhà là do đơn vị vận chuyển, dịp Tết có thể chậm hơn ngày thường.")
 for b in (BO_PHIEU, BO_GIAY, BO_TET, BO_TY, BO_BM, BO_THE, BO_UOC): b["faq"] = [*b["faq"], HOI_TET]
+for _b, _a in ((BO_PHIEU, "Có, trang <a href=\"https://shopee.vn/product/294236542/47224078471\" target=\"_blank\" rel=\"noopener\">bộ 8 phiếu trên Shopee</a> bán trọn bộ đủ 8 mẫu, giá 75.000₫. Muốn mua lẻ hoặc tự chọn mẫu thì bạn nhắn fanpage Buổi Trưa Hè."), (BO_GIAY, "Có, trang <a href=\"https://shopee.vn/product/294236542/53974090697\" target=\"_blank\" rel=\"noopener\">thiệp giấy tờ vui trên Shopee</a> cho chọn từng mẫu, giá 25.000₫ mỗi thiệp, chưa tính phí giao và mã giảm giá. Đặt qua fanpage thì giá {gia}, phí giao shop báo trong tin nhắn.")):
+    _b["faq"] = [("Có mua trên Shopee được không?", _a) if q.startswith("Vì sao mẫu này không có nút mua") else (q, a) for q, a in _b["faq"]]
+
 BO_DS = [BO_PHIEU, BO_GIAY, BO_TET, BO_TY, BO_BM, BO_UOC, BO_THE]
