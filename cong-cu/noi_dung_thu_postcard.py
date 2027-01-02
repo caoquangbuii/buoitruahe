@@ -60,6 +60,7 @@ bai_bookcard = dict(slug="bookcard-vui", img=BMN, nut="Bookcard vui", **CHUM,
 <p>Dùng khi trang đầu ít chỗ, hoặc khi bạn không biết viết dài.</p>
 {UL(["Tặng bạn, người nói thích đọc sách từ năm ngoái.", "Cuốn này hợp với bạn hơn với kệ sách của tui.", "Đọc chậm thôi, tui không đòi lại.", "Gửi bạn vài trăm trang bình yên.", "Tặng em cuốn sách, tặng kèm người kể chuyện.", "Để dành cho một chiều mưa không ai rủ đi đâu.", "Mong bạn gặp được một trang viết đúng cho mình.", "Sách này không có câu trả lời, nhưng có bạn đồng hành.", "Con đọc xong thì kể lại cho ba mẹ nghe nha.", "Tặng bạn. Lần sau tới lượt bạn tặng tui."])}
 <h2>Cách tự làm bookcard vui trong 5 bước</h2>
+<p>Không muốn tự vẽ, bạn tải <a href="/bai-viet/thiep-bookmark-vui/">6 mẫu thiệp bookmark vui in miễn phí</a>, mặt sau có sẵn dòng để viết.</p>
 <ol><li><b>Cắt giấy:</b> giấy bìa dày, khoảng 5 x 15 cm cho dạng thanh, hoặc 7 x 10 cm cho dạng thẻ. Đây là cỡ gợi ý, bạn chỉnh theo cuốn sách.</li>
 <li><b>Bo bốn góc</b> để thẻ không quăn và không cấn trang.</li>
 <li><b>Vẽ một hình nhỏ</b> ở trên: con mèo, ly trà, cái gối.</li>
